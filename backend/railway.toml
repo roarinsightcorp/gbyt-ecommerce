@@ -1,0 +1,6 @@
+[build]
+builder = "railpack"
+buildCommand = "bash build.sh"
+
+[deploy]
+startCommand = "bash start.sh"
