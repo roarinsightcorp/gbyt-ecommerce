@@ -473,6 +473,10 @@ class ProductVariant(models.Model):
                 fields=["default_product_id"],
                 name="unique_default_variant_per_product",
             ),
+            models.CheckConstraint(
+                condition=models.Q(price__gte=0),
+                name="product_variant_price_non_negative",
+            ),
         ]
 
         indexes = [

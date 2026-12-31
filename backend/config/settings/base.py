@@ -19,7 +19,7 @@ SECRET_KEY = os.getenv(
     "django-insecure-development-only-change-this",
 )
 
-DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() == "true"
+DEBUG = os.getenv("DJANGO_DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = []
 
@@ -200,10 +200,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # CORS
 # ============================================================
 
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-    #"http://127.0.0.1:3000",
-]
+CORS_ALLOWED_ORIGINS = []
 
 
 # ============================================================
@@ -224,6 +221,10 @@ REST_FRAMEWORK = {
         "rest_framework.pagination.PageNumberPagination"
     ),
     "PAGE_SIZE": 20,
+    "DEFAULT_THROTTLE_RATES": {
+        "auth": os.getenv("AUTH_THROTTLE_RATE", "20/min"),
+        "webhook": os.getenv("WEBHOOK_THROTTLE_RATE", "120/min"),
+    },
 }
 
 
@@ -264,30 +265,6 @@ PAYSTACK_CALLBACK_URL = os.getenv(
 
 
 # ============================================================
-# BUNNY STORAGE / CDN
-# ============================================================
-
-BUNNY_STORAGE_ZONE = os.getenv(
-    "BUNNY_STORAGE_ZONE",
-    "",
-)
-
-BUNNY_STORAGE_ACCESS_KEY = os.getenv(
-    "BUNNY_STORAGE_ACCESS_KEY",
-    "",
-)
-
-BUNNY_STORAGE_ENDPOINT = os.getenv(
-    "BUNNY_STORAGE_ENDPOINT",
-    "https://storage.bunnycdn.com",
-)
-
-BUNNY_CDN_HOSTNAME = os.getenv(
-    "BUNNY_CDN_HOSTNAME",
-    "",
-)
-
-# ============================================================
 # AUTHENTICATION COOKIES
 # ============================================================
 
@@ -298,9 +275,51 @@ AUTH_ACCESS_COOKIE_NAME = "gbyt_access"
 AUTH_REFRESH_COOKIE_NAME = "gbyt_refresh"
 
 
-# Railway Object Storage
-AWS_ACCESS_KEY_ID = os.getenv("AWS_ACCESS_KEY_ID")
-AWS_SECRET_ACCESS_KEY = os.getenv("AWS_SECRET_ACCESS_KEY")
-AWS_S3_BUCKET_NAME = os.getenv("AWS_S3_BUCKET_NAME")
-AWS_ENDPOINT_URL = os.getenv("AWS_ENDPOINT_URL")
-AWS_DEFAULT_REGION = os.getenv("AWS_DEFAULT_REGION")
+# ============================================================
+# BUNNY STORAGE / CDN (single media storage backend)
+# ============================================================
+
+BUNNY_STORAGE_ZONE = os.getenv("BUNNY_STORAGE_ZONE", "")
+
+BUNNY_STORAGE_ACCESS_KEY = os.getenv("BUNNY_STORAGE_ACCESS_KEY", "")
+
+BUNNY_STORAGE_ENDPOINT = os.getenv(
+    "BUNNY_STORAGE_ENDPOINT",
+    "https://storage.bunnycdn.com",
+)
+
+BUNNY_CDN_HOSTNAME = os.getenv("BUNNY_CDN_HOSTNAME", "")
+
+
+# ============================================================
+# EMAIL / FRONTEND LINKS
+# ============================================================
+
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000").rstrip("/")
+
+EMAIL_BACKEND = os.getenv(
+    "EMAIL_BACKEND",
+    "django.core.mail.backends.console.EmailBackend",
+)
+
+DEFAULT_FROM_EMAIL = os.getenv(
+    "DEFAULT_FROM_EMAIL",
+    "G by T <no-reply@gbyt.local>",
+)
+
+
+# ============================================================
+# ORDERS
+# ============================================================
+
+# Unpaid orders older than this are cancelled and their reserved stock
+# is released by the cancel_expired_orders management command.
+ORDER_PAYMENT_TIMEOUT_MINUTES = int(
+    os.getenv("ORDER_PAYMENT_TIMEOUT_MINUTES", "30")
+)
+
+# Initial flat shipping fee applied to orders containing physical items.
+DEFAULT_SHIPPING_FEE = os.getenv("DEFAULT_SHIPPING_FEE", "0.00")
+
+# Tax rate as a decimal fraction, e.g. "0.075" for 7.5%.
+TAX_RATE = os.getenv("TAX_RATE", "0.00")

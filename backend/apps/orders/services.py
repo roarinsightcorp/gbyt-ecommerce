@@ -1,11 +1,13 @@
 import uuid
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
 
 from apps.accounts.models import Address
+from apps.cart.models import Cart
 from apps.cart.services import get_or_create_cart
 from apps.inventory.models import InventoryItem
 from apps.inventory.services import reserve_stock, release_stock
@@ -39,59 +41,44 @@ def get_shipping_address(user, address_id):
         )
 
 
-'''def allocate_inventory_for_variant(variant, quantity, order_item):
+def calculate_order_totals(subtotal, has_physical_items):
     """
-    Reserve physical inventory across active inventory locations.
-    Creates an allocation record for every location used.
+    Central order-total calculation.
+
+    Shipping and tax are configuration driven so business rules can change
+    without editing checkout logic. Monetary values are rounded to 2 dp.
     """
 
-    remaining = quantity
-
-    inventory_items = (
-        InventoryItem.objects
-        .select_for_update()
-        .filter(
-            variant=variant,
-            is_active=True,
+    def money(value):
+        return Decimal(str(value)).quantize(
+            Decimal("0.01"), rounding=ROUND_HALF_UP
         )
-        .order_by("id")
+
+    subtotal = money(subtotal)
+
+    shipping_fee = (
+        money(settings.DEFAULT_SHIPPING_FEE)
+        if has_physical_items
+        else Decimal("0.00")
     )
 
-    for inventory_item in inventory_items:
-        available = inventory_item.available_quantity
+    tax_rate = Decimal(str(settings.TAX_RATE))
+    tax_amount = money(subtotal * tax_rate)
 
-        if available <= 0:
-            continue
+    discount_amount = Decimal("0.00")
 
-        allocation_quantity = min(
-            available,
-            remaining,
-        )
+    total_amount = money(
+        subtotal + shipping_fee + tax_amount - discount_amount
+    )
 
-        reserve_stock(
-            
-            inventory_item_id=inventory_item.id,
-            quantity=allocation_quantity,
-            reference=order_item.order.order_number,
-            notes=f"Checkout reservation for {order_item.sku}",
-        )
+    return {
+        "subtotal": subtotal,
+        "shipping_fee": shipping_fee,
+        "tax_amount": tax_amount,
+        "discount_amount": discount_amount,
+        "total_amount": total_amount,
+    }
 
-        OrderItemInventoryAllocation.objects.create(
-            order_item=order_item,
-            inventory_item=inventory_item,
-            quantity=allocation_quantity,
-        )
-
-        remaining -= allocation_quantity
-
-        if remaining == 0:
-            break
-
-    if remaining > 0:
-        raise ValidationError(
-            f"Insufficient stock for {variant.sku}."
-        )
-'''
 
 def allocate_inventory_for_variant(
     variant,
@@ -171,12 +158,25 @@ def create_checkout_order(
     shipping_address_id=None,
     customer_note="",
 ):
+    # Ensure the cart exists, then lock its row so concurrent checkout
+    # requests for the same customer are serialized. The second request
+    # waits, then sees an empty cart after the first request commits,
+    # preventing duplicate orders.
+    cart_id = get_or_create_cart(user).pk
+
     cart = (
-        get_or_create_cart(user)
+        Cart.objects
+        .select_for_update()
+        .get(pk=cart_id)
     )
 
+    # Lock the cart items too. In MySQL REPEATABLE READ the non-locking
+    # read would use the snapshot established before the cart lock, so a
+    # second concurrent checkout could still observe the already-sold
+    # items. A locking read sees the latest committed rows.
     cart_items = list(
         cart.items
+        .select_for_update()
         .select_related(
             "variant",
             "variant__product",
@@ -233,18 +233,15 @@ def create_checkout_order(
             variant.price * cart_item.quantity
         )
 
-    # Initial implementation.
-    # Shipping/tax calculation will become a dedicated service.
-    shipping_fee = Decimal("0.00")
-    tax_amount = Decimal("0.00")
-    discount_amount = Decimal("0.00")
-
-    total_amount = (
-        subtotal
-        + shipping_fee
-        + tax_amount
-        - discount_amount
+    totals = calculate_order_totals(
+        subtotal=subtotal,
+        has_physical_items=bool(physical_items),
     )
+
+    shipping_fee = totals["shipping_fee"]
+    tax_amount = totals["tax_amount"]
+    discount_amount = totals["discount_amount"]
+    total_amount = totals["total_amount"]
 
     order = Order.objects.create(
         order_number=generate_order_number(),
@@ -332,6 +329,14 @@ def cancel_order(order, reason=""):
     ]:
         return order
 
+    if order.payment_status == Order.PaymentStatus.PAID:
+        raise ValidationError(
+            "Paid orders cannot be cancelled through the unpaid order "
+            "cancellation flow."
+        )
+
+    # Only orders that still have reserved (not finalized) inventory should
+    # release stock. Paid orders are rejected above before we reach here.
     for allocation in (
         order.items
         .prefetch_related(
@@ -372,33 +377,6 @@ def cancel_order(order, reason=""):
 
 
 @transaction.atomic
-def mark_order_paid(order):
-    order = (
-        Order.objects
-        .select_for_update()
-        .get(pk=order.pk)
-    )
-
-    if order.payment_status == Order.PaymentStatus.PAID:
-        return order
-
-    order.payment_status = Order.PaymentStatus.PAID
-    order.status = Order.Status.PAID
-    order.paid_at = timezone.now()
-
-    order.save(
-        update_fields=[
-            "payment_status",
-            "status",
-            "paid_at",
-            "updated_at",
-        ]
-    )
-
-    return order
-
-
-@transaction.atomic
 def finalize_order_inventory(order):
     """
     Finalize inventory after successful payment.
@@ -421,6 +399,14 @@ def finalize_order_inventory(order):
         )
         .get(pk=order.pk)
     )
+
+    if order.status in [
+        Order.Status.CANCELLED,
+        Order.Status.REFUNDED,
+    ]:
+        raise ValidationError(
+            "Cannot finalize inventory for a cancelled or refunded order."
+        )
 
     if order.status in [
         Order.Status.PROCESSING,

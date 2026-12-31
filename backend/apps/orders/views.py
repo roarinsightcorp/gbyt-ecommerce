@@ -1,26 +1,39 @@
 from django.core.exceptions import ValidationError as DjangoValidationError
-from django.db.models import Prefetch
+from django.db import transaction
+from django.db.models import Prefetch, Q
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
 import logging
 
 
 from rest_framework import status
+from rest_framework.exceptions import ValidationError
 from rest_framework.generics import ListAPIView, RetrieveAPIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.accounts.permissions import IsStaffUser
+
 logger = logging.getLogger(__name__)
 
 from .paystack import (
+    OrderNotPayableError,
     PaystackClient,
     PaystackError,
     initialize_order_payment,
     verify_and_process_payment,
 )
+from .throttles import WebhookRateThrottle
 
 from .models import Order, OrderItem, Payment
-from .serializers import CheckoutSerializer, OrderSerializer
-from .services import create_checkout_order
+from .serializers import (
+    CheckoutSerializer,
+    OrderSerializer,
+    StaffOrderSerializer,
+    StaffOrderStatusSerializer,
+)
+from .services import cancel_order, create_checkout_order
 
 
 class CheckoutView(APIView):
@@ -251,6 +264,7 @@ class PaystackWebhookView(APIView):
 
     authentication_classes = []
     permission_classes = []
+    throttle_classes = [WebhookRateThrottle]
 
     def post(self, request):
         signature = request.headers.get(
@@ -310,6 +324,22 @@ class PaystackWebhookView(APIView):
                     status=status.HTTP_200_OK,
                 )
 
+            except OrderNotPayableError:
+                # A late payment landed on a cancelled/refunded order.
+                # Acknowledge the webhook (retrying cannot succeed) and
+                # leave the order untouched; the payment needs a manual
+                # refund in the Paystack dashboard.
+                logger.critical(
+                    "Payment received for cancelled/refunded order. "
+                    "Manual refund required. Payment reference: %s",
+                    reference,
+                )
+
+                return Response(
+                    {"status": True},
+                    status=status.HTTP_200_OK,
+                )
+
             except PaystackError:
                 logger.exception(
                     "Paystack webhook payment processing failed."
@@ -326,5 +356,199 @@ class PaystackWebhookView(APIView):
             {
                 "status": True
             },
+            status=status.HTTP_200_OK,
+        )
+# ---------------------------------------------------------------------
+# Staff order management
+# ---------------------------------------------------------------------
+
+
+class StaffOrderListView(ListAPIView):
+    """
+    List all customer orders for authorized staff.
+    """
+
+    permission_classes = [IsStaffUser]
+    serializer_class = StaffOrderSerializer
+
+    def get_queryset(self):
+        queryset = (
+            Order.objects
+            .select_related("user", "payment")
+            .prefetch_related("items")
+            .all()
+        )
+
+        order_status = (
+            self.request.query_params.get("status", "").strip().upper()
+        )
+        payment_status = (
+            self.request.query_params.get("payment_status", "")
+            .strip()
+            .upper()
+        )
+        search = self.request.query_params.get("search", "").strip()
+
+        if order_status:
+            if order_status not in Order.Status.values:
+                raise ValidationError(
+                    {"status": "Invalid order status filter."}
+                )
+            queryset = queryset.filter(status=order_status)
+
+        if payment_status:
+            if payment_status not in Order.PaymentStatus.values:
+                raise ValidationError(
+                    {
+                        "payment_status": (
+                            "Invalid payment status filter."
+                        )
+                    }
+                )
+            queryset = queryset.filter(
+                payment_status=payment_status
+            )
+
+        if search:
+            queryset = queryset.filter(
+                Q(order_number__icontains=search)
+                | Q(user__email__icontains=search)
+                | Q(user__first_name__icontains=search)
+                | Q(user__last_name__icontains=search)
+            )
+
+        return queryset
+
+
+class StaffOrderDetailView(RetrieveAPIView):
+    """
+    Retrieve any customer order for authorized staff.
+    """
+
+    permission_classes = [IsStaffUser]
+    serializer_class = StaffOrderSerializer
+    lookup_field = "order_number"
+
+    def get_queryset(self):
+        return (
+            Order.objects
+            .select_related("user", "payment")
+            .prefetch_related("items")
+        )
+
+
+class StaffOrderStatusUpdateView(APIView):
+    """
+    Update order fulfilment status without changing payment
+    or inventory records.
+
+    Allowed transitions:
+        PAID -> PROCESSING   (legacy orders created before auto-processing)
+        PROCESSING -> SHIPPED
+        SHIPPED -> DELIVERED
+    """
+
+    permission_classes = [IsStaffUser]
+
+    def patch(self, request, order_number):
+        serializer = StaffOrderStatusSerializer(
+            data=request.data
+        )
+        serializer.is_valid(raise_exception=True)
+
+        requested_status = serializer.validated_data["status"]
+
+        allowed_transitions = {
+            Order.Status.PAID: Order.Status.PROCESSING,
+            Order.Status.PROCESSING: Order.Status.SHIPPED,
+            Order.Status.SHIPPED: Order.Status.DELIVERED,
+        }
+
+        with transaction.atomic():
+            order = get_object_or_404(
+                Order.objects.select_for_update(),
+                order_number=order_number,
+            )
+
+            expected_status = allowed_transitions.get(
+                order.status
+            )
+
+            if expected_status != requested_status:
+                raise ValidationError({
+                    "status": (
+                        f"Cannot change order status from "
+                        f"{order.status} to {requested_status}."
+                    )
+                })
+
+            now = timezone.now()
+            update_fields = ["status", "updated_at"]
+
+            order.status = requested_status
+
+            if requested_status == Order.Status.SHIPPED:
+                order.shipped_at = now
+                order.shipped_by = request.user
+                update_fields.extend(["shipped_at", "shipped_by"])
+
+            if requested_status == Order.Status.DELIVERED:
+                order.delivered_at = now
+                order.delivered_by = request.user
+                update_fields.extend(["delivered_at", "delivered_by"])
+
+            order.save(update_fields=update_fields)
+
+        order = (
+            Order.objects
+            .select_related("user", "payment")
+            .prefetch_related("items")
+            .get(pk=order.pk)
+        )
+
+        return Response(
+            StaffOrderSerializer(order).data,
+            status=status.HTTP_200_OK,
+        )
+
+
+class StaffOrderCancelView(APIView):
+    """
+    Cancel an unpaid order and release its reserved inventory.
+    """
+
+    permission_classes = [IsStaffUser]
+
+    def post(self, request, order_number):
+        with transaction.atomic():
+            order = get_object_or_404(
+                Order.objects.select_for_update(),
+                order_number=order_number,
+            )
+
+            if order.status != Order.Status.PENDING_PAYMENT:
+                raise ValidationError({
+                    "status": (
+                        "Only unpaid orders awaiting payment can be "
+                        "cancelled."
+                    )
+                })
+
+            reason = str(request.data.get("reason", "")).strip()
+
+            try:
+                cancel_order(order, reason=reason)
+            except DjangoValidationError as exc:
+                raise ValidationError({"detail": str(exc)}) from exc
+
+        order = (
+            Order.objects
+            .select_related("user", "payment")
+            .prefetch_related("items")
+            .get(pk=order.pk)
+        )
+
+        return Response(
+            StaffOrderSerializer(order).data,
             status=status.HTTP_200_OK,
         )

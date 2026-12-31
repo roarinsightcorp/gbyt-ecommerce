@@ -19,6 +19,12 @@ class PaystackError(Exception):
     pass
 
 
+class OrderNotPayableError(PaystackError):
+    """Raised when a payment arrives for a cancelled/refunded order."""
+
+    pass
+
+
 class PaystackClient:
     """
     Small wrapper around the Paystack API.
@@ -231,6 +237,14 @@ def initialize_order_payment(order):
             "This order has already been paid."
         )
 
+    if order.status in (
+        Order.Status.CANCELLED,
+        Order.Status.REFUNDED,
+    ):
+        raise OrderNotPayableError(
+            "This order has been cancelled and can no longer be paid."
+        )
+
     payment = Payment.objects.get(order=order)
 
     client = PaystackClient()
@@ -307,6 +321,15 @@ def process_successful_payment(
         and order.payment_status == Order.PaymentStatus.PAID
     ):
         return order, payment
+
+    if order.status in (
+        Order.Status.CANCELLED,
+        Order.Status.REFUNDED,
+    ):
+        raise OrderNotPayableError(
+            "Order is cancelled or refunded and cannot accept payment. "
+            "A manual refund is required."
+        )
 
     gateway_status = gateway_data.get("status")
 
@@ -386,12 +409,6 @@ def process_successful_payment(
     finalize_order_inventory(order)
 
     order.refresh_from_db()
-    '''order.save(
-        update_fields=[
-            "status",
-            "updated_at",
-        ]
-    )'''
 
     return order, payment
 

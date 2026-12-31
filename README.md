@@ -9,8 +9,8 @@ Production-grade commercial e-commerce platform.
 - Database: MySQL
 - Cache/Tasks: Redis + Celery
 - Payments: Paystack
-- Object Storage: Cloudflare R2
-- CDN/WAF: Cloudflare
+- Object Storage: Bunny Storage
+- CDN: Bunny CDN
 
 ## Project Structure
 

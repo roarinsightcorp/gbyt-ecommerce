@@ -1,4 +1,6 @@
 #backend/apps/accounts/serializers.py
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from rest_framework import serializers
 
@@ -83,6 +85,22 @@ class RegisterSerializer(serializers.ModelSerializer):
                 }
             )
 
+        candidate_user = User(
+            email=attrs.get("email", ""),
+            first_name=attrs.get("first_name", ""),
+            last_name=attrs.get("last_name", ""),
+        )
+
+        try:
+            validate_password(
+                attrs["password"],
+                user=candidate_user,
+            )
+        except DjangoValidationError as exc:
+            raise serializers.ValidationError(
+                {"password": list(exc.messages)}
+            ) from exc
+
         return attrs
 
     @transaction.atomic
@@ -127,49 +145,40 @@ class AddressSerializer(serializers.ModelSerializer):
             "updated_at",
         ]
 
-    def validate(self, attrs):
-        user = self.context["request"].user
+    def _clear_other_defaults(self, address):
+        """
+        Demote other default addresses only after the new default has been
+        persisted. Doing this in validate() mutated the database before the
+        serializer was guaranteed to save.
+        """
 
-        if attrs.get("is_default"):
-            Address.objects.filter(
-                user=user,
-                address_type=attrs.get(
-                    "address_type",
-                    Address.AddressType.SHIPPING,
-                ),
-                is_default=True,
-            ).exclude(
-                pk=self.instance.pk if self.instance else None
-            ).update(is_default=False)
+        Address.objects.filter(
+            user=address.user,
+            address_type=address.address_type,
+            is_default=True,
+        ).exclude(pk=address.pk).update(is_default=False)
 
-        return attrs
-
+    @transaction.atomic
     def create(self, validated_data):
-        return Address.objects.create(
+        address = Address.objects.create(
             user=self.context["request"].user,
             **validated_data,
         )
 
+        if address.is_default:
+            self._clear_other_defaults(address)
 
-class MeSerializer(serializers.ModelSerializer):
-    customer_profile = CustomerProfileSerializer(
-        read_only=True
-    )
+        return address
 
-    class Meta:
-        model = User
-        fields = [
-            "id",
-            "email",
-            "first_name",
-            "last_name",
-            "role",
-            "is_admin",
-            "is_email_verified",
-            "date_joined",
-            "customer_profile",
-        ]
-        read_only_fields = fields
+    @transaction.atomic
+    def update(self, instance, validated_data):
+        address = super().update(instance, validated_data)
+
+        if address.is_default:
+            self._clear_other_defaults(address)
+
+        return address
+
 
 
 class StaffProfileSerializer(serializers.ModelSerializer):
@@ -195,6 +204,71 @@ class StaffProfileSerializer(serializers.ModelSerializer):
             "updated_at",
         ]
 
+
+class MeSerializer(serializers.ModelSerializer):
+    customer_profile = CustomerProfileSerializer(
+        read_only=True
+    )
+    staff_profile = StaffProfileSerializer(
+        read_only=True
+    )
+    phone_number = serializers.SerializerMethodField()
+
+    class Meta:
+        model = User
+        fields = [
+            "id",
+            "email",
+            "first_name",
+            "last_name",
+            "phone_number",
+            "role",
+            "is_staff",
+            "is_admin",
+            "is_email_verified",
+            "date_joined",
+            "customer_profile",
+            "staff_profile",
+        ]
+        read_only_fields = fields
+
+    def get_phone_number(self, obj):
+        for attribute in ("customer_profile", "staff_profile"):
+            profile = getattr(obj, attribute, None)
+
+            if profile is not None:
+                return profile.phone_number
+
+        return None
+
+
+class MeUpdateSerializer(serializers.Serializer):
+    """Safe self-service profile fields a user may update."""
+
+    first_name = serializers.CharField(
+        required=False,
+        allow_blank=True,
+        max_length=100,
+    )
+    last_name = serializers.CharField(
+        required=False,
+        allow_blank=True,
+        max_length=100,
+    )
+    phone_number = serializers.CharField(
+        required=False,
+        allow_blank=True,
+        max_length=30,
+    )
+
+    def validate_first_name(self, value):
+        return value.strip()
+
+    def validate_last_name(self, value):
+        return value.strip()
+
+    def validate_phone_number(self, value):
+        return value.strip()
 
 class AdminUserListSerializer(serializers.ModelSerializer):
     """

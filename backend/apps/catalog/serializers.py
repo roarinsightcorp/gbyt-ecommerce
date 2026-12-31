@@ -94,7 +94,20 @@ class ProductMediaSerializer(serializers.ModelSerializer):
 
 
 class ProductMediaUploadSerializer(serializers.Serializer):
-    file = serializers.FileField()
+    """
+    Create product media either by uploading a file (stored in Bunny)
+    or by registering an already-hosted HTTPS media URL.
+    """
+
+    file = serializers.FileField(
+        required=False,
+        allow_null=True,
+    )
+    url = serializers.URLField(
+        required=False,
+        allow_blank=True,
+        max_length=1000,
+    )
 
     media_type = serializers.ChoiceField(
         choices=ProductMedia.MediaType.choices,
@@ -105,6 +118,14 @@ class ProductMediaUploadSerializer(serializers.Serializer):
         required=False,
         allow_blank=True,
         max_length=255,
+    )
+
+    # Alias used by the admin UI.
+    alt = serializers.CharField(
+        required=False,
+        allow_blank=True,
+        max_length=255,
+        write_only=True,
     )
 
     title = serializers.CharField(
@@ -124,12 +145,25 @@ class ProductMediaUploadSerializer(serializers.Serializer):
         default=False,
     )
 
+    is_active = serializers.BooleanField(
+        required=False,
+        default=True,
+    )
+
+    metadata = serializers.JSONField(
+        required=False,
+        default=dict,
+    )
+
     variant_id = serializers.IntegerField(
         required=False,
         allow_null=True,
     )
 
     def validate_file(self, value):
+        if value is None:
+            return value
+
         max_size = 50 * 1024 * 1024
 
         if value.size > max_size:
@@ -167,47 +201,59 @@ class ProductMediaUploadSerializer(serializers.Serializer):
             ProductMedia.MediaType.IMAGE,
         )
 
-        uploaded_file = attrs["file"]
-        content_type = getattr(
-            uploaded_file,
-            "content_type",
-            None,
-        )
+        uploaded_file = attrs.get("file")
+        media_url = (attrs.get("url") or "").strip()
 
-        image_types = {
-            "image/jpeg",
-            "image/png",
-            "image/webp",
-            "image/gif",
-        }
-
-        video_types = {
-            "video/mp4",
-            "video/webm",
-            "video/quicktime",
-        }
-
-        document_types = {
-            "application/pdf",
-        }
-
-        allowed_by_type = {
-            ProductMedia.MediaType.IMAGE: image_types,
-            ProductMedia.MediaType.VIDEO: video_types,
-            ProductMedia.MediaType.DOCUMENT: document_types,
-        }
-
-        allowed = allowed_by_type.get(media_type, set())
-
-        if content_type not in allowed:
+        if not uploaded_file and not media_url:
             raise serializers.ValidationError(
                 {
                     "file": (
-                        f"The uploaded file does not match "
-                        f"media type '{media_type}'."
+                        "Upload a file or provide a media URL."
                     )
                 }
             )
+
+        if uploaded_file is not None:
+            content_type = getattr(
+                uploaded_file,
+                "content_type",
+                None,
+            )
+
+            image_types = {
+                "image/jpeg",
+                "image/png",
+                "image/webp",
+                "image/gif",
+            }
+
+            video_types = {
+                "video/mp4",
+                "video/webm",
+                "video/quicktime",
+            }
+
+            document_types = {
+                "application/pdf",
+            }
+
+            allowed_by_type = {
+                ProductMedia.MediaType.IMAGE: image_types,
+                ProductMedia.MediaType.VIDEO: video_types,
+                ProductMedia.MediaType.DOCUMENT: document_types,
+            }
+
+            allowed = allowed_by_type.get(media_type, set())
+
+            if content_type not in allowed:
+                raise serializers.ValidationError(
+                    {
+                        "file": (
+                            f"The uploaded file does not match "
+                            f"media type '{media_type}'."
+                        )
+                    }
+                )
 
         if (
             attrs.get("is_primary", False)
@@ -220,6 +266,9 @@ class ProductMediaUploadSerializer(serializers.Serializer):
                     )
                 }
             )
+
+        if not attrs.get("alt_text") and attrs.get("alt"):
+            attrs["alt_text"] = attrs["alt"]
 
         return attrs
 

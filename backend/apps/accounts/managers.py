@@ -4,11 +4,14 @@ from django.contrib.auth.base_user import BaseUserManager
 class UserManager(BaseUserManager):
     use_in_migrations = True
 
-    def create_user(self, email, password=None, **extra_fields):
+    def _normalize_email(self, email):
         if not email:
             raise ValueError("The email address is required.")
 
-        email = self.normalize_email(email)
+        return self.normalize_email(email).strip().lower()
+
+    def create_user(self, email, password=None, **extra_fields):
+        email = self._normalize_email(email)
 
         user = self.model(
             email=email,

@@ -6,6 +6,14 @@ export interface CustomerProfile {
   updated_at: string;
 }
 
+export interface StaffProfile {
+  job_title: string;
+  employee_id: string | null;
+  phone_number: string;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface User {
   id: number;
   email: string;
@@ -17,6 +25,7 @@ export interface User {
   phone_number: string | null;
   date_joined: string;
   customer_profile?: CustomerProfile;
+  staff_profile?: StaffProfile | null;
 }
 
 export interface AuthTokens {

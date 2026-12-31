@@ -17,6 +17,8 @@ from .views import (
     MeView,
     RefreshTokenView,
     RegisterView,
+    ResendVerificationEmailView,
+    VerifyEmailView,
 )
 
 
@@ -53,6 +55,18 @@ urlpatterns = [
         "auth/logout/",
         LogoutView.as_view(),
         name="logout",
+    ),
+
+    path(
+        "auth/verify-email/",
+        VerifyEmailView.as_view(),
+        name="verify-email",
+    ),
+
+    path(
+        "auth/resend-verification/",
+        ResendVerificationEmailView.as_view(),
+        name="resend-verification",
     ),
 
     # ========================================================

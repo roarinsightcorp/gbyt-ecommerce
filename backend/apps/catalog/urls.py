@@ -20,17 +20,11 @@ from .views import (
     ProductListView,
     ProductMediaUploadView,
 )
-from .storage_views import catalog_media
 
 urlpatterns = [
     # ------------------------------------------------------------------
     # Public catalog
     # ------------------------------------------------------------------
-    path(
-        "media/<path:key>",
-        catalog_media,
-        name="catalog-media",
-    ),
     path(
         "categories/",
         CategoryListView.as_view(),

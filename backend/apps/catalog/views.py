@@ -4,7 +4,7 @@ from django.shortcuts import get_object_or_404
 
 from rest_framework import status
 from rest_framework.generics import ListAPIView
-from rest_framework.parsers import FormParser, MultiPartParser
+from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.permissions import AllowAny, BasePermission
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -1260,6 +1260,7 @@ class ProductMediaUploadView(APIView):
     parser_classes = [
         MultiPartParser,
         FormParser,
+        JSONParser,
     ]
 
     def post(self, request, slug):
@@ -1278,7 +1279,7 @@ class ProductMediaUploadView(APIView):
 
         validated_data = serializer.validated_data
 
-        uploaded_file = validated_data["file"]
+        uploaded_file = validated_data.get("file")
 
         media_type = validated_data.get(
             "media_type",
@@ -1303,33 +1304,40 @@ class ProductMediaUploadView(APIView):
             False,
         )
 
-        from .services.bunny import (
-            BunnyStorageError,
-            bunny_storage,
-        )
+        bunny_storage = None
+        object_key = ""
+        media_url = (validated_data.get("url") or "").strip()
 
-        object_key = bunny_storage.build_object_key(
-            product_id=product.id,
-            filename=uploaded_file.name,
-            directory="products",
-        )
-
-        try:
-            content = uploaded_file.read()
-
-            cdn_url = bunny_storage.upload(
-                object_key=object_key,
-                content=content,
-                content_type=uploaded_file.content_type,
+        if uploaded_file is not None:
+            from .services.bunny import (
+                BunnyStorageError,
+                get_bunny_storage,
             )
 
-        except BunnyStorageError as exc:
-            return Response(
-                {
-                    "detail": str(exc),
-                },
-                status=status.HTTP_502_BAD_GATEWAY,
-            )
+            try:
+                bunny_storage = get_bunny_storage()
+
+                object_key = bunny_storage.build_object_key(
+                    product_id=product.id,
+                    filename=uploaded_file.name,
+                    directory="products",
+                )
+
+                content = uploaded_file.read()
+
+                media_url = bunny_storage.upload(
+                    object_key=object_key,
+                    content=content,
+                    content_type=uploaded_file.content_type,
+                )
+
+            except BunnyStorageError as exc:
+                return Response(
+                    {
+                        "detail": str(exc),
+                    },
+                    status=status.HTTP_502_BAD_GATEWAY,
+                )
 
         try:
             with transaction.atomic():
@@ -1347,7 +1355,7 @@ class ProductMediaUploadView(APIView):
                     product=product,
                     variant=variant,
                     media_type=media_type,
-                    url=cdn_url,
+                    url=media_url,
                     storage_key=object_key,
                     alt_text=validated_data.get(
                         "alt_text",
@@ -1362,14 +1370,24 @@ class ProductMediaUploadView(APIView):
                         0,
                     ),
                     is_primary=is_primary,
-                    is_active=True,
+                    is_active=validated_data.get(
+                        "is_active",
+                        True,
+                    ),
+                    metadata=validated_data.get(
+                        "metadata",
+                    )
+                    or {},
                 )
 
         except Exception:
-            try:
-                bunny_storage.delete(object_key)
-            except BunnyStorageError:
-                pass
+            if bunny_storage is not None and object_key:
+                from .services.bunny import BunnyStorageError
+
+                try:
+                    bunny_storage.delete(object_key)
+                except BunnyStorageError:
+                    pass
 
             raise
 

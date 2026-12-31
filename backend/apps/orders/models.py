@@ -148,6 +148,32 @@ class Order(models.Model):
         blank=True,
     )
 
+    shipped_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    shipped_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="shipped_orders",
+    )
+
+    delivered_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    delivered_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="delivered_orders",
+    )
+
     class Meta:
         ordering = ["-created_at"]
         indexes = [

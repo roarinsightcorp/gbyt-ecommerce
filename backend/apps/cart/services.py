@@ -1,5 +1,5 @@
 from django.core.exceptions import ValidationError
-from django.db import transaction
+from django.db import IntegrityError, transaction
 
 from apps.catalog.models import ProductVariant
 from apps.inventory.models import InventoryItem
@@ -8,8 +8,18 @@ from .models import Cart, CartItem, Wishlist, WishlistItem
 
 
 def get_or_create_cart(user):
-    cart, _ = Cart.objects.get_or_create(user=user)
-    return cart
+    cart = Cart.objects.filter(user=user).first()
+
+    if cart is not None:
+        return cart
+
+    try:
+        with transaction.atomic():
+            cart, _ = Cart.objects.get_or_create(user=user)
+        return cart
+    except IntegrityError:
+        # Another request created the one-to-one cart concurrently.
+        return Cart.objects.select_for_update().get(user=user)
 
 
 def get_or_create_wishlist(user):

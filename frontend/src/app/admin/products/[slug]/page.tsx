@@ -2999,7 +2999,7 @@ function MediaSection({
         {
           media_type: mediaType,
           url: mediaUrl,
-          alt: alt.trim(),
+          alt_text: alt.trim(),
           title: title.trim(),
           is_primary: primary,
           is_active: true,
@@ -3052,7 +3052,7 @@ function MediaSection({
       <SectionHeader
         icon={<ImageIcon size={18} />}
         title="Product media"
-        description="Manage product images, videos and documents. Media storage can later be connected directly to Bunny Storage."
+        description="Manage product images, videos and documents. Uploaded files are stored in Bunny Storage and served from the CDN."
       />
 
       <Panel title="Add media">

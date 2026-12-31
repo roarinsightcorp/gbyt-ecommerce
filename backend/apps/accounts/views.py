@@ -1,12 +1,19 @@
-from django.db import models
+import logging
+
 from django.conf import settings
-from django.db.migrations import serializer
-from django.db.migrations import serializer
+from django.contrib.auth.password_validation import validate_password
+from django.contrib.auth.tokens import default_token_generator
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.core.mail import send_mail
+from django.db import models, transaction
 from django.middleware.csrf import get_token
 from django.utils.decorators import method_decorator
+from django.utils.encoding import force_bytes, force_str
+from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from django.views.decorators.csrf import ensure_csrf_cookie
 
 from rest_framework import generics, permissions, status
+from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -17,7 +24,8 @@ from rest_framework_simplejwt.serializers import (
 )
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .authentication import CookieJWTAuthentication
+from .authentication import CookieJWTAuthentication, enforce_csrf
+from .throttles import AuthRateThrottle
 from .models import (
     Address,
     CustomerProfile,
@@ -32,13 +40,47 @@ from .serializers import (
     AdminUserListSerializer,
     AdminUserUpdateSerializer,
     MeSerializer,
+    MeUpdateSerializer,
     RegisterSerializer,
 )
 
 from .permissions import IsAdmin, IsSuperAdmin
 
+logger = logging.getLogger(__name__)
+
 ACCESS_COOKIE_NAME = "gbyt_access"
 REFRESH_COOKIE_NAME = "gbyt_refresh"
+
+
+def send_verification_email(user):
+    """Send an email verification link. Never breaks registration on failure."""
+
+    uid = urlsafe_base64_encode(force_bytes(user.pk))
+    token = default_token_generator.make_token(user)
+
+    verification_url = (
+        f"{settings.FRONTEND_URL}/verify-email"
+        f"?uid={uid}&token={token}"
+    )
+
+    try:
+        send_mail(
+            subject="Verify your G by T email address",
+            message=(
+                "Welcome to G by T!\n\n"
+                "Please verify your email address by visiting:\n"
+                f"{verification_url}\n\n"
+                "If you did not create this account, you can ignore this email."
+            ),
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[user.email],
+            fail_silently=False,
+        )
+    except Exception:
+        logger.exception(
+            "Failed to send verification email for user %s",
+            user.pk,
+        )
 
 
 def set_auth_cookies(
@@ -136,10 +178,24 @@ class LoginView(APIView):
 
     permission_classes = [permissions.AllowAny]
     authentication_classes = []
+    throttle_classes = [AuthRateThrottle]
 
     def post(self, request):
+        enforce_csrf(request)
+
+        email = str(request.data.get("email", "")).strip().lower()
+
+        # SimpleJWT looks up the email exactly as supplied. Normalize it
+        # before validation so logins are case-insensitive on every
+        # database backend (not just MySQL's case-insensitive collation).
+        login_data = {
+            key: value
+            for key, value in request.data.items()
+        }
+        login_data["email"] = email
+
         serializer = TokenObtainPairSerializer(
-            data=request.data
+            data=login_data
         )
 
         serializer.is_valid(
@@ -154,11 +210,15 @@ class LoginView(APIView):
             "refresh"
         ]
 
-        email = request.data.get("email", "").strip().lower()
-
-        user = User.objects.get(
+        user = User.objects.filter(
             email=email
-        )
+        ).first()
+
+        if user is None:
+            return Response(
+                {"detail": "Invalid email or password."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
 
         response = Response(
             {
@@ -186,6 +246,7 @@ class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
     permission_classes = [permissions.AllowAny]
     authentication_classes = []
+    throttle_classes = [AuthRateThrottle]
 
     def create(
         self,
@@ -193,6 +254,8 @@ class RegisterView(generics.CreateAPIView):
         *args,
         **kwargs,
     ):
+        enforce_csrf(request)
+
         serializer = self.get_serializer(
             data=request.data
         )
@@ -202,6 +265,8 @@ class RegisterView(generics.CreateAPIView):
         )
 
         user = serializer.save()
+
+        send_verification_email(user)
 
         refresh = RefreshToken.for_user(user)
 
@@ -234,8 +299,11 @@ class RefreshTokenView(APIView):
 
     permission_classes = [permissions.AllowAny]
     authentication_classes = []
+    throttle_classes = [AuthRateThrottle]
 
     def post(self, request):
+        enforce_csrf(request)
+
         refresh_token = request.COOKIES.get(
             REFRESH_COOKIE_NAME
         )
@@ -324,14 +392,23 @@ class LogoutView(APIView):
     """
     Blacklist the refresh token and clear authentication
     cookies.
+
+    This endpoint deliberately does not require a valid access token:
+    if the short-lived access token has already expired, the user must
+    still be able to log out and have the long-lived refresh cookie
+    cleared and blacklisted.
     """
 
-    permission_classes = [permissions.IsAuthenticated]
-    authentication_classes = [
-        CookieJWTAuthentication
-    ]
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
 
     def post(self, request):
+        # Logout must always be able to clear stale cookies. Enforce CSRF
+        # whenever the CSRF cookie exists, but never trap a user in a
+        # logged-in state because the CSRF token is missing.
+        if request.COOKIES.get(settings.CSRF_COOKIE_NAME):
+            enforce_csrf(request)
+
         refresh_token = request.COOKIES.get(
             REFRESH_COOKIE_NAME
         )
@@ -370,6 +447,107 @@ class MeView(generics.RetrieveUpdateAPIView):
 
     def get_object(self):
         return self.request.user
+
+    def update(self, request, *args, **kwargs):
+        user = self.get_object()
+
+        serializer = MeUpdateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        data = serializer.validated_data
+
+        update_fields = []
+
+        for field in ("first_name", "last_name"):
+            if field in data:
+                setattr(user, field, data[field])
+                update_fields.append(field)
+
+        if update_fields:
+            update_fields.append("updated_at")
+            user.save(update_fields=update_fields)
+
+        if "phone_number" in data:
+            profile = getattr(user, "customer_profile", None)
+
+            if profile is None:
+                profile = getattr(user, "staff_profile", None)
+
+            if profile is not None:
+                profile.phone_number = data["phone_number"]
+                profile.save(update_fields=["phone_number", "updated_at"])
+
+        return Response(
+            MeSerializer(user).data,
+            status=status.HTTP_200_OK,
+        )
+
+
+class VerifyEmailView(APIView):
+    """Confirm an email address using a signed token from the email link."""
+
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
+    throttle_classes = [AuthRateThrottle]
+
+    def post(self, request):
+        enforce_csrf(request)
+
+        uid = str(request.data.get("uid", "")).strip()
+        token = str(request.data.get("token", "")).strip()
+
+        if not uid or not token:
+            return Response(
+                {"detail": "Verification link is incomplete."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        try:
+            user_id = force_str(urlsafe_base64_decode(uid))
+            user = User.objects.get(pk=user_id)
+        except (TypeError, ValueError, OverflowError, User.DoesNotExist):
+            user = None
+
+        if user is None or not default_token_generator.check_token(
+            user, token
+        ):
+            return Response(
+                {"detail": "Verification link is invalid or has expired."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if not user.is_email_verified:
+            user.is_email_verified = True
+            user.save(update_fields=["is_email_verified", "updated_at"])
+
+        return Response(
+            {"message": "Email address verified successfully."},
+            status=status.HTTP_200_OK,
+        )
+
+
+class ResendVerificationEmailView(APIView):
+    """Re-send the verification email to the authenticated user."""
+
+    permission_classes = [permissions.IsAuthenticated]
+    authentication_classes = [CookieJWTAuthentication]
+    throttle_classes = [AuthRateThrottle]
+
+    def post(self, request):
+        user = request.user
+
+        if user.is_email_verified:
+            return Response(
+                {"detail": "This email address is already verified."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        send_verification_email(user)
+
+        return Response(
+            {"message": "Verification email sent."},
+            status=status.HTTP_200_OK,
+        )
 
 
 class AddressListCreateView(
@@ -717,11 +895,6 @@ class AdminCreateStaffView(generics.CreateAPIView):
     ):
         import re
 
-        from django.db import transaction
-        from rest_framework.exceptions import ValidationError
-        from rest_framework.response import Response
-        from rest_framework import status
-
         email = (
             request.data.get("email", "")
             .strip()
@@ -763,15 +936,19 @@ class AdminCreateStaffView(generics.CreateAPIView):
                 {"password": "Password is required."}
             )
 
-        if len(password) < 8:
-            raise ValidationError(
-                {
-                    "password": (
-                        "Password must be at least "
-                        "8 characters."
-                    )
-                }
+        try:
+            validate_password(
+                password,
+                user=User(
+                    email=email,
+                    first_name=first_name,
+                    last_name=last_name,
+                ),
             )
+        except DjangoValidationError as exc:
+            raise ValidationError(
+                {"password": list(exc.messages)}
+            ) from exc
 
         if User.objects.filter(
             email=email

@@ -83,6 +83,14 @@ class InventoryItem(models.Model):
                 ),
                 name="reserved_quantity_not_greater_than_quantity",
             ),
+            models.CheckConstraint(
+                condition=models.Q(quantity__gte=0),
+                name="inventory_quantity_non_negative",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(reserved_quantity__gte=0),
+                name="inventory_reserved_quantity_non_negative",
+            ),
         ]
         indexes = [
             models.Index(fields=["variant", "is_active"]),

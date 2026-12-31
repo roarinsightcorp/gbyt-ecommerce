@@ -168,6 +168,30 @@ if response.status_code != 200:
 
 
 # ------------------------------------------------------------
+# 5b. UNSAFE REQUEST WITHOUT CSRF MUST BE REJECTED
+# ------------------------------------------------------------
+
+response = session.post(
+    f"{BASE_URL}/auth/refresh/",
+    headers={
+        "Origin": "http://127.0.0.1:3000",
+    },
+)
+
+show_response(
+    "5b. POST REFRESH WITHOUT CSRF HEADER",
+    response,
+)
+
+if response.status_code != 403:
+    raise SystemExit(
+        "SECURITY FAILURE: CSRF was not enforced on cookie auth."
+    )
+
+print("PASS: CSRF enforcement rejected the request.")
+
+
+# ------------------------------------------------------------
 # 6. REFRESH TOKEN
 # ------------------------------------------------------------
 

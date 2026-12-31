@@ -196,4 +196,12 @@ class BunnyStorageService:
         return self._cdn_url(object_key)
 
 
-bunny_storage = BunnyStorageService()
+def get_bunny_storage() -> BunnyStorageService:
+    """
+    Build a Bunny Storage client on demand.
+
+    Instantiating at import time turns missing credentials into an import
+    crash for every process that touches the catalog module. Lazy creation
+    lets the API return a controlled 502 from the upload endpoint instead.
+    """
+    return BunnyStorageService()
