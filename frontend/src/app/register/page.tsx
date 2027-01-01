@@ -147,22 +147,22 @@ export default function RegisterPage() {
               href="/"
               className="inline-flex items-center gap-3"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--primary)] text-lg font-black text-white shadow-[0_12px_35px_rgba(8,126,164,0.25)]">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--primary)] text-lg font-black text-white shadow-[0_12px_35px_rgba(142, 107, 200,0.25)]">
                 G
               </span>
 
               <span className="text-xl font-black tracking-tight text-[var(--foreground)]">
-                G-BYT
+                GBYT Global Links
               </span>
             </Link>
 
             <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)]">
-              Your global trading partner
+              Your global links partner
             </p>
           </div>
 
           {/* Card */}
-          <div className="relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-[0_25px_80px_rgba(3,70,91,0.12)] backdrop-blur-xl sm:p-8">
+          <div className="relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-[0_25px_80px_rgba(79, 50, 125,0.12)] backdrop-blur-xl sm:p-8">
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--primary)] to-transparent" />
 
             <div className="mb-8">
@@ -171,7 +171,7 @@ export default function RegisterPage() {
               </h1>
 
               <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                Join G-BYT and start shopping with us today.
+                Join GBYT Global Links and start shopping with us today.
               </p>
             </div>
 
@@ -360,7 +360,7 @@ export default function RegisterPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="group relative flex h-12 w-full items-center justify-center overflow-hidden rounded-xl bg-[var(--primary)] px-5 text-sm font-bold text-white shadow-[0_12px_30px_rgba(8,126,164,0.22)] transition hover:-translate-y-0.5 hover:bg-[var(--primary-deep)] hover:shadow-[0_16px_35px_rgba(8,126,164,0.28)] disabled:cursor-not-allowed disabled:translate-y-0 disabled:opacity-60"
+                className="group relative flex h-12 w-full items-center justify-center overflow-hidden rounded-xl bg-[var(--primary)] px-5 text-sm font-bold text-white shadow-[0_12px_30px_rgba(142, 107, 200,0.22)] transition hover:-translate-y-0.5 hover:bg-[var(--primary-deep)] hover:shadow-[0_16px_35px_rgba(142, 107, 200,0.28)] disabled:cursor-not-allowed disabled:translate-y-0 disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <>
@@ -393,7 +393,7 @@ export default function RegisterPage() {
           </div>
 
           <p className="mt-6 text-center text-xs leading-5 text-[var(--muted)]">
-            By creating an account, you agree to the G-BYT
+            By creating an account, you agree to the GBYT Global Links
             terms and privacy policy.
           </p>
         </div>

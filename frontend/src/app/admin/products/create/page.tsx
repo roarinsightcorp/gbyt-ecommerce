@@ -245,7 +245,7 @@ export default function CreateProductPage() {
                       onChange={(event) =>
                         updateField("brand", event.target.value)
                       }
-                      placeholder="e.g. G by T"
+                      placeholder="e.g. GBYT Global Links"
                       className={inputClass}
                       maxLength={255}
                     />
@@ -289,7 +289,7 @@ export default function CreateProductPage() {
             <Section
               icon={<Package size={18} />}
               title="Product configuration"
-              description="Tell G-BYT how this product behaves in the catalogue."
+              description="Tell GBYT Global Links how this product behaves in the catalogue."
             >
               <div className="space-y-5">
                 <Field
@@ -338,7 +338,7 @@ export default function CreateProductPage() {
                       <div className="relative">
                         <Search
                           size={15}
-                          className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                          className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6f6585]"
                         />
 
                         <input
@@ -384,7 +384,7 @@ export default function CreateProductPage() {
 
                         <ChevronDown
                           size={16}
-                          className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+                          className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#6f6585]"
                         />
                       </div>
                     </div>
@@ -431,7 +431,7 @@ export default function CreateProductPage() {
                         event.target.value,
                       )
                     }
-                    placeholder="Product name | G-BYT"
+                    placeholder="Product name | GBYT Global Links"
                     className={inputClass}
                     maxLength={255}
                   />
@@ -479,15 +479,15 @@ export default function CreateProductPage() {
           </div>
 
           <aside className="space-y-6">
-            <div className="rounded-2xl border border-white/[0.14] bg-[#0e1a26] p-5">
+            <div className="rounded-2xl border border-[#e6dff7] bg-[#ffffff] p-5">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl border border-[#0786AD]/20 bg-[#0891b2]/10 p-2 text-[#39D5F2]">
+                <div className="rounded-xl border border-[#a584dd]/20 bg-[#a584dd]/10 p-2 text-[#6f4aa8]">
                   <Tag size={17} />
                 </div>
 
                 <div>
                   <h2 className="font-semibold">Publishing</h2>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[#6f6585]">
                     Control catalogue visibility.
                   </p>
                 </div>
@@ -514,10 +514,10 @@ export default function CreateProductPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/[0.14] bg-[#0e1a26] p-5">
+            <div className="rounded-2xl border border-[#e6dff7] bg-[#ffffff] p-5">
               <h2 className="font-semibold">After creation</h2>
 
-              <p className="mt-2 text-sm leading-6 text-slate-300">
+              <p className="mt-2 text-sm leading-6 text-[#4a405e]">
                 The product editor will let you configure variants,
                 option values, media, relationships and additional
                 catalogue settings.
@@ -532,8 +532,8 @@ export default function CreateProductPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#0786AD]/20 bg-[#0891b2]/[0.06] p-5">
-              <p className="text-xs leading-5 text-slate-300">
+            <div className="rounded-2xl border border-[#a584dd]/20 bg-[#a584dd]/[0.06] p-5">
+              <p className="text-xs leading-5 text-[#4a405e]">
                 Product creation is handled by the authenticated admin
                 API. Pricing, SKU and inventory are managed through the
                 variant and inventory domains after the product exists.
@@ -542,10 +542,10 @@ export default function CreateProductPage() {
           </aside>
         </div>
 
-        <div className="sticky bottom-4 z-10 flex flex-col-reverse gap-3 rounded-2xl border border-white/[0.16] bg-[#0a1520]/90 p-3 shadow-2xl backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
+        <div className="sticky bottom-4 z-10 flex flex-col-reverse gap-3 rounded-2xl border border-[#e6dff7] bg-[#ffffff]/90 p-3 shadow-2xl backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
           <Link
             href="/admin/products"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.15] px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.08] hover:text-white"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#e6dff7] px-4 py-2.5 text-sm font-medium text-[#3a3050] transition hover:bg-[#f1e9fc] hover:text-[#241b35]"
           >
             <ArrowLeft size={16} />
             Cancel
@@ -554,7 +554,7 @@ export default function CreateProductPage() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0891b2] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0b7f9d] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#a584dd] px-5 py-2.5 text-sm font-semibold text-[#241b35] transition hover:bg-[#6f4aa8] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {saving ? (
               <Loader2 size={17} className="animate-spin" />
@@ -575,7 +575,7 @@ function Header() {
     <div className="space-y-4">
       <Link
         href="/admin/products"
-        className="inline-flex items-center gap-2 text-sm text-[#39D5F2] transition hover:text-[#7DE8FA]"
+        className="inline-flex items-center gap-2 text-sm text-[#6f4aa8] transition hover:text-[#6f4aa8]"
       >
         <ArrowLeft size={15} />
         Back to products
@@ -583,7 +583,7 @@ function Header() {
 
       <div>
         <div className="flex items-center gap-3">
-          <div className="rounded-xl border border-[#0786AD]/20 bg-[#0891b2]/10 p-2.5 text-[#39D5F2]">
+          <div className="rounded-xl border border-[#a584dd]/20 bg-[#a584dd]/10 p-2.5 text-[#6f4aa8]">
             <Package size={20} />
           </div>
 
@@ -592,7 +592,7 @@ function Header() {
               Create product
             </h1>
 
-            <p className="mt-1 text-sm text-slate-300">
+            <p className="mt-1 text-sm text-[#4a405e]">
               Add the core catalogue information before configuring
               variants, media and relationships.
             </p>
@@ -615,16 +615,16 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0e1a26]">
-      <div className="border-b border-white/[0.14] px-5 py-4">
+    <section className="overflow-hidden rounded-2xl border border-[#e6dff7] bg-[#ffffff]">
+      <div className="border-b border-[#e6dff7] px-5 py-4">
         <div className="flex items-start gap-3">
-          <div className="mt-0.5 rounded-lg border border-white/[0.16] bg-white/[0.10] p-2 text-slate-300">
+          <div className="mt-0.5 rounded-lg border border-[#e6dff7] bg-[#f1e9fc] p-2 text-[#4a405e]">
             {icon}
           </div>
 
           <div>
             <h2 className="font-semibold">{title}</h2>
-            <p className="mt-1 text-xs leading-5 text-slate-400">
+            <p className="mt-1 text-xs leading-5 text-[#6f6585]">
               {description}
             </p>
           </div>
@@ -650,15 +650,15 @@ function Field({
   return (
     <div>
       <div className="mb-2 flex items-baseline justify-between gap-3">
-        <label className="text-sm font-medium text-slate-100">
+        <label className="text-sm font-medium text-[#2a2140]">
           {label}
           {required && (
-            <span className="ml-1 text-[#39D5F2]">*</span>
+            <span className="ml-1 text-[#6f4aa8]">*</span>
           )}
         </label>
 
         {hint && (
-          <span className="text-[11px] text-slate-400">
+          <span className="text-[11px] text-[#6f6585]">
             {hint}
           </span>
         )}
@@ -688,25 +688,25 @@ function TypeCard({
       onClick={onClick}
       className={`relative rounded-xl border p-4 text-left transition ${
         selected
-          ? "border-[#0786AD]/50 bg-[#0891b2]/10"
-          : "border-white/[0.16] bg-[#0d1924] hover:border-white/[0.15] hover:bg-white/[0.11]"
+          ? "border-[#a584dd]/50 bg-[#a584dd]/10"
+          : "border-[#e6dff7] bg-[#ffffff] hover:border-[#e6dff7] hover:bg-[#f1e9fc]"
       }`}
     >
       {selected && (
-        <span className="absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-[#0891b2] text-white">
+        <span className="absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-[#a584dd] text-[#241b35]">
           <Check size={12} />
         </span>
       )}
 
       <span
         className={`block text-sm font-semibold ${
-          selected ? "text-[#7DE8FA]" : "text-slate-100"
+          selected ? "text-[#6f4aa8]" : "text-[#2a2140]"
         }`}
       >
         {title}
       </span>
 
-      <span className="mt-1 block text-xs leading-5 text-slate-400">
+      <span className="mt-1 block text-xs leading-5 text-[#6f6585]">
         {description}
       </span>
     </button>
@@ -728,21 +728,21 @@ function Toggle({
     <button
       type="button"
       onClick={() => onChange(!checked)}
-      className="flex w-full items-center justify-between gap-4 rounded-xl border border-white/[0.14] bg-[#0d1924] p-3 text-left transition hover:bg-white/[0.11]"
+      className="flex w-full items-center justify-between gap-4 rounded-xl border border-[#e6dff7] bg-[#ffffff] p-3 text-left transition hover:bg-[#f1e9fc]"
     >
       <span>
-        <span className="block text-sm font-medium text-slate-200">
+        <span className="block text-sm font-medium text-[#3a3050]">
           {title}
         </span>
 
-        <span className="mt-1 block text-xs leading-5 text-slate-400">
+        <span className="mt-1 block text-xs leading-5 text-[#6f6585]">
           {description}
         </span>
       </span>
 
       <span
         className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-          checked ? "bg-[#0891b2]" : "bg-white/10"
+          checked ? "bg-[#a584dd]" : "bg-[#ece2fb]"
         }`}
       >
         <span
@@ -765,14 +765,14 @@ function ChecklistItem({
   return (
     <div
       className={`flex items-center gap-2 text-sm ${
-        muted ? "text-slate-400" : "text-slate-300"
+        muted ? "text-[#6f6585]" : "text-[#4a405e]"
       }`}
     >
       <span
         className={`flex h-5 w-5 items-center justify-center rounded-full ${
           muted
-            ? "border border-white/[0.15]"
-            : "bg-emerald-400/10 text-emerald-300"
+            ? "border border-[#e6dff7]"
+            : "bg-emerald-400/10 text-emerald-700"
         }`}
       >
         {!muted && <Check size={12} />}
@@ -794,8 +794,8 @@ function Alert({
     <div
       className={`rounded-xl border px-4 py-3 text-sm ${
         type === "error"
-          ? "border-red-400/20 bg-red-400/10 text-red-200"
-          : "border-emerald-400/20 bg-emerald-400/10 text-emerald-200"
+          ? "border-red-400/20 bg-red-400/10 text-red-700"
+          : "border-emerald-400/20 bg-emerald-400/10 text-emerald-700"
       }`}
     >
       {message}
@@ -804,4 +804,4 @@ function Alert({
 }
 
 const inputClass =
-  "w-full rounded-xl border border-white/[0.15] bg-[#09131c] px-3.5 py-2.5 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-[#0786AD] focus:ring-1 focus:ring-[#0786AD]/20";
+  "w-full rounded-xl border border-[#e6dff7] bg-[#ffffff] px-3.5 py-2.5 text-sm text-[#241b35] outline-none transition placeholder:text-[#6f6585] focus:border-[#a584dd] focus:ring-1 focus:ring-[#a584dd]/20";

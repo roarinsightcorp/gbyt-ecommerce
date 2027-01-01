@@ -5,14 +5,14 @@ export const theme = {
      ===================================================== */
 
   brand: {
-    name: "G-BYT",
-    primary: "#0786AD",
-    primaryDeep: "#05647F",
-    primaryDark: "#03465B",
-    primaryGlow: "#39D5F2",
-    primarySoft: "#E3F8FC",
+    name: "GBYT Global Links",
+    primary: "#8e6bc8",
+    primaryDeep: "#6f4aa8",
+    primaryDark: "#4f327d",
+    primaryGlow: "#9e7bd8",
+    primarySoft: "#f1e9fc",
 
-    accent: "#7C3AED",
+    accent: "#a87fe0",
     accentSoft: "#F1EAFE",
   },
 
@@ -21,13 +21,13 @@ export const theme = {
      ===================================================== */
 
   colors: {
-    primary: "#0786AD",
-    primaryDeep: "#05647F",
-    primaryDark: "#03465B",
-    primaryGlow: "#39D5F2",
-    primarySoft: "#E3F8FC",
+    primary: "#8e6bc8",
+    primaryDeep: "#6f4aa8",
+    primaryDark: "#4f327d",
+    primaryGlow: "#9e7bd8",
+    primarySoft: "#f1e9fc",
 
-    accent: "#7C3AED",
+    accent: "#a87fe0",
     accentSoft: "#F1EAFE",
 
     success: "#12805C",
@@ -136,15 +136,15 @@ export const theme = {
      ===================================================== */
 
   shadows: {
-    xs: "0 1px 2px rgba(7, 21, 29, 0.04)",
+    xs: "0 1px 2px rgba(60, 41, 100, 0.04)",
 
-    sm: "0 4px 14px rgba(7, 21, 29, 0.06)",
+    sm: "0 4px 14px rgba(60, 41, 100, 0.06)",
 
-    md: "0 10px 30px rgba(7, 21, 29, 0.09)",
+    md: "0 10px 30px rgba(60, 41, 100, 0.09)",
 
-    lg: "0 20px 55px rgba(7, 21, 29, 0.13)",
+    lg: "0 20px 55px rgba(60, 41, 100, 0.13)",
 
-    glow: "0 0 35px rgba(57, 213, 242, 0.18)",
+    glow: "0 0 35px rgba(196, 167, 245, 0.18)",
   },
 
   /* =====================================================

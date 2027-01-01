@@ -25,7 +25,7 @@ return ( <div
 role="dialog"
 aria-modal="true"
 aria-labelledby="auth-required-title"
-className="relative w-full max-w-md overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_30px_100px_rgba(3,70,91,0.22)]"
+className="relative w-full max-w-md overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_30px_100px_rgba(79, 50, 125,0.22)]"
 onMouseDown={(event) => event.stopPropagation()}
 > <div className="absolute inset-x-0 top-0 h-1 bg-[var(--primary)]" />
 
@@ -40,7 +40,7 @@ onMouseDown={(event) => event.stopPropagation()}
         ×
       </button>
 
-      <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--primary-soft)] text-[var(--primary)] shadow-[0_8px_30px_rgba(8,126,164,0.12)]">
+      <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--primary-soft)] text-[var(--primary)] shadow-[0_8px_30px_rgba(142, 107, 200,0.12)]">
         <svg
           width="26"
           height="26"
@@ -66,7 +66,7 @@ onMouseDown={(event) => event.stopPropagation()}
 
       <div className="pr-8">
         <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--primary)]">
-          G-BYT Account
+          GBYT Global Links Account
         </p>
 
         <h2
@@ -78,7 +78,7 @@ onMouseDown={(event) => event.stopPropagation()}
 
         <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
           To add products to your cart, you need to sign in
-          to your G-BYT account. If you don't have an account
+          to your GBYT Global Links account. If you don't have an account
           yet, you can create one in just a few moments.
         </p>
       </div>
@@ -87,7 +87,7 @@ onMouseDown={(event) => event.stopPropagation()}
         <button
           type="button"
           onClick={onSignIn}
-          className="rounded-2xl bg-[var(--primary)] px-5 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(8,126,164,0.22)] transition hover:-translate-y-0.5 hover:bg-[var(--primary-deep)]"
+          className="rounded-2xl bg-[var(--primary)] px-5 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(142, 107, 200,0.22)] transition hover:-translate-y-0.5 hover:bg-[var(--primary-deep)]"
         >
           Sign In
         </button>

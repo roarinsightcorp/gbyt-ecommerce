@@ -52,7 +52,7 @@ const defaultVariant =
 product.variants?.find((variant) => variant.is_default) ??
 product.variants?.[0];
 
-return ( <article className="group overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--surface)] shadow-[0_10px_30px_rgba(7,21,29,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_45px_rgba(7,21,29,0.12)]"> <div className="relative aspect-square overflow-hidden bg-[var(--surface-muted)]">
+return ( <article className="group overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--surface)] shadow-[0_10px_30px_rgba(60, 41, 100,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_45px_rgba(60, 41, 100,0.12)]"> <div className="relative aspect-square overflow-hidden bg-[var(--surface-muted)]">
 {image ? (
 <img
 src={image}
@@ -344,7 +344,7 @@ return ( <main className="min-h-screen bg-[var(--background)] text-[var(--foregr
     <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
       <div className="max-w-3xl">
         <span className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[var(--primary)] shadow-sm">
-          G-BYT Store
+          GBYT Global Links Store
         </span>
 
         <h1 className="mt-6 text-4xl font-extrabold tracking-[-0.045em] text-[var(--heading)] sm:text-5xl lg:text-6xl">
@@ -363,7 +363,7 @@ return ( <main className="min-h-screen bg-[var(--background)] text-[var(--foregr
 
       <form
         onSubmit={handleSearch}
-        className="mt-10 flex flex-col gap-3 rounded-[24px] border border-[var(--border)] bg-[var(--surface)]/80 p-3 shadow-[0_15px_45px_rgba(7,21,29,0.08)] backdrop-blur-xl sm:flex-row"
+        className="mt-10 flex flex-col gap-3 rounded-[24px] border border-[var(--border)] bg-[var(--surface)]/80 p-3 shadow-[0_15px_45px_rgba(60, 41, 100,0.08)] backdrop-blur-xl sm:flex-row"
       >
         <div className="flex min-h-12 flex-1 items-center rounded-xl border border-[var(--border)] bg-[var(--background)] px-4">
           <svg
@@ -404,7 +404,7 @@ return ( <main className="min-h-screen bg-[var(--background)] text-[var(--foregr
 
   <section className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8">
     <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
-      <aside className="h-fit rounded-[24px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[0_10px_30px_rgba(7,21,29,0.05)] lg:sticky lg:top-24">
+      <aside className="h-fit rounded-[24px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[0_10px_30px_rgba(60, 41, 100,0.05)] lg:sticky lg:top-24">
         <div className="flex items-center justify-between">
           <h2 className="font-bold text-[var(--heading)]">
             Filters

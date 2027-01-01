@@ -373,7 +373,13 @@ export default function ProductEditorPage() {
           return;
         }
 
-        setProduct(response);
+        setProduct({
+          ...response,
+          options: response.options ?? [],
+          variants: response.variants ?? [],
+          media: response.media ?? [],
+          relationships: response.relationships ?? [],
+        });
       } catch (requestError) {
         const message =
           requestError instanceof Error
@@ -491,7 +497,16 @@ export default function ProductEditorPage() {
           true,
         );
 
-      setProduct(updated);
+      setProduct({
+        ...updated,
+        options: updated.options ?? [],
+        variants: updated.variants ?? [],
+        media: updated.media ?? [],
+        relationships:
+          updated.relationships ??
+          product.relationships ??
+          [],
+      });
 
       setSuccess(
         "Product changes saved successfully.",
@@ -580,7 +595,7 @@ export default function ProductEditorPage() {
       <div className="space-y-6">
         <Link
           href="/admin/products"
-          className="inline-flex items-center gap-2 text-sm text-[#39D5F2] transition hover:text-[#7DE8FA]"
+          className="inline-flex items-center gap-2 text-sm text-[#6f4aa8] transition hover:text-[#6f4aa8]"
         >
           <ArrowLeft size={15} />
           Back to products
@@ -589,22 +604,22 @@ export default function ProductEditorPage() {
         <div className="rounded-2xl border border-red-400/20 bg-red-400/[0.06] p-6">
           <div className="flex items-start gap-3">
             <AlertCircle
-              className="mt-0.5 shrink-0 text-red-300"
+              className="mt-0.5 shrink-0 text-red-700"
               size={19}
             />
 
             <div>
-              <h1 className="font-semibold text-red-100">
+              <h1 className="font-semibold text-red-700">
                 Product could not be loaded
               </h1>
 
-              <p className="mt-1 text-sm text-red-100/60">
+              <p className="mt-1 text-sm text-red-700/60">
                 {error ||
                   "The requested product does not exist."}
               </p>
 
               {productSlug && (
-                <p className="mt-3 break-all font-mono text-xs text-red-100/40">
+                <p className="mt-3 break-all font-mono text-xs text-red-700/40">
                   Requested slug: {productSlug}
                 </p>
               )}
@@ -619,7 +634,7 @@ export default function ProductEditorPage() {
                   initial: true,
                 })
               }
-              className="inline-flex items-center gap-2 rounded-xl border border-red-300/20 px-4 py-2.5 text-sm font-semibold text-red-100/80 transition hover:bg-red-300/10 hover:text-red-100"
+              className="inline-flex items-center gap-2 rounded-xl border border-red-300/20 px-4 py-2.5 text-sm font-semibold text-red-700/80 transition hover:bg-red-300/10 hover:text-red-700"
             >
               <RefreshCw size={15} />
               Try again
@@ -627,7 +642,7 @@ export default function ProductEditorPage() {
 
             <Link
               href="/admin/products"
-              className="inline-flex items-center gap-2 rounded-xl bg-white/[0.10] px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/[0.1] hover:text-white"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#f1e9fc] px-4 py-2.5 text-sm font-semibold text-[#3a3050] transition hover:bg-[#f1e9fc] hover:text-[#241b35]"
             >
               <ArrowLeft size={15} />
               Products
@@ -643,7 +658,7 @@ export default function ProductEditorPage() {
       <header className="space-y-4">
         <Link
           href="/admin/products"
-          className="inline-flex items-center gap-2 text-sm text-[#39D5F2] transition hover:text-[#7DE8FA]"
+          className="inline-flex items-center gap-2 text-sm text-[#6f4aa8] transition hover:text-[#6f4aa8]"
         >
           <ArrowLeft size={15} />
           Back to products
@@ -651,7 +666,7 @@ export default function ProductEditorPage() {
 
         <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
           <div className="flex items-start gap-3">
-            <div className="rounded-xl border border-[#0786AD]/20 bg-[#0891b2]/10 p-3 text-[#39D5F2]">
+            <div className="rounded-xl border border-[#a584dd]/20 bg-[#a584dd]/10 p-3 text-[#6f4aa8]">
               <Package size={21} />
             </div>
 
@@ -672,11 +687,11 @@ export default function ProductEditorPage() {
                 )}
               </div>
 
-              <p className="mt-1 break-all font-mono text-xs text-slate-400">
+              <p className="mt-1 break-all font-mono text-xs text-[#6f6585]">
                 /{product.slug}
               </p>
 
-              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[#6f6585]">
                 <span>
                   Product #{product.id}
                 </span>
@@ -700,7 +715,7 @@ export default function ProductEditorPage() {
               disabled={
                 refreshing || saving
               }
-              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.15] bg-[#0e1a26] px-3.5 py-2.5 text-sm text-slate-200 transition hover:bg-white/[0.08] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#e6dff7] bg-[#ffffff] px-3.5 py-2.5 text-sm text-[#3a3050] transition hover:bg-[#f1e9fc] hover:text-[#241b35] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <RefreshCw
                 size={15}
@@ -727,7 +742,7 @@ export default function ProductEditorPage() {
                 product.status ===
                   "ARCHIVED"
               }
-              className="inline-flex items-center gap-2 rounded-xl border border-red-400/15 bg-red-400/[0.05] px-3.5 py-2.5 text-sm text-red-200/70 transition hover:bg-red-400/10 hover:text-red-100 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-xl border border-red-400/15 bg-red-400/[0.05] px-3.5 py-2.5 text-sm text-red-700/70 transition hover:bg-red-400/10 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Trash2 size={15} />
               Archive
@@ -754,7 +769,7 @@ export default function ProductEditorPage() {
       )}
 
       <div className="grid gap-6 xl:grid-cols-[230px_minmax(0,1fr)]">
-        <aside className="h-fit rounded-2xl border border-white/[0.14] bg-[#0e1a26] p-2 xl:sticky xl:top-5">
+        <aside className="h-fit rounded-2xl border border-[#e6dff7] bg-[#ffffff] p-2 xl:sticky xl:top-5">
           <NavigationButton
             active={
               activeSection ===
@@ -1254,8 +1269,8 @@ function OverviewSection({
                     className={`rounded-xl border p-4 text-left transition ${
                       productType ===
                       type.value
-                        ? "border-[#0786AD]/50 bg-[#0891b2]/10"
-                        : "border-white/[0.16] bg-[#0d1924] hover:bg-white/[0.11]"
+                        ? "border-[#a584dd]/50 bg-[#a584dd]/10"
+                        : "border-[#e6dff7] bg-[#ffffff] hover:bg-[#f1e9fc]"
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -1267,7 +1282,7 @@ function OverviewSection({
 
                       {productType ===
                         type.value && (
-                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0891b2]">
+                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#a584dd]">
                           <Check
                             size={
                               12
@@ -1277,7 +1292,7 @@ function OverviewSection({
                       )}
                     </div>
 
-                    <p className="mt-1 text-xs leading-5 text-slate-400">
+                    <p className="mt-1 text-xs leading-5 text-[#6f6585]">
                       {
                         type.description
                       }
@@ -1822,7 +1837,7 @@ function OptionCard({
               maxLength={255}
             />
 
-            <label className="flex items-center gap-2 rounded-xl border border-white/[0.16] px-3 text-xs text-slate-300">
+            <label className="flex items-center gap-2 rounded-xl border border-[#e6dff7] px-3 text-xs text-[#4a405e]">
               <input
                 type="checkbox"
                 checked={required}
@@ -1832,12 +1847,12 @@ function OptionCard({
                       .checked,
                   )
                 }
-                className="accent-[#0786AD]"
+                className="accent-[#a584dd]"
               />
               Required
             </label>
 
-            <label className="flex items-center gap-2 rounded-xl border border-white/[0.16] px-3 text-xs text-slate-300">
+            <label className="flex items-center gap-2 rounded-xl border border-[#e6dff7] px-3 text-xs text-[#4a405e]">
               <input
                 type="checkbox"
                 checked={active}
@@ -1847,7 +1862,7 @@ function OptionCard({
                       .checked,
                   )
                 }
-                className="accent-[#0786AD]"
+                className="accent-[#a584dd]"
               />
               Active
             </label>
@@ -1888,14 +1903,14 @@ function OptionCard({
         </div>
       </div>
 
-      <div className="mt-5 border-t border-white/[0.14] pt-5">
+      <div className="mt-5 border-t border-[#e6dff7] pt-5">
         <div className="mb-3 flex items-center justify-between">
           <div>
             <h3 className="text-sm font-semibold">
               Values
             </h3>
 
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-[#6f6585]">
               {option.values.length}{" "}
               configured value
               {option.values.length ===
@@ -2121,7 +2136,7 @@ function OptionValueChip({
 
   if (editing) {
     return (
-      <div className="flex items-center gap-2 rounded-xl border border-[#0786AD]/30 bg-[#0891b2]/[0.06] p-1.5">
+      <div className="flex items-center gap-2 rounded-xl border border-[#a584dd]/30 bg-[#a584dd]/[0.06] p-1.5">
         <input
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
@@ -2137,7 +2152,7 @@ function OptionValueChip({
             }
           }}
           maxLength={255}
-          className="min-w-0 flex-1 bg-transparent px-2 text-xs text-white outline-none"
+          className="min-w-0 flex-1 bg-transparent px-2 text-xs text-[#241b35] outline-none"
           autoFocus
           disabled={saving}
         />
@@ -2146,7 +2161,7 @@ function OptionValueChip({
           type="button"
           onClick={() => void save()}
           disabled={saving || deleting}
-          className="rounded-lg p-1.5 text-emerald-300 hover:bg-emerald-400/10 disabled:opacity-40"
+          className="rounded-lg p-1.5 text-emerald-700 hover:bg-emerald-400/10 disabled:opacity-40"
           aria-label="Save option value"
         >
           {saving ? (
@@ -2163,7 +2178,7 @@ function OptionValueChip({
             setEditing(false);
           }}
           disabled={saving || deleting}
-          className="rounded-lg p-1.5 text-slate-300 hover:bg-white/5 disabled:opacity-40"
+          className="rounded-lg p-1.5 text-[#4a405e] hover:bg-[#f1e9fc] disabled:opacity-40"
           aria-label="Cancel editing"
         >
           <X size={13} />
@@ -2173,8 +2188,8 @@ function OptionValueChip({
   }
 
   return (
-    <div className="group flex items-center gap-1 rounded-xl border border-white/[0.16] bg-[#0e1a26] px-3 py-1.5">
-      <span className="min-w-0 truncate text-xs text-slate-200">
+    <div className="group flex items-center gap-1 rounded-xl border border-[#e6dff7] bg-[#ffffff] px-3 py-1.5">
+      <span className="min-w-0 truncate text-xs text-[#3a3050]">
         {value.value}
       </span>
 
@@ -2182,7 +2197,7 @@ function OptionValueChip({
         type="button"
         onClick={() => setEditing(true)}
         disabled={deleting}
-        className="ml-1 rounded p-1 text-slate-400 opacity-0 transition group-hover:opacity-100 hover:bg-white/5 hover:text-slate-200 disabled:opacity-40"
+        className="ml-1 rounded p-1 text-[#6f6585] opacity-0 transition group-hover:opacity-100 hover:bg-[#f1e9fc] hover:text-[#3a3050] disabled:opacity-40"
         aria-label={`Edit ${value.value}`}
       >
         <Settings2 size={11} />
@@ -2192,7 +2207,7 @@ function OptionValueChip({
         type="button"
         onClick={() => void remove()}
         disabled={deleting}
-        className="rounded p-1 text-slate-400 opacity-0 transition group-hover:opacity-100 hover:bg-red-400/10 hover:text-red-300 disabled:opacity-40"
+        className="rounded p-1 text-[#6f6585] opacity-0 transition group-hover:opacity-100 hover:bg-red-400/10 hover:text-red-700 disabled:opacity-40"
         aria-label={`Delete ${value.value}`}
       >
         {deleting ? (
@@ -2728,24 +2743,24 @@ function VariantCard({
       <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-sm font-semibold text-slate-100">
+            <span className="font-mono text-sm font-semibold text-[#2a2140]">
               {variant.sku}
             </span>
 
             {variant.is_default && (
-              <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-1 text-[10px] font-medium text-emerald-200">
+              <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-1 text-[10px] font-medium text-emerald-700">
                 Default
               </span>
             )}
 
             {!variant.is_active && (
-              <span className="rounded-full border border-white/[0.15] bg-white/[0.055] px-2 py-1 text-[10px] text-slate-400">
+              <span className="rounded-full border border-[#e6dff7] bg-[#f1e9fc] px-2 py-1 text-[10px] text-[#6f6585]">
                 Inactive
               </span>
             )}
           </div>
 
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[#6f6585]">
             {variant.name || "Unnamed variant"} ·{" "}
             {formatNaira(variant.price)}
           </p>
@@ -2787,7 +2802,7 @@ function VariantCard({
       </div>
 
       {expanded && (
-        <div className="mt-5 border-t border-white/[0.14] pt-5">
+        <div className="mt-5 border-t border-[#e6dff7] pt-5">
           <div className="grid gap-5 md:grid-cols-2">
             <Field label="Variant name">
               <input
@@ -3174,8 +3189,8 @@ function MediaCard({
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0e1a26]">
-      <div className="aspect-video bg-[#09131c]">
+    <div className="overflow-hidden rounded-2xl border border-[#e6dff7] bg-[#ffffff]">
+      <div className="aspect-video bg-[#ffffff]">
         {media.media_type === "IMAGE" ? (
           <img
             src={media.url}
@@ -3190,7 +3205,7 @@ function MediaCard({
             }}
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-slate-400">
+          <div className="flex h-full items-center justify-center text-[#6f6585]">
             {media.media_type}
           </div>
         )}
@@ -3198,18 +3213,18 @@ function MediaCard({
 
       <div className="space-y-3 p-4">
         <div className="flex items-center justify-between gap-3">
-          <span className="text-xs font-medium text-slate-200">
+          <span className="text-xs font-medium text-[#3a3050]">
             {media.media_type}
           </span>
 
           {media.is_primary && (
-            <span className="rounded-full bg-[#0891b2]/10 px-2 py-1 text-[10px] text-[#7DE8FA]">
+            <span className="rounded-full bg-[#a584dd]/10 px-2 py-1 text-[10px] text-[#6f4aa8]">
               Primary
             </span>
           )}
         </div>
 
-        <p className="truncate text-xs text-slate-400">
+        <p className="truncate text-xs text-[#6f6585]">
           {media.title || media.url}
         </p>
 
@@ -3500,19 +3515,19 @@ function RelationshipsSection({
         />
       ) : (
         <Panel title="Configured relationships">
-          <div className="divide-y divide-white/[0.10]">
+          <div className="divide-y divide-[#ece5f8]">
             {product.relationships.map((relationship) => (
               <div
                 key={relationship.id}
                 className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-slate-200">
+                  <p className="truncate text-sm font-medium text-[#3a3050]">
                     {relationship.target_product_name ||
                       `Product #${relationship.target_product}`}
                   </p>
 
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-[#6f6585]">
                     {formatRelationshipType(
                       relationship.relationship_type,
                     )}
@@ -3557,8 +3572,8 @@ function NavigationButton({
       onClick={onClick}
       className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition ${
         active
-          ? "bg-[#0891b2]/10 text-[#7DE8FA]"
-          : "text-slate-300 hover:bg-white/[0.11] hover:text-slate-100"
+          ? "bg-[#a584dd]/10 text-[#6f4aa8]"
+          : "text-[#4a405e] hover:bg-[#f1e9fc] hover:text-[#2a2140]"
       }`}
       aria-current={active ? "page" : undefined}
     >
@@ -3569,7 +3584,7 @@ function NavigationButton({
       {typeof count === "number" && (
         <span
           className={`text-xs ${
-            active ? "text-[#39D5F2]" : "text-slate-400"
+            active ? "text-[#6f4aa8]" : "text-[#6f6585]"
           }`}
         >
           {count}
@@ -3593,14 +3608,14 @@ function SectionHeader({
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
       <div className="flex items-start gap-3">
-        <div className="rounded-xl border border-white/[0.16] bg-white/[0.10] p-2.5 text-slate-300">
+        <div className="rounded-xl border border-[#e6dff7] bg-[#f1e9fc] p-2.5 text-[#4a405e]">
           {icon}
         </div>
 
         <div>
           <h2 className="text-lg font-semibold">{title}</h2>
 
-          <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-400">
+          <p className="mt-1 max-w-2xl text-sm leading-6 text-[#6f6585]">
             {description}
           </p>
         </div>
@@ -3621,16 +3636,16 @@ function Panel({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-white/[0.14] bg-[#0e1a26] p-5">
+    <section className="rounded-2xl border border-[#e6dff7] bg-[#ffffff] p-5">
       {title && (
         <div className="mb-5 flex items-center gap-2">
           {icon && (
-            <span className="text-slate-400">
+            <span className="text-[#6f6585]">
               {icon}
             </span>
           )}
 
-          <h3 className="text-sm font-semibold text-slate-100">
+          <h3 className="text-sm font-semibold text-[#2a2140]">
             {title}
           </h3>
         </div>
@@ -3652,11 +3667,11 @@ function Field({
 }) {
   return (
     <div>
-      <label className="mb-2 block text-sm font-medium text-slate-200">
+      <label className="mb-2 block text-sm font-medium text-[#3a3050]">
         {label}
 
         {required && (
-          <span className="ml-1 text-[#39D5F2]">
+          <span className="ml-1 text-[#6f4aa8]">
             *
           </span>
         )}
@@ -3684,21 +3699,21 @@ function Toggle({
       onClick={() => onChange(!checked)}
       role="switch"
       aria-checked={checked}
-      className="flex w-full items-center justify-between gap-4 rounded-xl border border-white/[0.14] bg-[#0d1924] p-3 text-left transition hover:bg-white/[0.11]"
+      className="flex w-full items-center justify-between gap-4 rounded-xl border border-[#e6dff7] bg-[#ffffff] p-3 text-left transition hover:bg-[#f1e9fc]"
     >
       <span>
-        <span className="block text-sm font-medium text-slate-200">
+        <span className="block text-sm font-medium text-[#3a3050]">
           {title}
         </span>
 
-        <span className="mt-1 block text-xs leading-5 text-slate-400">
+        <span className="mt-1 block text-xs leading-5 text-[#6f6585]">
           {description}
         </span>
       </span>
 
       <span
         className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-          checked ? "bg-[#0891b2]" : "bg-white/10"
+          checked ? "bg-[#a584dd]" : "bg-[#ece2fb]"
         }`}
       >
         <span
@@ -3718,13 +3733,13 @@ function StatusBadge({
 }) {
   const classes: Record<ProductStatus, string> = {
     DRAFT:
-      "border-amber-400/20 bg-amber-400/10 text-amber-200",
+      "border-amber-400/20 bg-amber-400/10 text-amber-700",
     ACTIVE:
-      "border-emerald-400/20 bg-emerald-400/10 text-emerald-200",
+      "border-emerald-400/20 bg-emerald-400/10 text-emerald-700",
     INACTIVE:
-      "border-white/[0.15] bg-white/[0.11] text-slate-300",
+      "border-[#e6dff7] bg-[#f1e9fc] text-[#4a405e]",
     ARCHIVED:
-      "border-red-400/20 bg-red-400/10 text-red-200",
+      "border-red-400/20 bg-red-400/10 text-red-700",
   };
 
   return (
@@ -3746,16 +3761,16 @@ function EmptyState({
   description: string;
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-white/[0.16] bg-[#0c1721] p-10 text-center">
-      <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.16] bg-white/[0.055] text-slate-400">
+    <div className="rounded-2xl border border-dashed border-[#e6dff7] bg-[#ffffff] p-10 text-center">
+      <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-[#e6dff7] bg-[#f1e9fc] text-[#6f6585]">
         {icon}
       </div>
 
-      <h3 className="mt-4 text-sm font-semibold text-slate-200">
+      <h3 className="mt-4 text-sm font-semibold text-[#3a3050]">
         {title}
       </h3>
 
-      <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-400">
+      <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#6f6585]">
         {description}
       </p>
     </div>
@@ -3765,15 +3780,15 @@ function EmptyState({
 function LoadingState() {
   return (
     <div className="space-y-6">
-      <div className="h-4 w-32 animate-pulse rounded bg-white/[0.08]" />
-      <div className="h-10 w-72 animate-pulse rounded bg-white/[0.08]" />
+      <div className="h-4 w-32 animate-pulse rounded bg-[#f1e9fc]" />
+      <div className="h-10 w-72 animate-pulse rounded bg-[#f1e9fc]" />
 
       <div className="grid gap-6 xl:grid-cols-[230px_minmax(0,1fr)]">
-        <div className="h-64 animate-pulse rounded-2xl bg-[#0e1a26]" />
+        <div className="h-64 animate-pulse rounded-2xl bg-[#ffffff]" />
 
         <div className="space-y-4">
-          <div className="h-48 animate-pulse rounded-2xl bg-[#0e1a26]" />
-          <div className="h-64 animate-pulse rounded-2xl bg-[#0e1a26]" />
+          <div className="h-48 animate-pulse rounded-2xl bg-[#ffffff]" />
+          <div className="h-64 animate-pulse rounded-2xl bg-[#ffffff]" />
         </div>
       </div>
     </div>
@@ -3794,8 +3809,8 @@ function Alert({
       role="alert"
       className={`flex items-start justify-between gap-4 rounded-xl border px-4 py-3 text-sm ${
         type === "error"
-          ? "border-red-400/20 bg-red-400/10 text-red-200"
-          : "border-emerald-400/20 bg-emerald-400/10 text-emerald-200"
+          ? "border-red-400/20 bg-red-400/10 text-red-700"
+          : "border-emerald-400/20 bg-emerald-400/10 text-emerald-700"
       }`}
     >
       <div className="flex items-start gap-2">
@@ -3848,13 +3863,13 @@ function formatRelationshipType(value: string) {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-white/[0.15] bg-[#09131c] px-3.5 py-2.5 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-[#0786AD] focus:ring-1 focus:ring-[#0786AD]/20 disabled:cursor-not-allowed disabled:opacity-50";
+  "w-full rounded-xl border border-[#e6dff7] bg-[#ffffff] px-3.5 py-2.5 text-sm text-[#241b35] outline-none transition placeholder:text-[#6f6585] focus:border-[#a584dd] focus:ring-1 focus:ring-[#a584dd]/20 disabled:cursor-not-allowed disabled:opacity-50";
 
 const primaryButton =
-  "inline-flex items-center justify-center gap-2 rounded-xl bg-[#0891b2] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0b7f9d] disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-xl bg-[#a584dd] px-4 py-2.5 text-sm font-semibold text-[#241b35] transition hover:bg-[#6f4aa8] disabled:cursor-not-allowed disabled:opacity-50";
 
 const smallButton =
-  "inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.15] bg-[#0e1a26] px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-white/[0.10] hover:text-white disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-xl border border-[#e6dff7] bg-[#ffffff] px-3 py-2 text-xs font-medium text-[#3a3050] transition hover:bg-[#f1e9fc] hover:text-[#241b35] disabled:opacity-50";
 
 const dangerButton =
-  "inline-flex items-center justify-center gap-2 rounded-xl border border-red-400/15 bg-red-400/[0.05] px-3 py-2 text-xs font-medium text-red-200/70 transition hover:bg-red-400/10 hover:text-red-100 disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex items-center justify-center gap-2 rounded-xl border border-red-400/15 bg-red-400/[0.05] px-3 py-2 text-xs font-medium text-red-700/70 transition hover:bg-red-400/10 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-40";

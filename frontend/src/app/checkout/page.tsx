@@ -14,7 +14,6 @@ import {
   LockKeyhole,
   Mail,
   MapPin,
-  Moon,
   Package,
   Phone,
   Plus,
@@ -22,7 +21,6 @@ import {
   ShieldCheck,
   ShoppingBag,
   Sparkles,
-  Sun,
   Truck,
   User,
 } from "lucide-react";
@@ -151,10 +149,6 @@ export default function CheckoutPage() {
     tax_rate: "0.00",
   });
 
-  const [theme, setTheme] = useState<"light" | "dark">(
-    "light"
-  );
-
   /* ==============================================================
      AUTH GUARD
   ============================================================== */
@@ -168,49 +162,6 @@ export default function CheckoutPage() {
     isAuthenticated,
     router,
   ]);
-
-  /* ==============================================================
-     THEME
-  ============================================================== */
-
-  useEffect(() => {
-    const savedTheme =
-      window.localStorage.getItem("gbyt-theme");
-
-    const preferredTheme =
-      savedTheme === "dark" ||
-      savedTheme === "light"
-        ? savedTheme
-        : window.matchMedia(
-            "(prefers-color-scheme: dark)"
-          ).matches
-        ? "dark"
-        : "light";
-
-    setTheme(preferredTheme);
-
-    document.documentElement.classList.toggle(
-      "dark",
-      preferredTheme === "dark"
-    );
-  }, []);
-
-  function toggleTheme() {
-    const nextTheme =
-      theme === "dark" ? "light" : "dark";
-
-    setTheme(nextTheme);
-
-    document.documentElement.classList.toggle(
-      "dark",
-      nextTheme === "dark"
-    );
-
-    window.localStorage.setItem(
-      "gbyt-theme",
-      nextTheme
-    );
-  }
 
   /* ==============================================================
      PREFILL USER
@@ -683,10 +634,7 @@ export default function CheckoutPage() {
     addressesLoading
   ) {
     return (
-      <CheckoutLoading
-        theme={theme}
-        onToggleTheme={toggleTheme}
-      />
+      <CheckoutLoading />
     );
   }
 
@@ -696,27 +644,20 @@ export default function CheckoutPage() {
 
   if (items.length === 0) {
     return (
-      <main className="relative min-h-screen overflow-hidden bg-[#f4f7fa] !text-slate-950 dark:bg-[#05090e] dark:!text-white">
+      <main className="relative min-h-screen overflow-hidden bg-[#faf8ff] !text-slate-950 dark:bg-[#faf8ff] dark:!text-white">
         <AmbientBackground />
 
         <div className="relative mx-auto flex min-h-screen max-w-4xl items-center justify-center px-4 py-12 sm:px-6">
-          <div className="absolute right-4 top-5 sm:right-8">
-            <ThemeToggle
-              theme={theme}
-              onToggle={toggleTheme}
-            />
-          </div>
-
           <div className="w-full rounded-[2rem] border border-slate-200 bg-white p-8 text-center shadow-[0_25px_80px_rgba(15,23,42,0.10)] dark:border-white/10 dark:bg-[#0b1119] sm:p-14">
-            <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-[2rem] bg-cyan-500/10">
-              <ShoppingBag className="h-10 w-10 text-cyan-600 dark:text-cyan-300" />
+            <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-[2rem] bg-violet-500/10">
+              <ShoppingBag className="h-10 w-10 text-violet-600 dark:text-violet-300" />
             </div>
 
             <div className="mx-auto mt-8 max-w-lg">
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-300" />
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
 
-                <span className="text-[10px] font-black uppercase tracking-[0.18em] !text-cyan-700 dark:!text-cyan-300">
+                <span className="text-[10px] font-black uppercase tracking-[0.18em] !text-violet-700 dark:!text-violet-300">
                   Checkout
                 </span>
               </div>
@@ -734,7 +675,7 @@ export default function CheckoutPage() {
 
             <Link
               href="/products"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#05627F] via-[#087EA4] to-[#0b8fb7] px-6 py-3.5 text-sm font-black text-white shadow-lg shadow-cyan-900/20 transition hover:-translate-y-0.5 hover:shadow-xl"
+              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#6f4aa8] via-[#8e6bc8] to-[#a584dd] px-6 py-3.5 text-sm font-black text-white shadow-lg shadow-violet-900/20 transition hover:-translate-y-0.5 hover:shadow-xl"
             >
               <ShoppingBag className="h-4 w-4" />
               Continue Shopping
@@ -751,7 +692,7 @@ export default function CheckoutPage() {
   ============================================================== */
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f4f7fa] !text-slate-950 dark:bg-[#05090e] dark:!text-white">
+    <main className="relative min-h-screen overflow-hidden bg-[#faf8ff] !text-slate-950 dark:bg-[#faf8ff] dark:!text-white">
       <AmbientBackground />
 
       <div className="relative mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8 lg:py-10">
@@ -763,7 +704,7 @@ export default function CheckoutPage() {
         <div className="mb-8 flex items-center justify-between">
           <Link
             href="/cart"
-            className="group inline-flex items-center gap-2 rounded-xl px-2 py-2 text-sm font-bold !text-slate-700 transition hover:!text-cyan-700 dark:!text-slate-200 dark:hover:!text-cyan-300"
+            className="group inline-flex items-center gap-2 rounded-xl px-2 py-2 text-sm font-bold !text-slate-700 transition hover:!text-violet-700 dark:!text-slate-200 dark:hover:!text-violet-300"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
             Back to Cart
@@ -775,10 +716,6 @@ export default function CheckoutPage() {
               Secure checkout
             </div>
 
-            <ThemeToggle
-              theme={theme}
-              onToggle={toggleTheme}
-            />
           </div>
         </div>
 
@@ -787,10 +724,10 @@ export default function CheckoutPage() {
         ====================================================== */}
 
         <header className="mb-9">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1.5">
-            <CreditCard className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-300" />
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1.5">
+            <CreditCard className="h-3.5 w-3.5 text-violet-700 dark:text-violet-300" />
 
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] !text-cyan-700 dark:!text-cyan-300">
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] !text-violet-700 dark:!text-violet-300">
               Secure Checkout
             </span>
           </div>
@@ -983,7 +920,7 @@ export default function CheckoutPage() {
                   className={`rounded-xl px-4 py-2.5 text-xs font-black transition ${
                     addressMode === "saved" &&
                     addresses.length > 0
-                      ? "bg-cyan-500 text-white shadow-lg shadow-cyan-500/20"
+                      ? "bg-violet-500 text-white shadow-lg shadow-violet-500/20"
                       : "border border-slate-200 bg-slate-50 !text-slate-700 dark:border-white/10 dark:bg-white/[0.03] dark:!text-slate-300"
                   } disabled:cursor-not-allowed disabled:opacity-50`}
                 >
@@ -997,7 +934,7 @@ export default function CheckoutPage() {
                   }
                   className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition ${
                     addressMode === "new"
-                      ? "bg-cyan-500 text-white shadow-lg shadow-cyan-500/20"
+                      ? "bg-violet-500 text-white shadow-lg shadow-violet-500/20"
                       : "border border-slate-200 bg-slate-50 !text-slate-700 dark:border-white/10 dark:bg-white/[0.03] dark:!text-slate-300"
                   }`}
                 >
@@ -1029,15 +966,15 @@ export default function CheckoutPage() {
                             }
                             className={`w-full rounded-2xl border p-4 text-left transition ${
                               selected
-                                ? "border-cyan-500 bg-cyan-500/[0.06] shadow-[0_10px_35px_rgba(8,126,164,0.08)]"
-                                : "border-slate-200 bg-slate-50 hover:border-cyan-300/70 dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-cyan-400/30"
+                                ? "border-violet-500 bg-violet-500/[0.06] shadow-[0_10px_35px_rgba(142, 107, 200,0.08)]"
+                                : "border-slate-200 bg-slate-50 hover:border-violet-300/70 dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-violet-400/30"
                             }`}
                           >
                             <div className="flex items-start gap-3">
                               <div
                                 className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                                   selected
-                                    ? "bg-cyan-500 text-white"
+                                    ? "bg-violet-500 text-white"
                                     : "bg-slate-100 !text-slate-600 dark:bg-white/[0.06] dark:!text-slate-300"
                                 }`}
                               >
@@ -1096,7 +1033,7 @@ export default function CheckoutPage() {
                               <div
                                 className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${
                                   selected
-                                    ? "border-cyan-500 bg-cyan-500 text-white"
+                                    ? "border-violet-500 bg-violet-500 text-white"
                                     : "border-slate-300 dark:border-slate-600"
                                 }`}
                               >
@@ -1112,7 +1049,7 @@ export default function CheckoutPage() {
 
                     <Link
                       href="/account/addresses"
-                      className="inline-flex items-center gap-2 text-xs font-black !text-cyan-700 transition hover:!text-cyan-500 dark:!text-cyan-300"
+                      className="inline-flex items-center gap-2 text-xs font-black !text-violet-700 transition hover:!text-violet-500 dark:!text-violet-300"
                     >
                       Manage saved addresses
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -1220,9 +1157,9 @@ export default function CheckoutPage() {
 
               {addresses.length ===
                 0 && (
-                <div className="mt-6 rounded-2xl border border-cyan-200 bg-cyan-50 p-4 dark:border-cyan-400/10 dark:bg-cyan-400/[0.05]">
+                <div className="mt-6 rounded-2xl border border-violet-200 bg-violet-50 p-4 dark:border-violet-400/10 dark:bg-violet-400/[0.05]">
                   <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-cyan-600 dark:text-cyan-300" />
+                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-violet-600 dark:text-violet-300" />
 
                     <div>
                       <p className="text-sm font-black !text-slate-950 dark:!text-white">
@@ -1302,14 +1239,14 @@ export default function CheckoutPage() {
                         }
                         className={`group flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition duration-200 ${
                           selected
-                            ? "border-cyan-500 bg-cyan-500/[0.08] shadow-[0_10px_35px_rgba(8,126,164,0.10)]"
-                            : "border-slate-200 bg-slate-50 hover:border-cyan-300/70 dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-cyan-400/30"
+                            ? "border-violet-500 bg-violet-500/[0.08] shadow-[0_10px_35px_rgba(142, 107, 200,0.10)]"
+                            : "border-slate-200 bg-slate-50 hover:border-violet-300/70 dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-violet-400/30"
                         }`}
                       >
                         <div
                           className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
                             selected
-                              ? "bg-cyan-500 text-white"
+                              ? "bg-violet-500 text-white"
                               : "bg-slate-100 !text-slate-600 dark:bg-white/[0.06] dark:!text-slate-300"
                           }`}
                         >
@@ -1339,7 +1276,7 @@ export default function CheckoutPage() {
                         <div
                           className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${
                             selected
-                              ? "border-cyan-500 bg-cyan-500 text-white"
+                              ? "border-violet-500 bg-violet-500 text-white"
                               : "border-slate-300 dark:border-slate-600"
                           }`}
                         >
@@ -1353,8 +1290,8 @@ export default function CheckoutPage() {
                 )}
               </div>
 
-              <div className="mt-4 rounded-xl border border-cyan-200 bg-cyan-50 p-3 dark:border-cyan-400/10 dark:bg-cyan-400/[0.04]">
-                <p className="text-[11px] font-medium leading-5 !text-cyan-800 dark:!text-cyan-300">
+              <div className="mt-4 rounded-xl border border-violet-200 bg-violet-50 p-3 dark:border-violet-400/10 dark:bg-violet-400/[0.04]">
+                <p className="text-[11px] font-medium leading-5 !text-violet-800 dark:!text-violet-300">
                   The shipping fee shown in the summary
                   is set by the store. Your selected
                   delivery method is added to the
@@ -1391,7 +1328,7 @@ export default function CheckoutPage() {
                   }
                   rows={4}
                   placeholder="Add a landmark, preferred delivery instruction, or anything the courier should know..."
-                  className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-sm font-medium !text-slate-950 shadow-sm outline-none transition placeholder:!text-slate-500 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/10 dark:border-white/20 dark:bg-[#111923] dark:!text-white dark:placeholder:!text-slate-400"
+                  className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-sm font-medium !text-slate-950 shadow-sm outline-none transition placeholder:!text-slate-500 focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 dark:border-white/20 dark:bg-[#111923] dark:!text-white dark:placeholder:!text-slate-400"
                 />
               </div>
             </section>
@@ -1411,9 +1348,9 @@ export default function CheckoutPage() {
                 description="You'll be redirected to Paystack to complete payment."
               />
 
-              <div className="mt-7 flex items-center gap-4 rounded-2xl border border-cyan-200 bg-cyan-50 p-4 dark:border-cyan-400/10 dark:bg-cyan-400/[0.05]">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10">
-                  <CreditCard className="h-5 w-5 text-cyan-600 dark:text-cyan-300" />
+              <div className="mt-7 flex items-center gap-4 rounded-2xl border border-violet-200 bg-violet-50 p-4 dark:border-violet-400/10 dark:bg-violet-400/[0.05]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-500/10">
+                  <CreditCard className="h-5 w-5 text-violet-600 dark:text-violet-300" />
                 </div>
 
                 <div>
@@ -1444,7 +1381,7 @@ export default function CheckoutPage() {
 
           <aside className="lg:sticky lg:top-6">
             <div className="relative overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-[0_20px_70px_rgba(15,23,42,0.09)] dark:border-white/10 dark:bg-[#0b1119]">
-              <div className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-cyan-400/10 blur-[70px]" />
+              <div className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-violet-400/10 blur-[70px]" />
 
               <div className="relative">
 
@@ -1452,7 +1389,7 @@ export default function CheckoutPage() {
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-[10px] font-black uppercase tracking-[0.18em] !text-cyan-700 dark:!text-cyan-400">
+                    <p className="text-[10px] font-black uppercase tracking-[0.18em] !text-violet-700 dark:!text-violet-400">
                       Your Order
                     </p>
 
@@ -1461,8 +1398,8 @@ export default function CheckoutPage() {
                     </h2>
                   </div>
 
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-400/10">
-                    <ShoppingBag className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-400/10">
+                    <ShoppingBag className="h-5 w-5 text-violet-600 dark:text-violet-400" />
                   </div>
                 </div>
 
@@ -1601,7 +1538,7 @@ export default function CheckoutPage() {
                     </p>
                   </div>
 
-                  <div className="mb-1 rounded-full bg-cyan-500/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider !text-cyan-700 dark:!text-cyan-300">
+                  <div className="mb-1 rounded-full bg-violet-500/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider !text-violet-700 dark:!text-violet-300">
                     NGN
                   </div>
                 </div>
@@ -1616,7 +1553,7 @@ export default function CheckoutPage() {
                   disabled={
                     placingOrder
                   }
-                  className="group mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#05627F] via-[#087EA4] to-[#0b8fb7] px-5 py-4 text-sm font-black text-white shadow-lg shadow-cyan-900/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-900/25 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="group mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6f4aa8] via-[#8e6bc8] to-[#a584dd] px-5 py-4 text-sm font-black text-white shadow-lg shadow-violet-900/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-violet-900/25 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {placingOrder ? (
                     <>
@@ -1660,7 +1597,7 @@ export default function CheckoutPage() {
 
             <Link
               href="/cart"
-              className="group mt-4 flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold !text-slate-700 backdrop-blur-xl transition hover:border-cyan-300 hover:!text-cyan-700 dark:border-white/10 dark:bg-white/[0.03] dark:!text-slate-200 dark:hover:!text-cyan-300"
+              className="group mt-4 flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold !text-slate-700 backdrop-blur-xl transition hover:border-violet-300 hover:!text-violet-700 dark:border-white/10 dark:bg-white/[0.03] dark:!text-slate-200 dark:hover:!text-violet-300"
             >
               <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
               Return to Cart
@@ -1674,51 +1611,11 @@ export default function CheckoutPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
 
           <span>
-            Secure G by T shopping experience
+            Secure GBYT Global Links shopping experience
           </span>
         </footer>
       </div>
     </main>
-  );
-}
-
-/* ===============================================================
-   THEME TOGGLE
-================================================================ */
-
-function ThemeToggle({
-  theme,
-  onToggle,
-}: {
-  theme: "light" | "dark";
-  onToggle: () => void;
-}) {
-  const isDark = theme === "dark";
-
-  return (
-    <button
-      type="button"
-      onClick={onToggle}
-      aria-label={
-        isDark
-          ? "Switch to light mode"
-          : "Switch to dark mode"
-      }
-      title={
-        isDark
-          ? "Switch to light mode"
-          : "Switch to dark mode"
-      }
-      className="group relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-cyan-300 hover:text-cyan-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-cyan-400/30 dark:hover:text-cyan-300"
-    >
-      <span className="absolute inset-0 rounded-xl bg-cyan-400/0 transition group-hover:bg-cyan-400/[0.06]" />
-
-      {isDark ? (
-        <Sun className="relative h-4 w-4 text-cyan-300" />
-      ) : (
-        <Moon className="relative h-4 w-4 text-cyan-700" />
-      )}
-    </button>
   );
 }
 
@@ -1729,11 +1626,11 @@ function ThemeToggle({
 function AmbientBackground() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute -left-48 -top-48 h-[600px] w-[600px] rounded-full bg-cyan-400/[0.08] blur-[130px]" />
+      <div className="absolute -left-48 -top-48 h-[600px] w-[600px] rounded-full bg-violet-400/[0.08] blur-[130px]" />
 
       <div className="absolute right-[-220px] top-[20%] h-[550px] w-[550px] rounded-full bg-blue-500/[0.08] blur-[130px]" />
 
-      <div className="absolute bottom-[-250px] left-[25%] h-[500px] w-[500px] rounded-full bg-cyan-500/[0.05] blur-[120px]" />
+      <div className="absolute bottom-[-250px] left-[25%] h-[500px] w-[500px] rounded-full bg-violet-500/[0.05] blur-[120px]" />
 
       <div
         className="absolute inset-0 opacity-[0.025] dark:opacity-[0.04]"
@@ -1777,7 +1674,7 @@ function CheckoutSteps() {
             className="flex flex-1 items-center"
           >
             <div className="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-xl px-2 py-2.5">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cyan-500 text-[10px] font-black text-white shadow-sm">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-500 text-[10px] font-black text-white shadow-sm">
                 <Check className="h-3.5 w-3.5" />
               </div>
 
@@ -1816,7 +1713,7 @@ function SectionHeading({
 }) {
   return (
     <div className="flex items-start gap-4">
-      <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#05627F] to-[#36C5E8] text-white shadow-lg shadow-cyan-900/10">
+      <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6f4aa8] to-[#c4a7f5] text-white shadow-lg shadow-violet-900/10">
         {icon}
 
         <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-slate-950 text-[8px] font-black text-white dark:border-[#0b1119]">
@@ -1825,7 +1722,7 @@ function SectionHeading({
       </div>
 
       <div>
-        <p className="text-[10px] font-black uppercase tracking-[0.18em] !text-cyan-700 dark:!text-cyan-400">
+        <p className="text-[10px] font-black uppercase tracking-[0.18em] !text-violet-700 dark:!text-violet-400">
           {eyebrow}
         </p>
 
@@ -1868,7 +1765,7 @@ function InputField({
         {label}
 
         {required && (
-          <span className="ml-1 font-black text-cyan-600 dark:text-cyan-400">
+          <span className="ml-1 font-black text-violet-600 dark:text-violet-400">
             *
           </span>
         )}
@@ -1890,7 +1787,7 @@ function InputField({
             )
           }
           placeholder={placeholder}
-          className={`w-full rounded-xl border border-slate-300 bg-white py-3.5 text-sm font-medium !text-slate-950 shadow-sm outline-none transition placeholder:!text-slate-500 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/10 dark:border-white/20 dark:bg-[#111923] dark:!text-white dark:placeholder:!text-slate-400 ${
+          className={`w-full rounded-xl border border-slate-300 bg-white py-3.5 text-sm font-medium !text-slate-950 shadow-sm outline-none transition placeholder:!text-slate-500 focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 dark:border-white/20 dark:bg-[#111923] dark:!text-white dark:placeholder:!text-slate-400 ${
             icon
               ? "pl-10 pr-4"
               : "px-4"
@@ -1929,23 +1826,10 @@ function SummaryRow({
    LOADING
 ================================================================ */
 
-function CheckoutLoading({
-  theme,
-  onToggleTheme,
-}: {
-  theme: "light" | "dark";
-  onToggleTheme: () => void;
-}) {
+function CheckoutLoading() {
   return (
-    <main className="min-h-screen bg-[#f4f7fa] dark:bg-[#05090e]">
+    <main className="min-h-screen bg-[#faf8ff] dark:bg-[#faf8ff]">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="flex justify-end">
-          <ThemeToggle
-            theme={theme}
-            onToggle={onToggleTheme}
-          />
-        </div>
-
         <div className="mb-10 mt-6 h-5 w-32 animate-pulse rounded-full bg-slate-200 dark:bg-white/10" />
 
         <div className="mb-10">

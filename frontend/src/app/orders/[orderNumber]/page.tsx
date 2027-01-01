@@ -126,7 +126,7 @@ function getStatusClasses(status: OrderStatus) {
       return "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300";
 
     case "PROCESSING":
-      return "border-[#0786AD]/20 bg-[#E3F8FC] text-[#05647F] dark:border-[#0786AD]/20 dark:bg-[#0786AD]/10 dark:text-[#39D5F2]";
+      return "border-[#8e6bc8]/20 bg-[#f1e9fc] text-[#6f4aa8] dark:border-[#8e6bc8]/20 dark:bg-[#8e6bc8]/10 dark:text-[#9e7bd8]";
 
     case "SHIPPED":
       return "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/10 dark:text-violet-300";
@@ -369,16 +369,16 @@ function OrderDetailContent({
     order.status === "REFUNDED";
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f7fafc] text-slate-900 dark:bg-[#05090e] dark:text-white">
+    <main className="relative min-h-screen overflow-hidden bg-[#faf8ff] text-slate-900 dark:bg-[#faf8ff] dark:text-white">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="absolute -left-40 top-10 h-96 w-96 rounded-full bg-[#39D5F2]/10 blur-3xl" />
+        <div className="absolute -left-40 top-10 h-96 w-96 rounded-full bg-[#9e7bd8]/10 blur-3xl" />
 
-        <div className="absolute -right-40 top-40 h-[30rem] w-[30rem] rounded-full bg-[#0786AD]/10 blur-3xl" />
+        <div className="absolute -right-40 top-40 h-[30rem] w-[30rem] rounded-full bg-[#8e6bc8]/10 blur-3xl" />
 
-        <div className="absolute left-1/2 top-[55%] h-80 w-80 -translate-x-1/2 rounded-full bg-[#39D5F2]/5 blur-3xl" />
+        <div className="absolute left-1/2 top-[55%] h-80 w-80 -translate-x-1/2 rounded-full bg-[#9e7bd8]/5 blur-3xl" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-10 lg:py-12">
@@ -386,7 +386,7 @@ function OrderDetailContent({
         <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/orders"
-            className="group inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-[#0786AD] dark:text-slate-400 dark:hover:text-[#39D5F2]"
+            className="group inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-[#8e6bc8] dark:text-slate-400 dark:hover:text-[#9e7bd8]"
           >
             <ArrowLeft
               size={16}
@@ -399,7 +399,7 @@ function OrderDetailContent({
             type="button"
             onClick={onRefresh}
             disabled={refreshing}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:border-[#0786AD]/30 hover:text-[#0786AD] disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:text-[#39D5F2]"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:border-[#8e6bc8]/30 hover:text-[#8e6bc8] disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:text-[#9e7bd8]"
           >
             <RefreshCw
               size={15}
@@ -417,12 +417,12 @@ function OrderDetailContent({
         <section className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/80 p-6 shadow-[0_25px_100px_rgba(15,23,42,0.06)] backdrop-blur-2xl sm:p-8 lg:p-10 dark:border-white/10 dark:bg-white/[0.045]">
           <div
             aria-hidden="true"
-            className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#39D5F2]/10 blur-3xl"
+            className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#9e7bd8]/10 blur-3xl"
           />
 
           <div className="relative flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#0786AD]/15 bg-[#E3F8FC]/70 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#05647F] backdrop-blur-xl dark:border-white/10 dark:bg-[#0786AD]/10 dark:text-[#39D5F2]">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#8e6bc8]/15 bg-[#f1e9fc]/70 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#6f4aa8] backdrop-blur-xl dark:border-white/10 dark:bg-[#8e6bc8]/10 dark:text-[#9e7bd8]">
                 <Package size={14} />
                 Order details
               </div>
@@ -480,7 +480,7 @@ function OrderDetailContent({
         {/* Timeline */}
         <section className="mt-6 rounded-[2rem] border border-white/80 bg-white/75 p-6 shadow-[0_20px_70px_rgba(15,23,42,0.05)] backdrop-blur-2xl sm:p-8 dark:border-white/10 dark:bg-white/[0.045]">
           <div className="mb-7">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0786AD] dark:text-[#39D5F2]">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8e6bc8] dark:text-[#9e7bd8]">
               Order progress
             </p>
 
@@ -498,7 +498,7 @@ function OrderDetailContent({
               <div className="hidden h-1 rounded-full bg-slate-100 sm:block dark:bg-white/10" />
 
               <div
-                className="absolute left-0 top-0 hidden h-1 rounded-full bg-[#0786AD] transition-all sm:block dark:bg-[#39D5F2]"
+                className="absolute left-0 top-0 hidden h-1 rounded-full bg-[#8e6bc8] transition-all sm:block dark:bg-[#9e7bd8]"
                 style={{
                   width:
                     statusIndex <= 0
@@ -536,13 +536,13 @@ function OrderDetailContent({
                         className="relative flex items-start gap-3 sm:block sm:text-center"
                       >
                         <div
-                          className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-4 border-[#f7fafc] transition dark:border-[#05090e] ${
+                          className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-4 border-[#faf8ff] transition dark:border-[#faf8ff] ${
                             completed
-                              ? "bg-[#0786AD] text-white dark:bg-[#39D5F2] dark:text-[#03465B]"
+                              ? "bg-[#8e6bc8] text-white dark:bg-[#9e7bd8] dark:text-[#4f327d]"
                               : "bg-slate-100 text-slate-400 dark:bg-white/10 dark:text-slate-500"
                           } ${
                             current
-                              ? "shadow-[0_0_0_6px_rgba(57,213,242,0.10)]"
+                              ? "shadow-[0_0_0_6px_rgba(196, 167, 245,0.10)]"
                               : ""
                           } sm:mx-auto`}
                         >
@@ -589,7 +589,7 @@ function OrderDetailContent({
                 </h2>
               </div>
 
-              <span className="rounded-full bg-[#E3F8FC] px-3 py-1.5 text-xs font-bold text-[#05647F] dark:bg-[#0786AD]/10 dark:text-[#39D5F2]">
+              <span className="rounded-full bg-[#f1e9fc] px-3 py-1.5 text-xs font-bold text-[#6f4aa8] dark:bg-[#8e6bc8]/10 dark:text-[#9e7bd8]">
                 {itemCount} item
                 {itemCount === 1
                   ? ""
@@ -604,7 +604,7 @@ function OrderDetailContent({
                     key={`${item.sku}-${index}`}
                     className="flex gap-4 py-5 first:pt-0 last:pb-0"
                   >
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#E3F8FC] text-[#0786AD] dark:bg-[#0786AD]/10 dark:text-[#39D5F2]">
+                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#f1e9fc] text-[#8e6bc8] dark:bg-[#8e6bc8]/10 dark:text-[#9e7bd8]">
                       <ShoppingBag
                         size={23}
                       />
@@ -628,7 +628,7 @@ function OrderDetailContent({
                           </p>
                         </div>
 
-                        <p className="font-black text-[#05647F] dark:text-[#39D5F2]">
+                        <p className="font-black text-[#6f4aa8] dark:text-[#9e7bd8]">
                           {formatMoney(
                             item.line_total,
                             order.currency
@@ -709,13 +709,13 @@ function OrderDetailContent({
 
             <div className="my-5 h-px bg-slate-200 dark:bg-white/10" />
 
-            <div className="rounded-2xl bg-[#E3F8FC]/60 p-4 dark:bg-[#0786AD]/5">
+            <div className="rounded-2xl bg-[#f1e9fc]/60 p-4 dark:bg-[#8e6bc8]/5">
               <div className="flex items-end justify-between gap-4">
                 <span className="text-sm font-bold text-slate-600 dark:text-slate-300">
                   Total
                 </span>
 
-                <span className="text-2xl font-black text-[#05647F] dark:text-[#39D5F2]">
+                <span className="text-2xl font-black text-[#6f4aa8] dark:text-[#9e7bd8]">
                   {formatMoney(
                     order.total_amount,
                     order.currency
@@ -770,7 +770,7 @@ function OrderDetailContent({
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-between">
           <Link
             href="/orders"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-5 py-3 text-sm font-bold text-slate-700 transition hover:border-[#0786AD]/30 hover:text-[#0786AD] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:text-[#39D5F2]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-5 py-3 text-sm font-bold text-slate-700 transition hover:border-[#8e6bc8]/30 hover:text-[#8e6bc8] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:text-[#9e7bd8]"
           >
             <ArrowLeft size={16} />
             All orders
@@ -778,7 +778,7 @@ function OrderDetailContent({
 
           <Link
             href="/products"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0786AD] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#0786AD]/15 transition hover:bg-[#05647F]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#8e6bc8] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#8e6bc8]/15 transition hover:bg-[#6f4aa8]"
           >
             Continue shopping
             <ChevronRight size={17} />
@@ -831,7 +831,7 @@ function ShippingCard({
   return (
     <section className="rounded-[2rem] border border-white/80 bg-white/75 p-6 shadow-[0_20px_70px_rgba(15,23,42,0.05)] backdrop-blur-2xl sm:p-7 dark:border-white/10 dark:bg-white/[0.045]">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E3F8FC] text-[#0786AD] dark:bg-[#0786AD]/10 dark:text-[#39D5F2]">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f1e9fc] text-[#8e6bc8] dark:bg-[#8e6bc8]/10 dark:text-[#9e7bd8]">
           <MapPin size={18} />
         </div>
 
@@ -901,7 +901,7 @@ function PaymentCard({
   return (
     <section className="rounded-[2rem] border border-white/80 bg-white/75 p-6 shadow-[0_20px_70px_rgba(15,23,42,0.05)] backdrop-blur-2xl sm:p-7 dark:border-white/10 dark:bg-white/[0.045]">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E3F8FC] text-[#0786AD] dark:bg-[#0786AD]/10 dark:text-[#39D5F2]">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f1e9fc] text-[#8e6bc8] dark:bg-[#8e6bc8]/10 dark:text-[#9e7bd8]">
           <CreditCard size={18} />
         </div>
 
@@ -1030,10 +1030,10 @@ function OrderNotFound({
   onRetry: () => void;
 }) {
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f7fafc] px-5 py-16 dark:bg-[#05090e]">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#faf8ff] px-5 py-16 dark:bg-[#faf8ff]">
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#39D5F2]/10 blur-3xl"
+        className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#9e7bd8]/10 blur-3xl"
       />
 
       <section className="relative w-full max-w-lg rounded-[2rem] border border-white/80 bg-white/80 p-8 text-center shadow-[0_30px_100px_rgba(15,23,42,0.08)] backdrop-blur-2xl sm:p-10 dark:border-white/10 dark:bg-white/[0.045]">
@@ -1053,7 +1053,7 @@ function OrderNotFound({
           <button
             type="button"
             onClick={onRetry}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0786AD] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#05647F]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#8e6bc8] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#6f4aa8]"
           >
             <RefreshCw size={16} />
             Try again
@@ -1061,7 +1061,7 @@ function OrderNotFound({
 
           <Link
             href="/orders"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition hover:border-[#0786AD]/30 hover:text-[#0786AD] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:text-[#39D5F2]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition hover:border-[#8e6bc8]/30 hover:text-[#8e6bc8] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:text-[#9e7bd8]"
           >
             View all orders
           </Link>
@@ -1073,7 +1073,7 @@ function OrderNotFound({
 
 function OrderDetailSkeleton() {
   return (
-    <main className="min-h-screen bg-[#f7fafc] px-5 py-10 dark:bg-[#05090e]">
+    <main className="min-h-screen bg-[#faf8ff] px-5 py-10 dark:bg-[#faf8ff]">
       <div className="mx-auto max-w-7xl animate-pulse">
         <div className="h-5 w-32 rounded bg-slate-200 dark:bg-white/10" />
 

@@ -31,22 +31,22 @@ const toneStyles: Record<
   { icon: string; bar: string; glow: string }
 > = {
   cyan: {
-    icon: "border-cyan-300/25 bg-cyan-400/10 text-cyan-300",
-    bar: "bg-gradient-to-r from-cyan-400 to-sky-400",
-    glow: "bg-cyan-400/10",
+    icon: "border-violet-700/25 bg-violet-500/10 text-violet-700",
+    bar: "bg-gradient-to-r from-violet-500 to-violet-500",
+    glow: "bg-violet-500/10",
   },
   violet: {
     icon: "border-violet-300/25 bg-violet-400/10 text-violet-300",
-    bar: "bg-gradient-to-r from-violet-400 to-fuchsia-400",
+    bar: "bg-gradient-to-r from-violet-400 to-violet-500",
     glow: "bg-violet-400/10",
   },
   emerald: {
-    icon: "border-emerald-300/25 bg-emerald-400/10 text-emerald-300",
-    bar: "bg-gradient-to-r from-emerald-400 to-teal-400",
+    icon: "border-emerald-300/25 bg-emerald-400/10 text-emerald-700",
+    bar: "bg-gradient-to-r from-emerald-400 to-violet-500",
     glow: "bg-emerald-400/10",
   },
   amber: {
-    icon: "border-amber-300/25 bg-amber-400/10 text-amber-300",
+    icon: "border-amber-300/25 bg-amber-400/10 text-amber-700",
     bar: "bg-gradient-to-r from-amber-400 to-orange-400",
     glow: "bg-amber-400/10",
   },
@@ -58,21 +58,21 @@ const modules = [
     href: "/admin/products",
     description: "Catalogue, variants, pricing and publishing.",
     icon: Package,
-    accent: "text-cyan-300",
+    accent: "text-violet-700",
   },
   {
     label: "Orders",
     href: "/admin/orders",
     description: "Payments, fulfilment and order status.",
     icon: ShoppingCart,
-    accent: "text-emerald-300",
+    accent: "text-emerald-700",
   },
   {
     label: "Inventory",
     href: "/admin/inventory",
     description: "Stock levels, reservations and movements.",
     icon: Boxes,
-    accent: "text-amber-300",
+    accent: "text-amber-700",
   },
   {
     label: "Users",
@@ -86,14 +86,14 @@ const modules = [
     href: "/admin/categories",
     description: "Organize products into customer groups.",
     icon: Tags,
-    accent: "text-sky-300",
+    accent: "text-violet-700",
   },
   {
     label: "Analytics",
     href: "/admin/analytics",
     description: "Business metrics and reporting workspace.",
     icon: BarChart3,
-    accent: "text-fuchsia-300",
+    accent: "text-violet-600",
   },
 ];
 
@@ -180,9 +180,9 @@ export default function AdminPage() {
     return (
       <div className="space-y-6">
         <div className="admin-card animate-pulse p-6 sm:p-8">
-          <div className="h-5 w-36 rounded bg-white/[0.08]" />
-          <div className="mt-4 h-9 w-64 rounded-lg bg-white/[0.08]" />
-          <div className="mt-3 h-4 w-80 rounded bg-white/[0.06]" />
+          <div className="h-5 w-36 rounded bg-[#f1e9fc]" />
+          <div className="mt-4 h-9 w-64 rounded-lg bg-[#f1e9fc]" />
+          <div className="mt-3 h-4 w-80 rounded bg-[#f1e9fc]" />
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -191,8 +191,8 @@ export default function AdminPage() {
               key={item}
               className="admin-card animate-pulse p-5"
             >
-              <div className="h-4 w-24 rounded bg-white/[0.07]" />
-              <div className="mt-5 h-9 w-20 rounded bg-white/[0.08]" />
+              <div className="h-4 w-24 rounded bg-[#f1e9fc]" />
+              <div className="mt-5 h-9 w-20 rounded bg-[#f1e9fc]" />
             </div>
           ))}
         </div>
@@ -203,22 +203,22 @@ export default function AdminPage() {
   if (error || !access?.is_super_admin) {
     return (
       <section className="admin-card mx-auto max-w-2xl p-8 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-red-400/20 bg-red-400/10 text-red-300">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-red-400/20 bg-red-400/10 text-red-700">
           <ShieldAlert size={30} />
         </div>
 
-        <h1 className="mt-5 text-2xl font-semibold text-white">
+        <h1 className="mt-5 text-2xl font-semibold text-[#241b35]">
           Administration access required
         </h1>
 
-        <p className="mt-3 text-sm text-slate-300">
+        <p className="mt-3 text-sm text-[#4a405e]">
           {error ||
             "This area is restricted to super administrators."}
         </p>
 
         <Link
           href="/login"
-          className="mt-6 inline-flex items-center gap-2 rounded-xl border border-white/[0.14] bg-white/[0.05] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/[0.09]"
+          className="mt-6 inline-flex items-center gap-2 rounded-xl border border-[#e6dff7] bg-[#f1e9fc] px-4 py-2.5 text-sm font-semibold text-[#241b35] transition hover:bg-[#f1e9fc]"
         >
           Return to sign in
         </Link>
@@ -246,24 +246,24 @@ export default function AdminPage() {
     <div className="space-y-6">
       {/* Hero */}
       <section className="admin-card overflow-hidden p-6 sm:p-8">
-        <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
+        <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-violet-500/10 blur-3xl" />
 
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-cyan-300/25 bg-gradient-to-br from-cyan-400/20 to-sky-500/10 text-cyan-300 shadow-xl shadow-cyan-950/30">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-violet-700/25 bg-gradient-to-br from-violet-500/20 to-violet-500/10 text-violet-700 shadow-xl shadow-violet-200/30">
               <ShieldCheck size={27} />
             </div>
 
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-200">
+              <div className="inline-flex items-center gap-2 rounded-full border border-violet-700/20 bg-violet-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-violet-700">
                 Administrator
               </div>
 
-              <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#241b35] sm:text-4xl">
                 Admin Dashboard
               </h1>
 
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[#4a405e]">
                 Manage users, catalogue, orders, inventory and
                 store operations from one clear control center.
               </p>
@@ -272,7 +272,7 @@ export default function AdminPage() {
 
           <Link
             href="/admin/users"
-            className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-950/40 transition hover:brightness-110"
+            className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-xl bg-gradient-to-r from-violet-500 to-violet-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-violet-200/40 transition hover:brightness-110"
           >
             <Users size={17} />
             Manage users
@@ -321,16 +321,16 @@ export default function AdminPage() {
         <section className="admin-card p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-lg font-semibold text-white">
+              <h2 className="text-lg font-semibold text-[#241b35]">
                 Account health
               </h2>
 
-              <p className="mt-1 text-sm text-slate-300">
+              <p className="mt-1 text-sm text-[#4a405e]">
                 A quick view of user activity and email verification.
               </p>
             </div>
 
-            <div className="rounded-xl border border-white/[0.12] bg-white/[0.04] p-2.5 text-cyan-300">
+            <div className="rounded-xl border border-[#e6dff7] bg-[#f1e9fc] p-2.5 text-violet-700">
               <BadgeCheck size={20} />
             </div>
           </div>
@@ -341,7 +341,7 @@ export default function AdminPage() {
               value={activeUsers}
               total={totalUsers}
               percent={activePercent}
-              barClass="bg-gradient-to-r from-emerald-400 to-teal-400"
+              barClass="bg-gradient-to-r from-emerald-400 to-violet-500"
               note={`${inactiveUsers} inactive`}
             />
 
@@ -350,7 +350,7 @@ export default function AdminPage() {
               value={verifiedUsers}
               total={totalUsers}
               percent={verifiedPercent}
-              barClass="bg-gradient-to-r from-cyan-400 to-sky-400"
+              barClass="bg-gradient-to-r from-violet-500 to-violet-500"
               note={`${unverifiedUsers} unverified`}
             />
           </div>
@@ -360,11 +360,11 @@ export default function AdminPage() {
         <section className="admin-card p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-lg font-semibold text-white">
+              <h2 className="text-lg font-semibold text-[#241b35]">
                 Quick access
               </h2>
 
-              <p className="mt-1 text-sm text-slate-300">
+              <p className="mt-1 text-sm text-[#4a405e]">
                 Jump straight into a management area.
               </p>
             </div>
@@ -406,12 +406,12 @@ export default function AdminPage() {
       <section>
         <div className="mb-4 flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-lg font-semibold text-white">
+            <h2 className="text-lg font-semibold text-[#241b35]">
               Management modules
             </h2>
 
-            <p className="mt-1 text-sm text-slate-300">
-              Every operational area in the G-BYT admin console.
+            <p className="mt-1 text-sm text-[#4a405e]">
+              Every operational area in the GBYT Global Links admin console.
             </p>
           </div>
         </div>
@@ -424,26 +424,26 @@ export default function AdminPage() {
               <Link
                 key={module.href}
                 href={module.href}
-                className="admin-card group p-5 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/30"
+                className="admin-card group p-5 transition duration-200 hover:-translate-y-0.5 hover:border-violet-700/30"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div
-                    className={`flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.12] bg-white/[0.05] ${module.accent}`}
+                    className={`flex h-11 w-11 items-center justify-center rounded-xl border border-[#e6dff7] bg-[#f1e9fc] ${module.accent}`}
                   >
                     <Icon size={21} />
                   </div>
 
                   <ArrowUpRight
                     size={18}
-                    className="text-slate-400 transition group-hover:text-cyan-300"
+                    className="text-[#6f6585] transition group-hover:text-violet-700"
                   />
                 </div>
 
-                <h3 className="mt-4 text-base font-semibold text-white">
+                <h3 className="mt-4 text-base font-semibold text-[#241b35]">
                   {module.label}
                 </h3>
 
-                <p className="mt-1.5 text-sm leading-6 text-slate-300">
+                <p className="mt-1.5 text-sm leading-6 text-[#4a405e]">
                   {module.description}
                 </p>
               </Link>
@@ -478,11 +478,11 @@ function SummaryCard({
 
       <div className="relative flex items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-slate-300">
+          <p className="text-sm font-medium text-[#4a405e]">
             {label}
           </p>
 
-          <p className="mt-3 text-3xl font-bold tracking-tight text-white">
+          <p className="mt-3 text-3xl font-bold tracking-tight text-[#241b35]">
             {value.toLocaleString()}
           </p>
         </div>
@@ -494,7 +494,7 @@ function SummaryCard({
         </div>
       </div>
 
-      <p className="relative mt-3 text-xs text-slate-400">
+      <p className="relative mt-3 text-xs text-[#6f6585]">
         {detail}
       </p>
     </article>
@@ -519,23 +519,23 @@ function ProgressRow({
   return (
     <div>
       <div className="flex items-center justify-between gap-3 text-sm">
-        <span className="font-medium text-slate-100">
+        <span className="font-medium text-[#2a2140]">
           {label}
         </span>
 
-        <span className="text-slate-300">
+        <span className="text-[#4a405e]">
           {value.toLocaleString()} / {total.toLocaleString()}
         </span>
       </div>
 
-      <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/[0.08]">
+      <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#f1e9fc]">
         <div
           className={`h-full rounded-full transition-all duration-500 ${barClass}`}
           style={{ width: `${percent}%` }}
         />
       </div>
 
-      <div className="mt-2 flex items-center justify-between text-xs text-slate-400">
+      <div className="mt-2 flex items-center justify-between text-xs text-[#6f6585]">
         <span>{percent}% of accounts</span>
         <span>{note}</span>
       </div>
@@ -557,25 +557,25 @@ function QuickLink({
   return (
     <Link
       href={href}
-      className="group flex items-center gap-3 rounded-xl border border-white/[0.10] bg-white/[0.04] p-3 transition hover:border-cyan-300/30 hover:bg-cyan-400/[0.07]"
+      className="group flex items-center gap-3 rounded-xl border border-[#e6dff7] bg-[#f1e9fc] p-3 transition hover:border-violet-700/30 hover:bg-violet-500/[0.07]"
     >
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.10] bg-white/[0.05] text-cyan-300">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#e6dff7] bg-[#f1e9fc] text-violet-700">
         {icon}
       </div>
 
       <div className="min-w-0 flex-1">
-        <div className="truncate text-sm font-semibold text-white">
+        <div className="truncate text-sm font-semibold text-[#241b35]">
           {label}
         </div>
 
-        <div className="truncate text-xs text-slate-400">
+        <div className="truncate text-xs text-[#6f6585]">
           {description}
         </div>
       </div>
 
       <ArrowUpRight
         size={16}
-        className="text-slate-400 transition group-hover:text-cyan-300"
+        className="text-[#6f6585] transition group-hover:text-violet-700"
       />
     </Link>
   );

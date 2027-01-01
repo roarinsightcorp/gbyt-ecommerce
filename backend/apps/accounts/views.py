@@ -65,9 +65,9 @@ def send_verification_email(user):
 
     try:
         send_mail(
-            subject="Verify your G by T email address",
+            subject="Verify your GBYT Global Links email address",
             message=(
-                "Welcome to G by T!\n\n"
+                "Welcome to GBYT Global Links!\n\n"
                 "Please verify your email address by visiting:\n"
                 f"{verification_url}\n\n"
                 "If you did not create this account, you can ignore this email."
@@ -585,9 +585,9 @@ class PasswordResetRequestView(APIView):
 
             try:
                 send_mail(
-                    subject="Reset your G by T password",
+                    subject="Reset your GBYT Global Links password",
                     message=(
-                        "We received a request to reset your G by T password.\n\n"
+                        "We received a request to reset your GBYT Global Links password.\n\n"
                         "Use this link to choose a new password:\n"
                         f"{reset_url}\n\n"
                         "If you did not ask for this, you can ignore this email. "

@@ -92,7 +92,7 @@ function getStatusClasses(status: OrderStatus) {
       return "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300";
 
     case "PROCESSING":
-      return "border-[#0786AD]/20 bg-[#E3F8FC] text-[#05647F] dark:border-[#0786AD]/20 dark:bg-[#0786AD]/10 dark:text-[#39D5F2]";
+      return "border-[#8e6bc8]/20 bg-[#f1e9fc] text-[#6f4aa8] dark:border-[#8e6bc8]/20 dark:bg-[#8e6bc8]/10 dark:text-[#9e7bd8]";
 
     case "SHIPPED":
       return "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/10 dark:text-violet-300";
@@ -246,24 +246,24 @@ export default function OrdersPage() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f7fafc] text-slate-900 dark:bg-[#05090e] dark:text-white">
+    <main className="relative min-h-screen overflow-hidden bg-[#faf8ff] text-slate-900 dark:bg-[#faf8ff] dark:text-white">
       {/* Ambient background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="absolute -left-40 top-10 h-96 w-96 rounded-full bg-[#39D5F2]/10 blur-3xl" />
+        <div className="absolute -left-40 top-10 h-96 w-96 rounded-full bg-[#9e7bd8]/10 blur-3xl" />
 
-        <div className="absolute -right-40 top-40 h-[30rem] w-[30rem] rounded-full bg-[#0786AD]/10 blur-3xl" />
+        <div className="absolute -right-40 top-40 h-[30rem] w-[30rem] rounded-full bg-[#8e6bc8]/10 blur-3xl" />
 
-        <div className="absolute left-1/2 top-[45%] h-80 w-80 -translate-x-1/2 rounded-full bg-[#39D5F2]/5 blur-3xl" />
+        <div className="absolute left-1/2 top-[45%] h-80 w-80 -translate-x-1/2 rounded-full bg-[#9e7bd8]/5 blur-3xl" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-10 lg:py-12">
         {/* Breadcrumb */}
         <Link
           href="/account"
-          className="group mb-8 inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-[#0786AD] dark:text-slate-400 dark:hover:text-[#39D5F2]"
+          className="group mb-8 inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-[#8e6bc8] dark:text-slate-400 dark:hover:text-[#9e7bd8]"
         >
           <ArrowLeft
             size={16}
@@ -276,17 +276,17 @@ export default function OrdersPage() {
         <section className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/75 p-6 shadow-[0_25px_100px_rgba(15,23,42,0.06)] backdrop-blur-2xl sm:p-8 lg:p-10 dark:border-white/10 dark:bg-white/[0.045]">
           <div
             aria-hidden="true"
-            className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#39D5F2]/10 blur-3xl"
+            className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#9e7bd8]/10 blur-3xl"
           />
 
           <div
             aria-hidden="true"
-            className="absolute bottom-[-100px] left-1/3 h-60 w-60 rounded-full bg-[#0786AD]/5 blur-3xl"
+            className="absolute bottom-[-100px] left-1/3 h-60 w-60 rounded-full bg-[#8e6bc8]/5 blur-3xl"
           />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#0786AD]/15 bg-[#E3F8FC]/70 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#05647F] backdrop-blur-xl dark:border-white/10 dark:bg-[#0786AD]/10 dark:text-[#39D5F2]">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#8e6bc8]/15 bg-[#f1e9fc]/70 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#6f4aa8] backdrop-blur-xl dark:border-white/10 dark:bg-[#8e6bc8]/10 dark:text-[#9e7bd8]">
                 <ClipboardList size={14} />
                 Order history
               </div>
@@ -296,7 +296,7 @@ export default function OrdersPage() {
               </h1>
 
               <p className="mt-3 max-w-xl text-sm leading-7 text-slate-500 sm:text-base dark:text-slate-400">
-                Everything you've purchased from G-BYT,
+                Everything you've purchased from GBYT Global Links,
                 all in one place. Track payments, order
                 progress, and delivery status.
               </p>
@@ -306,7 +306,7 @@ export default function OrdersPage() {
               type="button"
               onClick={loadOrders}
               disabled={loading}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/90 px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:border-[#0786AD]/30 hover:text-[#0786AD] disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:border-[#39D5F2]/30 dark:hover:text-[#39D5F2]"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/90 px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:border-[#8e6bc8]/30 hover:text-[#8e6bc8] disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:border-[#9e7bd8]/30 dark:hover:text-[#9e7bd8]"
             >
               <RefreshCw
                 size={16}
@@ -405,11 +405,11 @@ function StatCard({
 }) {
   return (
     <div className="group relative overflow-hidden rounded-2xl border border-white/80 bg-white/75 p-5 shadow-[0_15px_50px_rgba(15,23,42,0.045)] backdrop-blur-xl transition hover:-translate-y-0.5 dark:border-white/10 dark:bg-white/[0.045]">
-      <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#39D5F2]/5 blur-2xl transition group-hover:bg-[#39D5F2]/10" />
+      <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#9e7bd8]/5 blur-2xl transition group-hover:bg-[#9e7bd8]/10" />
 
       <div className="relative">
         <div className="flex items-center justify-between">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E3F8FC] text-[#0786AD] dark:bg-[#0786AD]/10 dark:text-[#39D5F2]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f1e9fc] text-[#8e6bc8] dark:bg-[#8e6bc8]/10 dark:text-[#9e7bd8]">
             <Icon size={18} />
           </div>
 
@@ -450,18 +450,18 @@ function OrderCard({
     order.items.length - visibleItems.length;
 
   return (
-    <article className="group relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/80 p-5 shadow-[0_20px_70px_rgba(15,23,42,0.055)] backdrop-blur-2xl transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_28px_90px_rgba(7,134,173,0.10)] sm:p-6 lg:p-7 dark:border-white/10 dark:bg-white/[0.045]">
+    <article className="group relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/80 p-5 shadow-[0_20px_70px_rgba(15,23,42,0.055)] backdrop-blur-2xl transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_28px_90px_rgba(142, 107, 200,0.10)] sm:p-6 lg:p-7 dark:border-white/10 dark:bg-white/[0.045]">
       {/* Card glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#39D5F2]/8 blur-3xl transition duration-500 group-hover:bg-[#39D5F2]/12"
+        className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#9e7bd8]/8 blur-3xl transition duration-500 group-hover:bg-[#9e7bd8]/12"
       />
 
       <div className="relative">
         {/* Top row */}
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex min-w-0 items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E3F8FC] text-[#0786AD] shadow-sm dark:bg-[#0786AD]/10 dark:text-[#39D5F2]">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#f1e9fc] text-[#8e6bc8] shadow-sm dark:bg-[#8e6bc8]/10 dark:text-[#9e7bd8]">
               <Package size={21} />
             </div>
 
@@ -524,7 +524,7 @@ function OrderCard({
                     className="flex items-center justify-between gap-4 rounded-xl bg-slate-50/80 px-3.5 py-3 dark:bg-white/[0.035]"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-xs font-black text-[#0786AD] shadow-sm dark:bg-white/10 dark:text-[#39D5F2]">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-xs font-black text-[#8e6bc8] shadow-sm dark:bg-white/10 dark:text-[#9e7bd8]">
                         {item.quantity}
                       </div>
 
@@ -553,7 +553,7 @@ function OrderCard({
             </div>
 
             {remainingItems > 0 && (
-              <p className="mt-3 text-xs font-semibold text-[#0786AD] dark:text-[#39D5F2]">
+              <p className="mt-3 text-xs font-semibold text-[#8e6bc8] dark:text-[#9e7bd8]">
                 + {remainingItems} more product
                 {remainingItems === 1
                   ? ""
@@ -563,13 +563,13 @@ function OrderCard({
           </div>
 
           {/* Total */}
-          <div className="flex min-w-[190px] flex-col justify-between rounded-2xl border border-[#0786AD]/10 bg-[#E3F8FC]/45 p-5 dark:border-[#0786AD]/15 dark:bg-[#0786AD]/5">
+          <div className="flex min-w-[190px] flex-col justify-between rounded-2xl border border-[#8e6bc8]/10 bg-[#f1e9fc]/45 p-5 dark:border-[#8e6bc8]/15 dark:bg-[#8e6bc8]/5">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">
                 Order total
               </p>
 
-              <p className="mt-2 text-2xl font-black tracking-tight text-[#05647F] dark:text-[#39D5F2]">
+              <p className="mt-2 text-2xl font-black tracking-tight text-[#6f4aa8] dark:text-[#9e7bd8]">
                 {formatMoney(
                   order.total_amount,
                   order.currency
@@ -577,7 +577,7 @@ function OrderCard({
               </p>
             </div>
 
-            <div className="mt-5 border-t border-[#0786AD]/10 pt-4 dark:border-white/10">
+            <div className="mt-5 border-t border-[#8e6bc8]/10 pt-4 dark:border-white/10">
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {itemCount} item
                 {itemCount === 1
@@ -611,7 +611,7 @@ function OrderCard({
             href={`/orders/${encodeURIComponent(
               order.order_number
             )}`}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0786AD] px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#0786AD]/15 transition hover:bg-[#05647F] hover:shadow-[#0786AD]/25 dark:hover:bg-[#39D5F2] dark:hover:text-[#03465B]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#8e6bc8] px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#8e6bc8]/15 transition hover:bg-[#6f4aa8] hover:shadow-[#8e6bc8]/25 dark:hover:bg-[#9e7bd8] dark:hover:text-[#4f327d]"
           >
             View order
             <ChevronRight
@@ -630,15 +630,15 @@ function EmptyOrders() {
     <div className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/80 px-6 py-20 text-center shadow-[0_20px_70px_rgba(15,23,42,0.055)] backdrop-blur-2xl dark:border-white/10 dark:bg-white/[0.045]">
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#39D5F2]/5 blur-3xl"
+        className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#9e7bd8]/5 blur-3xl"
       />
 
       <div className="relative">
-        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-[1.5rem] bg-[#E3F8FC] text-[#0786AD] shadow-sm dark:bg-[#0786AD]/10 dark:text-[#39D5F2]">
+        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-[1.5rem] bg-[#f1e9fc] text-[#8e6bc8] shadow-sm dark:bg-[#8e6bc8]/10 dark:text-[#9e7bd8]">
           <ShoppingBag size={34} />
         </div>
 
-        <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[#0786AD] dark:text-[#39D5F2]">
+        <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[#8e6bc8] dark:text-[#9e7bd8]">
           Your shopping journey
         </p>
 
@@ -654,7 +654,7 @@ function EmptyOrders() {
 
         <Link
           href="/products"
-          className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#0786AD] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-[#0786AD]/20 transition hover:bg-[#05647F]"
+          className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#8e6bc8] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-[#8e6bc8]/20 transition hover:bg-[#6f4aa8]"
         >
           Browse products
           <ChevronRight size={17} />
@@ -704,7 +704,7 @@ function OrdersSkeletonCards() {
 
 function OrdersSkeleton() {
   return (
-    <main className="min-h-screen bg-[#f7fafc] px-5 py-10 dark:bg-[#05090e]">
+    <main className="min-h-screen bg-[#faf8ff] px-5 py-10 dark:bg-[#faf8ff]">
       <div className="mx-auto max-w-7xl animate-pulse">
         <div className="h-5 w-32 rounded bg-slate-200 dark:bg-white/10" />
 

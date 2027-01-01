@@ -150,7 +150,7 @@ export default function ProfilePage() {
     `${form.firstName?.[0] ?? ""}${form.lastName?.[0] ?? ""}`.toUpperCase();
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f7fafc] text-[#0b1720] dark:bg-[#05090e] dark:text-[#f8fafc]">
+    <main className="relative min-h-screen overflow-hidden bg-[#faf8ff] text-[#0b1720] dark:bg-[#faf8ff] dark:text-[#f8fafc]">
 
       {/* =====================================================
           AMBIENT BACKGROUND
@@ -158,11 +158,11 @@ export default function ProfilePage() {
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
 
-        <div className="absolute -left-48 -top-48 h-[600px] w-[600px] rounded-full bg-cyan-400/[0.08] blur-[130px]" />
+        <div className="absolute -left-48 -top-48 h-[600px] w-[600px] rounded-full bg-violet-400/[0.08] blur-[130px]" />
 
         <div className="absolute right-[-220px] top-[18%] h-[550px] w-[550px] rounded-full bg-blue-500/[0.08] blur-[130px]" />
 
-        <div className="absolute bottom-[-250px] left-[25%] h-[500px] w-[500px] rounded-full bg-cyan-500/[0.05] blur-[120px]" />
+        <div className="absolute bottom-[-250px] left-[25%] h-[500px] w-[500px] rounded-full bg-violet-500/[0.05] blur-[120px]" />
 
         <div
           className="absolute inset-0 opacity-[0.025] dark:opacity-[0.04]"
@@ -185,7 +185,7 @@ export default function ProfilePage() {
 
           <Link
             href="/account"
-            className="group inline-flex items-center gap-2 rounded-xl px-2 py-2 text-sm font-bold !text-[#526774] transition hover:!text-[#087ea4] dark:!text-[#d2e0e7] dark:hover:!text-[#67e8f9]"
+            className="group inline-flex items-center gap-2 rounded-xl px-2 py-2 text-sm font-bold !text-[#526774] transition hover:!text-[#8e6bc8] dark:!text-[#d2e0e7] dark:hover:!text-[#67e8f9]"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
             Back to Account
@@ -204,11 +204,11 @@ export default function ProfilePage() {
 
         <header className="mb-9">
 
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1.5">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1.5">
 
-            <UserRound className="h-3.5 w-3.5 !text-[#087ea4] dark:!text-[#67e8f9]" />
+            <UserRound className="h-3.5 w-3.5 !text-[#8e6bc8] dark:!text-[#67e8f9]" />
 
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] !text-[#087ea4] dark:!text-[#67e8f9]">
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] !text-[#8e6bc8] dark:!text-[#67e8f9]">
               My Account
             </span>
 
@@ -224,7 +224,7 @@ export default function ProfilePage() {
 
               <p className="mt-3 max-w-2xl text-sm leading-6 !text-[#526774] dark:!text-[#c8d7df] sm:text-[15px]">
                 Manage your personal information and the details associated
-                with your G by T account.
+                with your GBYT Global Links account.
               </p>
 
             </div>
@@ -251,7 +251,7 @@ export default function ProfilePage() {
 
           {/* Cyan glow */}
 
-          <div className="pointer-events-none absolute -right-28 -top-28 h-72 w-72 rounded-full bg-cyan-400/10 blur-[90px]" />
+          <div className="pointer-events-none absolute -right-28 -top-28 h-72 w-72 rounded-full bg-violet-400/10 blur-[90px]" />
 
           <div className="pointer-events-none absolute bottom-[-120px] left-1/3 h-60 w-60 rounded-full bg-blue-500/[0.06] blur-[80px]" />
 
@@ -263,7 +263,7 @@ export default function ProfilePage() {
 
               <div className="relative shrink-0">
 
-                <div className="flex h-20 w-20 items-center justify-center rounded-[1.5rem] bg-gradient-to-br from-[#05627F] via-[#087EA4] to-[#36C5E8] text-2xl font-black text-white shadow-xl shadow-cyan-900/20">
+                <div className="flex h-20 w-20 items-center justify-center rounded-[1.5rem] bg-gradient-to-br from-[#6f4aa8] via-[#8e6bc8] to-[#c4a7f5] text-2xl font-black text-white shadow-xl shadow-violet-900/20">
                   {initials || <User className="h-8 w-8" />}
                 </div>
 
@@ -294,10 +294,10 @@ export default function ProfilePage() {
 
                 <div className="mt-2 flex items-center gap-2">
 
-                  <Sparkles className="h-3.5 w-3.5 !text-[#087ea4] dark:!text-[#67e8f9]" />
+                  <Sparkles className="h-3.5 w-3.5 !text-[#8e6bc8] dark:!text-[#67e8f9]" />
 
-                  <p className="text-xs font-bold !text-[#087ea4] dark:!text-[#67e8f9]">
-                    G by T Customer
+                  <p className="text-xs font-bold !text-[#8e6bc8] dark:!text-[#67e8f9]">
+                    GBYT Global Links Customer
                   </p>
 
                 </div>
@@ -344,7 +344,7 @@ export default function ProfilePage() {
 
           <section className="relative overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white/90 p-6 shadow-[0_20px_70px_rgba(15,23,42,0.07)] backdrop-blur-2xl dark:border-white/[0.08] dark:bg-[#0b1119]/95 sm:p-7">
 
-            <div className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-cyan-400/[0.07] blur-[75px]" />
+            <div className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-violet-400/[0.07] blur-[75px]" />
 
             <div className="relative">
 
@@ -352,13 +352,13 @@ export default function ProfilePage() {
 
               <div className="flex items-start gap-4">
 
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#05627F] to-[#36C5E8] text-white shadow-lg shadow-cyan-900/10">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6f4aa8] to-[#c4a7f5] text-white shadow-lg shadow-violet-900/10">
                   <User className="h-5 w-5" />
                 </div>
 
                 <div>
 
-                  <p className="text-[10px] font-black uppercase tracking-[0.18em] !text-[#087ea4] dark:!text-[#67e8f9]">
+                  <p className="text-[10px] font-black uppercase tracking-[0.18em] !text-[#8e6bc8] dark:!text-[#67e8f9]">
                     Personal Details
                   </p>
 
@@ -459,8 +459,8 @@ export default function ProfilePage() {
 
                 <div className="flex gap-3">
 
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10">
-                    <Mail className="h-4 w-4 !text-[#087ea4] dark:!text-[#67e8f9]" />
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/10">
+                    <Mail className="h-4 w-4 !text-[#8e6bc8] dark:!text-[#67e8f9]" />
                   </div>
 
                   <div>
@@ -487,7 +487,7 @@ export default function ProfilePage() {
 
                 <Link
                   href="/account"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold !text-[#526774] transition hover:border-cyan-300 hover:!text-[#087ea4] dark:border-white/10 dark:bg-white/[0.03] dark:!text-[#d2e0e7] dark:hover:!text-[#67e8f9]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold !text-[#526774] transition hover:border-violet-300 hover:!text-[#8e6bc8] dark:border-white/10 dark:bg-white/[0.03] dark:!text-[#d2e0e7] dark:hover:!text-[#67e8f9]"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   Cancel
@@ -497,7 +497,7 @@ export default function ProfilePage() {
                   type="button"
                   onClick={handleSave}
                   disabled={saving}
-                  className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#05627F] via-[#087EA4] to-[#0b8fb7] px-6 py-3.5 text-sm font-black text-white shadow-lg shadow-cyan-900/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-900/25 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6f4aa8] via-[#8e6bc8] to-[#a584dd] px-6 py-3.5 text-sm font-black text-white shadow-lg shadow-violet-900/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-violet-900/25 disabled:cursor-not-allowed disabled:opacity-60"
                 >
 
                   {saving ? (
@@ -583,7 +583,7 @@ export default function ProfilePage() {
             <AccountSideLink
               href="/account/addresses"
               icon={<MapPin className="h-5 w-5" />}
-              iconClass="bg-cyan-500/10 !text-[#087ea4] dark:!text-[#67e8f9]"
+              iconClass="bg-violet-500/10 !text-[#8e6bc8] dark:!text-[#67e8f9]"
               eyebrow="Delivery"
               title="Manage Addresses"
               description="Add and manage your saved delivery addresses."
@@ -604,32 +604,32 @@ export default function ProfilePage() {
 
             <Link
               href="/products"
-              className="group relative block overflow-hidden rounded-[1.5rem] border border-cyan-400/15 bg-gradient-to-br from-[#063f52] via-[#075a73] to-[#087ea4] p-5 shadow-[0_18px_55px_rgba(8,126,164,0.16)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_65px_rgba(8,126,164,0.22)]"
+              className="group relative block overflow-hidden rounded-[1.5rem] border border-violet-400/15 bg-gradient-to-br from-[#063f52] via-[#075a73] to-[#8e6bc8] p-5 shadow-[0_18px_55px_rgba(142, 107, 200,0.16)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_65px_rgba(142, 107, 200,0.22)]"
             >
 
-              <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-cyan-300/10 blur-[50px]" />
+              <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-violet-300/10 blur-[50px]" />
 
               <div className="relative">
 
                 <div className="flex items-center justify-between">
 
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
-                    <Sparkles className="h-5 w-5 text-cyan-100" />
+                    <Sparkles className="h-5 w-5 text-violet-100" />
                   </div>
 
-                  <ArrowRight className="h-4 w-4 text-cyan-100 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 text-violet-100 transition-transform group-hover:translate-x-1" />
 
                 </div>
 
-                <p className="mt-5 text-[10px] font-black uppercase tracking-[0.18em] text-cyan-200">
-                  G by T Store
+                <p className="mt-5 text-[10px] font-black uppercase tracking-[0.18em] text-violet-200">
+                  GBYT Global Links Store
                 </p>
 
                 <h3 className="mt-1 text-base font-black text-white">
                   Continue Shopping
                 </h3>
 
-                <p className="mt-2 text-xs leading-5 text-cyan-100/85">
+                <p className="mt-2 text-xs leading-5 text-violet-100/85">
                   Discover more products and find something worth taking home.
                 </p>
 
@@ -672,7 +672,7 @@ export default function ProfilePage() {
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
 
           <span>
-            Secure G by T account experience
+            Secure GBYT Global Links account experience
           </span>
 
         </footer>
@@ -725,7 +725,7 @@ function ProfileInput({
           disabled={disabled}
           placeholder={placeholder}
           onChange={(event) => onChange(event.target.value)}
-          className={`w-full rounded-xl border py-3.5 text-sm font-semibold outline-none transition placeholder:!text-[#91a2aa] focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/10 dark:placeholder:!text-[#718792] ${
+          className={`w-full rounded-xl border py-3.5 text-sm font-semibold outline-none transition placeholder:!text-[#91a2aa] focus:border-violet-400 focus:ring-4 focus:ring-violet-400/10 dark:placeholder:!text-[#718792] ${
             icon ? "pl-10 pr-4" : "px-4"
           } ${
             disabled
@@ -762,7 +762,7 @@ function AccountSideLink({
   return (
     <Link
       href={href}
-      className="group relative block overflow-hidden rounded-[1.5rem] border border-slate-200/80 bg-white/90 p-5 shadow-[0_18px_55px_rgba(15,23,42,0.06)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-cyan-300/60 hover:shadow-[0_20px_60px_rgba(8,126,164,0.10)] dark:border-white/[0.08] dark:bg-[#0b1119]/95"
+      className="group relative block overflow-hidden rounded-[1.5rem] border border-slate-200/80 bg-white/90 p-5 shadow-[0_18px_55px_rgba(15,23,42,0.06)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-violet-300/60 hover:shadow-[0_20px_60px_rgba(142, 107, 200,0.10)] dark:border-white/[0.08] dark:bg-[#0b1119]/95"
     >
 
       <div className="relative">
@@ -787,7 +787,7 @@ function AccountSideLink({
 
           </div>
 
-          <ChevronRight className="h-4 w-4 shrink-0 !text-[#8a9ca5] transition group-hover:translate-x-1 group-hover:!text-[#087ea4] dark:!text-[#9db1bb] dark:group-hover:!text-[#67e8f9]" />
+          <ChevronRight className="h-4 w-4 shrink-0 !text-[#8a9ca5] transition group-hover:translate-x-1 group-hover:!text-[#8e6bc8] dark:!text-[#9db1bb] dark:group-hover:!text-[#67e8f9]" />
 
         </div>
 
@@ -819,12 +819,12 @@ function BottomNavLink({
   return (
     <Link
       href={href}
-      className="group flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white/75 p-4 backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-cyan-300/60 dark:border-white/[0.08] dark:bg-white/[0.025]"
+      className="group flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white/75 p-4 backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-violet-300/60 dark:border-white/[0.08] dark:bg-white/[0.025]"
     >
 
       <div className="flex items-center gap-3">
 
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/10 !text-[#087ea4] dark:!text-[#67e8f9]">
+        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-500/10 !text-[#8e6bc8] dark:!text-[#67e8f9]">
           {icon}
         </div>
 
@@ -842,7 +842,7 @@ function BottomNavLink({
 
       </div>
 
-      <ArrowRight className="h-4 w-4 !text-[#8799a2] transition group-hover:translate-x-1 group-hover:!text-[#087ea4] dark:!text-[#9db1bb] dark:group-hover:!text-[#67e8f9]" />
+      <ArrowRight className="h-4 w-4 !text-[#8799a2] transition group-hover:translate-x-1 group-hover:!text-[#8e6bc8] dark:!text-[#9db1bb] dark:group-hover:!text-[#67e8f9]" />
 
     </Link>
   );
@@ -854,7 +854,7 @@ function BottomNavLink({
 
 function ProfileLoading() {
   return (
-    <main className="min-h-screen bg-[#f7fafc] dark:bg-[#05090e]">
+    <main className="min-h-screen bg-[#faf8ff] dark:bg-[#faf8ff]">
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
 

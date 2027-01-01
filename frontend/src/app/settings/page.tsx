@@ -2,11 +2,11 @@
 
 export default function SettingsPage() {
   return (
-    <main className="min-h-screen bg-[#f7fafc] px-5 py-12 text-slate-900 dark:bg-[#05090e] dark:text-white">
+    <main className="min-h-screen bg-[#faf8ff] px-5 py-12 text-slate-900 dark:bg-[#faf8ff] dark:text-white">
       <div className="mx-auto max-w-4xl">
         <div className="rounded-[2rem] border border-white/70 bg-white/80 p-8 shadow-[0_30px_100px_rgba(15,23,42,0.08)] backdrop-blur-2xl dark:border-white/10 dark:bg-white/[0.045]">
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#0786AD] dark:text-[#39D5F2]">
-            G-BYT Account
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#8e6bc8] dark:text-[#9e7bd8]">
+            GBYT Global Links Account
           </p>
 
           <h1 className="mt-2 text-3xl font-black tracking-tight">

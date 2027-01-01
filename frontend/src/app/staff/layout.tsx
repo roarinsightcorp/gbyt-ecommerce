@@ -129,13 +129,13 @@ export default function StaffLayout({
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#05090e] text-white">
+      <div className="flex min-h-screen items-center justify-center bg-[#faf8ff] text-[#241b35]">
         <div className="flex flex-col items-center gap-4">
           <div className="relative h-12 w-12">
-            <div className="h-12 w-12 rounded-full border-2 border-white/10" />
-            <div className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-[#39D5F2]" />
+            <div className="h-12 w-12 rounded-full border-2 border-[#e6dff7]" />
+            <div className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-[#6f4aa8]" />
           </div>
-          <p className="text-sm text-white/50">
+          <p className="text-sm text-[#241b35]/50">
             Verifying staff access...
           </p>
         </div>
@@ -145,16 +145,16 @@ export default function StaffLayout({
 
   if (!isAuthenticated || !isRegularStaff) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#05090e] text-white">
+      <div className="flex min-h-screen items-center justify-center bg-[#faf8ff] text-[#241b35]">
         <div className="text-center">
           <ShieldCheck
             size={28}
-            className="mx-auto text-[#39D5F2]"
+            className="mx-auto text-[#6f4aa8]"
           />
           <h1 className="mt-4 text-lg font-semibold">
             Checking access
           </h1>
-          <p className="mt-1 text-sm text-white/45">
+          <p className="mt-1 text-sm text-[#241b35]/45">
             Redirecting you to the appropriate area...
           </p>
         </div>
@@ -174,7 +174,7 @@ export default function StaffLayout({
       .join(" ") || user.email;
 
   return (
-    <div className="min-h-screen bg-[#05090e] text-white">
+    <div className="min-h-screen bg-[#faf8ff] text-[#241b35]">
       {mobileOpen && (
         <button
           type="button"
@@ -188,9 +188,9 @@ export default function StaffLayout({
         className={`
           fixed inset-y-0 left-0 z-50
           flex flex-col
-          border-r border-white/[0.07]
-          bg-[#070c12]/95
-          shadow-2xl shadow-black/30
+          border-r border-[#e6dff7]
+          bg-[#ffffff]/95
+          shadow-2xl shadow-[#8e6bc8]/30
           backdrop-blur-2xl
           transition-all duration-300
           ${collapsed ? "w-[84px]" : "w-[270px]"}
@@ -204,7 +204,7 @@ export default function StaffLayout({
         <div
           className={`
             flex h-[76px] shrink-0 items-center
-            border-b border-white/[0.07] px-5
+            border-b border-[#e6dff7] px-5
             ${collapsed ? "justify-center" : "justify-between"}
           `}
         >
@@ -213,19 +213,19 @@ export default function StaffLayout({
             onClick={() => setMobileOpen(false)}
             className="flex min-w-0 items-center gap-3"
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#39D5F2]/20 bg-[#0786AD]/10">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#6f4aa8]/20 bg-[#a584dd]/10">
               <ShieldCheck
                 size={21}
-                className="text-[#39D5F2]"
+                className="text-[#6f4aa8]"
               />
             </div>
 
             {!collapsed && (
               <div className="min-w-0">
                 <div className="truncate text-sm font-bold tracking-wide">
-                  G-BYT
+                  GBYT Global Links
                 </div>
-                <div className="truncate text-[10px] font-medium uppercase tracking-[0.18em] text-white/35">
+                <div className="truncate text-[10px] font-medium uppercase tracking-[0.18em] text-[#241b35]/35">
                   Staff Workspace
                 </div>
               </div>
@@ -236,7 +236,7 @@ export default function StaffLayout({
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Close navigation"
-            className="rounded-lg p-2 text-white/40 hover:bg-white/[0.06] lg:hidden"
+            className="rounded-lg p-2 text-[#241b35]/40 hover:bg-[#f1e9fc] lg:hidden"
           >
             <X size={18} />
           </button>
@@ -244,7 +244,7 @@ export default function StaffLayout({
 
         <div className="flex-1 overflow-y-auto px-3 py-5">
           {!collapsed && (
-            <div className="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/25">
+            <div className="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#241b35]/25">
               Workspace
             </div>
           )}
@@ -267,8 +267,8 @@ export default function StaffLayout({
                     ${collapsed ? "lg:justify-center" : ""}
                     ${
                       active
-                        ? "border border-[#0786AD]/20 bg-[#0786AD]/10 text-white"
-                        : "text-white/45 hover:bg-white/[0.045] hover:text-white/85"
+                        ? "border border-[#a584dd]/20 bg-[#a584dd]/10 text-[#241b35]"
+                        : "text-[#241b35]/45 hover:bg-[#f1e9fc] hover:text-[#241b35]/85"
                     }
                   `}
                 >
@@ -277,8 +277,8 @@ export default function StaffLayout({
                     strokeWidth={active ? 2.2 : 1.8}
                     className={
                       active
-                        ? "shrink-0 text-[#39D5F2]"
-                        : "shrink-0 text-white/35 group-hover:text-white/70"
+                        ? "shrink-0 text-[#6f4aa8]"
+                        : "shrink-0 text-[#241b35]/35 group-hover:text-[#241b35]/70"
                     }
                   />
 
@@ -289,7 +289,7 @@ export default function StaffLayout({
                   )}
 
                   {!collapsed && active && (
-                    <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#39D5F2]" />
+                    <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#6f4aa8]" />
                   )}
                 </Link>
               );
@@ -297,11 +297,11 @@ export default function StaffLayout({
           </nav>
         </div>
 
-        <div className="shrink-0 border-t border-white/[0.07] p-3">
+        <div className="shrink-0 border-t border-[#e6dff7] p-3">
           {!collapsed && (
-            <div className="mb-2 rounded-xl border border-white/[0.06] bg-white/[0.025] p-3">
+            <div className="mb-2 rounded-xl border border-[#e6dff7] bg-[#f1e9fc] p-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0786AD] to-[#05647F] text-xs font-bold">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#a584dd] to-[#8e6bc8] text-xs font-bold">
                   {initials}
                 </div>
 
@@ -309,7 +309,7 @@ export default function StaffLayout({
                   <div className="truncate text-xs font-semibold">
                     {employeeName}
                   </div>
-                  <div className="truncate text-[10px] text-white/35">
+                  <div className="truncate text-[10px] text-[#241b35]/35">
                     {user.email}
                   </div>
                 </div>
@@ -317,7 +317,7 @@ export default function StaffLayout({
 
               <div className="mt-2 flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span className="text-[10px] font-medium uppercase tracking-wider text-emerald-300/70">
+                <span className="text-[10px] font-medium uppercase tracking-wider text-emerald-700/70">
                   Staff Member
                 </span>
               </div>
@@ -331,8 +331,8 @@ export default function StaffLayout({
             title={collapsed ? "Sign out" : undefined}
             className={`
               flex w-full items-center gap-3 rounded-xl
-              px-3 py-2.5 text-sm text-white/45
-              transition hover:bg-red-400/10 hover:text-red-300
+              px-3 py-2.5 text-sm text-[#241b35]/45
+              transition hover:bg-red-400/10 hover:text-red-700
               disabled:cursor-not-allowed disabled:opacity-50
               ${collapsed ? "lg:justify-center" : ""}
             `}
@@ -353,7 +353,7 @@ export default function StaffLayout({
           type="button"
           onClick={() => setCollapsed((value) => !value)}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className="absolute -right-3 top-[88px] hidden h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-[#0b1118] text-white/45 shadow-lg hover:text-white lg:flex"
+          className="absolute -right-3 top-[88px] hidden h-7 w-7 items-center justify-center rounded-full border border-[#e6dff7] bg-[#ffffff] text-[#241b35]/45 shadow-lg hover:text-[#241b35] lg:flex"
         >
           {collapsed ? (
             <ChevronRight size={14} />
@@ -369,20 +369,20 @@ export default function StaffLayout({
           ${collapsed ? "lg:pl-[84px]" : "lg:pl-[270px]"}
         `}
       >
-        <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-white/[0.07] bg-[#05090e]/80 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-[#e6dff7] bg-[#faf8ff]/80 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation"
-              className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-2.5 text-white/50 hover:bg-white/[0.06] lg:hidden"
+              className="rounded-xl border border-[#e6dff7] bg-[#f1e9fc] p-2.5 text-[#241b35]/50 hover:bg-[#f1e9fc] lg:hidden"
             >
               <Menu size={19} />
             </button>
 
             <div>
-              <div className="text-xs font-medium uppercase tracking-[0.16em] text-white/25">
-                G-BYT Staff
+              <div className="text-xs font-medium uppercase tracking-[0.16em] text-[#241b35]/25">
+                GBYT Global Links Staff
               </div>
               <div className="mt-0.5 text-sm font-semibold">
                 {activePage}
@@ -392,15 +392,15 @@ export default function StaffLayout({
 
           <div className="flex items-center gap-3">
             <div className="hidden text-right sm:block">
-              <div className="text-xs font-medium text-white/75">
+              <div className="text-xs font-medium text-[#241b35]/75">
                 {employeeName}
               </div>
-              <div className="text-[10px] text-white/30">
+              <div className="text-[10px] text-[#241b35]/30">
                 {user.staff_profile?.job_title || "Staff Member"}
               </div>
             </div>
 
-            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#0786AD]/20 bg-[#0786AD]/10 text-xs font-bold text-[#39D5F2]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#a584dd]/20 bg-[#a584dd]/10 text-xs font-bold text-[#6f4aa8]">
               {initials}
             </div>
           </div>

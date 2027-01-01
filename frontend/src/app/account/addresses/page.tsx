@@ -35,8 +35,6 @@ import type {
   AddressPayload,
 } from "@/types/address";
 
-import ThemeToggle from "@/components/ui/theme-toggle";
-
 /* -------------------------------------------------------------------------- */
 /*                                  Defaults                                  */
 /* -------------------------------------------------------------------------- */
@@ -533,7 +531,7 @@ export default function AddressesPage() {
       loading)
   ) {
     return (
-      <main className="min-h-screen bg-[#f7fafc] px-6 py-20 dark:bg-[#05090e]">
+      <main className="min-h-screen bg-[#faf8ff] px-6 py-20 dark:bg-[#faf8ff]">
         <div className="mx-auto max-w-6xl">
           <div className="h-10 w-48 animate-pulse rounded-xl bg-white/70 dark:bg-white/5" />
 
@@ -561,11 +559,11 @@ export default function AddressesPage() {
         relative
         min-h-screen
         overflow-hidden
-        bg-[#f7fafc]
+        bg-[#faf8ff]
         text-slate-900
         transition-colors
         duration-300
-        dark:bg-[#05090e]
+        dark:bg-[#faf8ff]
         dark:text-white
       "
     >
@@ -574,11 +572,11 @@ export default function AddressesPage() {
       {/* ------------------------------------------------------------------ */}
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#39D5F2]/10 blur-3xl" />
+        <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#9e7bd8]/10 blur-3xl" />
 
-        <div className="absolute -right-32 top-60 h-96 w-96 rounded-full bg-[#0786AD]/10 blur-3xl" />
+        <div className="absolute -right-32 top-60 h-96 w-96 rounded-full bg-[#8e6bc8]/10 blur-3xl" />
 
-        <div className="absolute left-1/2 top-[45%] h-72 w-72 -translate-x-1/2 rounded-full bg-[#7C3AED]/5 blur-3xl dark:bg-[#7C3AED]/5" />
+        <div className="absolute left-1/2 top-[45%] h-72 w-72 -translate-x-1/2 rounded-full bg-[#a87fe0]/5 blur-3xl dark:bg-[#a87fe0]/5" />
       </div>
 
       <div className="relative mx-auto max-w-6xl px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
@@ -598,9 +596,9 @@ export default function AddressesPage() {
                 font-medium
                 text-slate-500
                 transition
-                hover:text-[#0786AD]
+                hover:text-[#8e6bc8]
                 dark:text-slate-400
-                dark:hover:text-[#39D5F2]
+                dark:hover:text-[#9e7bd8]
               "
             >
               <ArrowLeft size={16} />
@@ -608,7 +606,6 @@ export default function AddressesPage() {
               Back to account
             </Link>
 
-            <ThemeToggle />
           </div>
 
           <div className="mt-6 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -621,7 +618,7 @@ export default function AddressesPage() {
                   gap-2
                   rounded-full
                   border
-                  border-[#0786AD]/15
+                  border-[#8e6bc8]/15
                   bg-white/70
                   px-3
                   py-1.5
@@ -629,12 +626,12 @@ export default function AddressesPage() {
                   font-semibold
                   uppercase
                   tracking-[0.18em]
-                  text-[#05647F]
+                  text-[#6f4aa8]
                   shadow-sm
                   backdrop-blur-xl
                   dark:border-white/10
                   dark:bg-white/5
-                  dark:text-[#39D5F2]
+                  dark:text-[#9e7bd8]
                 "
               >
                 <MapPin size={14} />
@@ -661,16 +658,16 @@ export default function AddressesPage() {
                 justify-center
                 gap-2
                 rounded-2xl
-                bg-[#0786AD]
+                bg-[#8e6bc8]
                 px-5
                 py-3
                 text-sm
                 font-bold
                 text-white
-                shadow-[0_12px_30px_rgba(7,134,173,0.25)]
+                shadow-[0_12px_30px_rgba(142, 107, 200,0.25)]
                 transition
                 hover:-translate-y-0.5
-                hover:bg-[#05647F]
+                hover:bg-[#6f4aa8]
               "
             >
               <Plus size={18} />
@@ -794,10 +791,10 @@ export default function AddressesPage() {
                 items-center
                 justify-center
                 rounded-2xl
-                bg-[#E3F8FC]
-                text-[#0786AD]
-                dark:bg-[#0786AD]/10
-                dark:text-[#39D5F2]
+                bg-[#f1e9fc]
+                text-[#8e6bc8]
+                dark:bg-[#8e6bc8]/10
+                dark:text-[#9e7bd8]
               "
             >
               <Home size={28} />
@@ -821,14 +818,14 @@ export default function AddressesPage() {
                 items-center
                 gap-2
                 rounded-xl
-                bg-[#0786AD]
+                bg-[#8e6bc8]
                 px-5
                 py-3
                 text-sm
                 font-bold
                 text-white
                 transition
-                hover:bg-[#05647F]
+                hover:bg-[#6f4aa8]
               "
             >
               <Plus size={17} />
@@ -875,7 +872,7 @@ export default function AddressesPage() {
             gap-4
             rounded-3xl
             border
-            border-[#0786AD]/10
+            border-[#8e6bc8]/10
             bg-white/60
             p-5
             backdrop-blur-xl
@@ -892,10 +889,10 @@ export default function AddressesPage() {
               items-center
               justify-center
               rounded-2xl
-              bg-[#E3F8FC]
-              text-[#0786AD]
-              dark:bg-[#0786AD]/10
-              dark:text-[#39D5F2]
+              bg-[#f1e9fc]
+              text-[#8e6bc8]
+              dark:bg-[#8e6bc8]/10
+              dark:text-[#9e7bd8]
             "
           >
             <ShieldCheck size={21} />
@@ -909,7 +906,7 @@ export default function AddressesPage() {
             <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
               Your saved addresses are
               associated with your
-              authenticated G-BYT account
+              authenticated GBYT Global Links account
               and are used to process your
               orders securely.
             </p>
@@ -965,10 +962,10 @@ export default function AddressesPage() {
                     items-center
                     justify-center
                     rounded-xl
-                    bg-[#E3F8FC]
-                    text-[#0786AD]
-                    dark:bg-[#0786AD]/10
-                    dark:text-[#39D5F2]
+                    bg-[#f1e9fc]
+                    text-[#8e6bc8]
+                    dark:bg-[#8e6bc8]/10
+                    dark:text-[#9e7bd8]
                   "
                 >
                   <MapPin size={19} />
@@ -1220,16 +1217,16 @@ export default function AddressesPage() {
                   disabled={saving}
                   className="
                     rounded-xl
-                    bg-[#0786AD]
+                    bg-[#8e6bc8]
                     px-5
                     py-3
                     text-sm
                     font-bold
                     text-white
                     shadow-lg
-                    shadow-[#0786AD]/20
+                    shadow-[#8e6bc8]/20
                     transition
-                    hover:bg-[#05647F]
+                    hover:bg-[#6f4aa8]
                     disabled:cursor-not-allowed
                     disabled:opacity-60
                   "
@@ -1301,7 +1298,7 @@ function AddressCard({
         backdrop-blur-2xl
         transition
         hover:-translate-y-0.5
-        hover:shadow-[0_25px_80px_rgba(7,134,173,0.10)]
+        hover:shadow-[0_25px_80px_rgba(142, 107, 200,0.10)]
         dark:border-white/10
         dark:bg-white/[0.045]
       "
@@ -1316,7 +1313,7 @@ function AddressCard({
           h-28
           w-28
           rounded-full
-          bg-[#39D5F2]/10
+          bg-[#9e7bd8]/10
           blur-2xl
         "
       />
@@ -1334,10 +1331,10 @@ function AddressCard({
                 items-center
                 justify-center
                 rounded-xl
-                bg-[#E3F8FC]
-                text-[#0786AD]
-                dark:bg-[#0786AD]/10
-                dark:text-[#39D5F2]
+                bg-[#f1e9fc]
+                text-[#8e6bc8]
+                dark:bg-[#8e6bc8]/10
+                dark:text-[#9e7bd8]
               "
             >
               <Home size={20} />
@@ -1366,10 +1363,10 @@ function AddressCard({
                 p-2
                 text-slate-400
                 transition
-                hover:bg-[#E3F8FC]
-                hover:text-[#0786AD]
+                hover:bg-[#f1e9fc]
+                hover:text-[#8e6bc8]
                 dark:hover:bg-white/10
-                dark:hover:text-[#39D5F2]
+                dark:hover:text-[#9e7bd8]
               "
               aria-label="Edit address"
             >
@@ -1456,14 +1453,14 @@ function AddressCard({
                 items-center
                 gap-1.5
                 rounded-full
-                bg-[#E3F8FC]
+                bg-[#f1e9fc]
                 px-3
                 py-1
                 text-[11px]
                 font-bold
-                text-[#05647F]
-                dark:bg-[#0786AD]/10
-                dark:text-[#39D5F2]
+                text-[#6f4aa8]
+                dark:bg-[#8e6bc8]/10
+                dark:text-[#9e7bd8]
               "
             >
               <Check size={12} />
@@ -1532,7 +1529,7 @@ function Field({
         {label}
 
         {required && (
-          <span className="ml-1 text-[#0786AD]">
+          <span className="ml-1 text-[#8e6bc8]">
             *
           </span>
         )}
@@ -1558,9 +1555,9 @@ function Field({
           outline-none
           transition
           placeholder:text-slate-400
-          focus:border-[#0786AD]
+          focus:border-[#8e6bc8]
           focus:ring-4
-          focus:ring-[#0786AD]/10
+          focus:ring-[#8e6bc8]/10
           dark:border-white/10
           dark:bg-white/[0.04]
           dark:text-white
@@ -1605,7 +1602,7 @@ function Toggle({
 
         ${
           checked
-            ? "border-[#0786AD]/30 bg-[#E3F8FC]/60 dark:border-[#0786AD]/30 dark:bg-[#0786AD]/10"
+            ? "border-[#8e6bc8]/30 bg-[#f1e9fc]/60 dark:border-[#8e6bc8]/30 dark:bg-[#8e6bc8]/10"
             : "border-slate-200 bg-slate-50/70 dark:border-white/10 dark:bg-white/[0.03]"
         }
       `}
@@ -1625,7 +1622,7 @@ function Toggle({
 
           ${
             checked
-              ? "border-[#0786AD] bg-[#0786AD] text-white"
+              ? "border-[#8e6bc8] bg-[#8e6bc8] text-white"
               : "border-slate-300 dark:border-slate-600"
           }
         `}

@@ -82,7 +82,7 @@ function getStatusClasses(status: OrderStatus) {
       return "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300";
 
     case "PROCESSING":
-      return "bg-[#E3F8FC] text-[#05647F] dark:bg-[#0786AD]/10 dark:text-[#39D5F2]";
+      return "bg-[#f1e9fc] text-[#6f4aa8] dark:bg-[#8e6bc8]/10 dark:text-[#9e7bd8]";
 
     case "SHIPPED":
       return "bg-violet-50 text-violet-700 dark:bg-violet-500/10 dark:text-violet-300";
@@ -163,17 +163,17 @@ export default function OrdersPage() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f7fafc] text-slate-900 dark:bg-[#05090e] dark:text-white">
+    <main className="relative min-h-screen overflow-hidden bg-[#faf8ff] text-slate-900 dark:bg-[#faf8ff] dark:text-white">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#39D5F2]/10 blur-3xl" />
+        <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#9e7bd8]/10 blur-3xl" />
 
-        <div className="absolute -right-32 top-60 h-96 w-96 rounded-full bg-[#0786AD]/10 blur-3xl" />
+        <div className="absolute -right-32 top-60 h-96 w-96 rounded-full bg-[#8e6bc8]/10 blur-3xl" />
       </div>
 
       <div className="relative mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:px-10">
         <Link
           href="/account"
-          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-[#0786AD] dark:text-slate-400 dark:hover:text-[#39D5F2]"
+          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-[#8e6bc8] dark:text-slate-400 dark:hover:text-[#9e7bd8]"
         >
           <ArrowLeft size={16} />
           Back to account
@@ -181,7 +181,7 @@ export default function OrdersPage() {
 
         <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#0786AD]/15 bg-white/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#05647F] shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-[#39D5F2]">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#8e6bc8]/15 bg-white/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#6f4aa8] shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-[#9e7bd8]">
               <ClipboardList size={14} />
               Order history
             </div>
@@ -200,7 +200,7 @@ export default function OrdersPage() {
             type="button"
             onClick={loadOrders}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:border-[#0786AD]/30 hover:text-[#0786AD] disabled:opacity-50 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:text-[#39D5F2]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:border-[#8e6bc8]/30 hover:text-[#8e6bc8] disabled:opacity-50 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:text-[#9e7bd8]"
           >
             <RefreshCw
               size={16}
@@ -257,14 +257,14 @@ function OrderCard({
       href={`/orders/${encodeURIComponent(
         order.order_number
       )}`}
-      className="group relative block overflow-hidden rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_20px_70px_rgba(15,23,42,0.06)] backdrop-blur-2xl transition hover:-translate-y-0.5 hover:shadow-[0_25px_80px_rgba(7,134,173,0.10)] dark:border-white/10 dark:bg-white/[0.045]"
+      className="group relative block overflow-hidden rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_20px_70px_rgba(15,23,42,0.06)] backdrop-blur-2xl transition hover:-translate-y-0.5 hover:shadow-[0_25px_80px_rgba(142, 107, 200,0.10)] dark:border-white/10 dark:bg-white/[0.045]"
     >
-      <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#39D5F2]/10 blur-3xl" />
+      <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#9e7bd8]/10 blur-3xl" />
 
       <div className="relative">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E3F8FC] text-[#0786AD] dark:bg-[#0786AD]/10 dark:text-[#39D5F2]">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#f1e9fc] text-[#8e6bc8] dark:bg-[#8e6bc8]/10 dark:text-[#9e7bd8]">
               <Package size={21} />
             </div>
 
@@ -334,7 +334,7 @@ function OrderCard({
               Total
             </p>
 
-            <p className="mt-1 text-sm font-black text-[#05647F] dark:text-[#39D5F2]">
+            <p className="mt-1 text-sm font-black text-[#6f4aa8] dark:text-[#9e7bd8]">
               {formatMoney(
                 order.total_amount,
                 order.currency
@@ -353,7 +353,7 @@ function OrderCard({
               : "s"}
           </div>
 
-          <span className="inline-flex items-center gap-1 text-sm font-bold text-[#0786AD] transition group-hover:gap-2 dark:text-[#39D5F2]">
+          <span className="inline-flex items-center gap-1 text-sm font-bold text-[#8e6bc8] transition group-hover:gap-2 dark:text-[#9e7bd8]">
             View order
             <ChevronRight size={17} />
           </span>
@@ -366,7 +366,7 @@ function OrderCard({
 function EmptyOrders() {
   return (
     <div className="rounded-[2rem] border border-white/70 bg-white/80 px-6 py-16 text-center shadow-[0_20px_70px_rgba(15,23,42,0.06)] backdrop-blur-2xl dark:border-white/10 dark:bg-white/[0.04]">
-      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E3F8FC] text-[#0786AD] dark:bg-[#0786AD]/10 dark:text-[#39D5F2]">
+      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#f1e9fc] text-[#8e6bc8] dark:bg-[#8e6bc8]/10 dark:text-[#9e7bd8]">
         <ShoppingBag size={28} />
       </div>
 
@@ -381,7 +381,7 @@ function EmptyOrders() {
 
       <Link
         href="/products"
-        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0786AD] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#0786AD]/20 transition hover:bg-[#05647F]"
+        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#8e6bc8] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#8e6bc8]/20 transition hover:bg-[#6f4aa8]"
       >
         Browse products
         <ChevronRight size={17} />
@@ -405,7 +405,7 @@ function OrdersSkeletonCards() {
 
 function OrdersSkeleton() {
   return (
-    <main className="min-h-screen bg-[#f7fafc] px-5 py-10 dark:bg-[#05090e]">
+    <main className="min-h-screen bg-[#faf8ff] px-5 py-10 dark:bg-[#faf8ff]">
       <div className="mx-auto max-w-6xl">
         <div className="h-5 w-32 animate-pulse rounded bg-slate-200 dark:bg-white/10" />
 

@@ -11,19 +11,16 @@ import {
   CircleCheck,
   LogOut,
   MapPin,
-  Moon,
   Package,
   Settings,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
-  Sun,
   UserRound,
   WalletCards,
 } from "lucide-react";
 
 import { useAuthContext } from "@/providers/auth-provider";
-import { useTheme } from "@/hooks/use-theme";
 import { getCart } from "@/lib/api/cart";
 
 import type { Cart } from "@/types/cart";
@@ -37,11 +34,6 @@ export default function AccountPage() {
     isAuthenticated,
     logout,
   } = useAuthContext();
-
-  const {
-    theme,
-    toggleTheme,
-  } = useTheme();
 
   const [cart, setCart] = useState<Cart | null>(null);
   const [cartLoading, setCartLoading] = useState(true);
@@ -138,7 +130,7 @@ export default function AccountPage() {
 
         <div className="absolute -right-48 top-[12%] h-[560px] w-[560px] rounded-full bg-[var(--brand)]/10 blur-[140px]" />
 
-        <div className="absolute bottom-[-260px] left-[25%] h-[560px] w-[560px] rounded-full bg-[#7C3AED]/5 blur-[150px]" />
+        <div className="absolute bottom-[-260px] left-[25%] h-[560px] w-[560px] rounded-full bg-[#a87fe0]/5 blur-[150px]" />
 
         <div
           className="absolute inset-0 opacity-[0.025] dark:opacity-[0.035]"
@@ -169,7 +161,7 @@ export default function AccountPage() {
 
             <div>
               <p className="text-base font-black tracking-tight">
-                G by T
+                GBYT Global Links
               </p>
 
               <p className="text-[9px] font-black uppercase tracking-[0.2em] text-[var(--muted)]">
@@ -179,24 +171,6 @@ export default function AccountPage() {
           </Link>
 
           <div className="flex items-center gap-2">
-            {/* Theme toggle */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={
-                theme === "dark"
-                  ? "Switch to light mode"
-                  : "Switch to dark mode"
-              }
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--muted-strong)] shadow-sm backdrop-blur-xl transition hover:border-[var(--brand)]/30 hover:text-[var(--brand)]"
-            >
-              {theme === "dark" ? (
-                <Sun className="h-4 w-4" />
-              ) : (
-                <Moon className="h-4 w-4" />
-              )}
-            </button>
-
             <Link
               href="/products"
               className="hidden items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-black shadow-sm backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-[var(--brand)]/30 hover:text-[var(--brand)] sm:flex"
@@ -211,7 +185,7 @@ export default function AccountPage() {
             HERO / CUSTOMER IDENTITY
         ========================================================= */}
 
-        <section className="relative mb-6 overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] shadow-[0_25px_90px_rgba(7,134,173,0.08)] backdrop-blur-2xl">
+        <section className="relative mb-6 overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] shadow-[0_25px_90px_rgba(142, 107, 200,0.08)] backdrop-blur-2xl">
 
           <div className="pointer-events-none absolute right-[-120px] top-[-140px] h-[420px] w-[420px] rounded-full bg-[var(--brand-glow)]/10 blur-[100px]" />
 
@@ -242,7 +216,7 @@ export default function AccountPage() {
 
               <p className="mt-4 max-w-2xl text-sm font-medium leading-7 text-[var(--muted)] sm:text-base">
                 Everything you need to manage your
-                G-BYT experience — orders, shopping,
+                GBYT Global Links experience — orders, shopping,
                 delivery information and your profile.
               </p>
 
@@ -445,36 +419,22 @@ export default function AccountPage() {
           <DashboardCard
             icon={<Settings className="h-5 w-5" />}
             title="Settings"
-            description="Control your appearance and personalize your G-BYT experience."
+            description="Control your appearance and personalize your GBYT Global Links experience."
           >
-            <div className="mt-5 flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] p-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
-                  {theme === "dark" ? (
-                    <Moon className="h-4 w-4" />
-                  ) : (
-                    <Sun className="h-4 w-4" />
-                  )}
-                </div>
-
-                <div>
-                  <p className="text-xs font-black">
-                    Appearance
-                  </p>
-
-                  <p className="mt-0.5 text-[11px] capitalize text-[var(--muted)]">
-                    {theme} mode
-                  </p>
-                </div>
+            <div className="mt-5 flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] p-4">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
+                <Sparkles className="h-4 w-4" />
               </div>
 
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="rounded-xl border border-[var(--border)] bg-[var(--surface-solid)] px-3 py-2 text-xs font-black transition hover:border-[var(--brand)]/30 hover:text-[var(--brand)]"
-              >
-                Switch
-              </button>
+              <div>
+                <p className="text-xs font-black">
+                  Appearance
+                </p>
+
+                <p className="mt-0.5 text-[11px] text-[var(--muted)]">
+                  Lilac &amp; White theme
+                </p>
+              </div>
             </div>
 
             <DashboardLink href="/account/settings">
@@ -484,7 +444,7 @@ export default function AccountPage() {
 
           {/* CONTINUE SHOPPING */}
 
-          <div className="group relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[var(--brand-dark)] via-[var(--brand-deep)] to-[var(--brand)] p-6 text-white shadow-[0_20px_60px_rgba(5,98,127,0.20)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_70px_rgba(5,98,127,0.30)]">
+          <div className="group relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[var(--brand-dark)] via-[var(--brand-deep)] to-[var(--brand)] p-6 text-white shadow-[0_20px_60px_rgba(111, 74, 168,0.20)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_70px_rgba(111, 74, 168,0.30)]">
 
             <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[var(--brand-glow)]/20 blur-3xl transition-transform duration-700 group-hover:scale-125" />
 
@@ -499,14 +459,14 @@ export default function AccountPage() {
                 Continue Shopping
               </h2>
 
-              <p className="mt-2 max-w-sm text-sm font-medium leading-6 text-cyan-50/90">
+              <p className="mt-2 max-w-sm text-sm font-medium leading-6 text-violet-50/90">
                 Discover products, explore new arrivals
                 and find something worth taking home.
               </p>
 
               <Link
                 href="/products"
-                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-black text-[var(--brand-deep)] shadow-lg transition hover:-translate-y-0.5 hover:bg-cyan-50"
+                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-black text-[var(--brand-deep)] shadow-lg transition hover:-translate-y-0.5 hover:bg-violet-50"
               >
                 Explore Products
                 <ArrowRight className="h-4 w-4" />
@@ -568,7 +528,7 @@ export default function AccountPage() {
           </span>
 
           <span>
-            G-BYT — Your global trading partner
+            GBYT Global Links — Your global links partner
           </span>
         </footer>
       </div>
@@ -675,8 +635,8 @@ function DashboardCard({
     <div
       className={`group relative overflow-hidden rounded-[1.75rem] border p-6 transition-all duration-300 hover:-translate-y-1 ${
         featured
-          ? "border-[var(--brand)]/20 bg-[var(--surface)] shadow-[0_18px_55px_rgba(8,126,164,0.08)] hover:border-[var(--brand)]/35 hover:shadow-[0_25px_65px_rgba(8,126,164,0.13)]"
-          : "border-[var(--border)] bg-[var(--surface)] shadow-[0_15px_45px_rgba(5,98,127,0.05)] hover:border-[var(--brand)]/25 hover:shadow-xl"
+          ? "border-[var(--brand)]/20 bg-[var(--surface)] shadow-[0_18px_55px_rgba(142, 107, 200,0.08)] hover:border-[var(--brand)]/35 hover:shadow-[0_25px_65px_rgba(142, 107, 200,0.13)]"
+          : "border-[var(--border)] bg-[var(--surface)] shadow-[0_15px_45px_rgba(111, 74, 168,0.05)] hover:border-[var(--brand)]/25 hover:shadow-xl"
       }`}
     >
       <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[var(--brand-glow)]/5 blur-3xl transition-transform duration-500 group-hover:scale-150" />

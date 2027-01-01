@@ -73,19 +73,19 @@ function statusClass(value: string) {
   switch (value) {
     case "DELIVERED":
     case "PAID":
-      return "border-emerald-400/20 bg-emerald-400/10 text-emerald-300";
+      return "border-emerald-400/20 bg-emerald-400/10 text-emerald-700";
     case "SHIPPED":
     case "PROCESSING":
-      return "border-sky-400/20 bg-sky-400/10 text-sky-300";
+      return "border-violet-500/20 bg-violet-500/10 text-violet-700";
     case "PENDING":
     case "PENDING_PAYMENT":
-      return "border-amber-400/20 bg-amber-400/10 text-amber-300";
+      return "border-amber-400/20 bg-amber-400/10 text-amber-700";
     case "FAILED":
     case "CANCELLED":
     case "REFUNDED":
-      return "border-red-400/20 bg-red-400/10 text-red-300";
+      return "border-red-400/20 bg-red-400/10 text-red-700";
     default:
-      return "border-white/10 bg-white/5 text-white/50";
+      return "border-[#e6dff7] bg-[#f1e9fc] text-[#241b35]/50";
   }
 }
 
@@ -159,13 +159,13 @@ export default function StaffOrdersPage() {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-3">
-            <div className="rounded-xl border border-sky-400/20 bg-sky-400/10 p-2.5">
-              <ClipboardList className="text-sky-300" size={21} />
+            <div className="rounded-xl border border-violet-500/20 bg-violet-500/10 p-2.5">
+              <ClipboardList className="text-violet-700" size={21} />
             </div>
 
             <div>
               <h1 className="text-2xl font-bold">Orders</h1>
-              <p className="mt-1 text-sm text-white/40">
+              <p className="mt-1 text-sm text-[#241b35]/40">
                 Review customer orders and manage fulfilment.
               </p>
             </div>
@@ -176,7 +176,7 @@ export default function StaffOrdersPage() {
           type="button"
           onClick={() => void loadOrders()}
           disabled={loading}
-          className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-white/10 px-4 py-2.5 text-sm transition hover:bg-white/5 disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-[#e6dff7] px-4 py-2.5 text-sm transition hover:bg-[#f1e9fc] disabled:opacity-50"
         >
           <RefreshCw
             size={16}
@@ -186,7 +186,7 @@ export default function StaffOrdersPage() {
         </button>
       </div>
 
-      <div className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4">
+      <div className="rounded-2xl border border-[#e6dff7] bg-[#f1e9fc] p-4">
         <form
           onSubmit={handleSearch}
           className="flex flex-col gap-3"
@@ -194,7 +194,7 @@ export default function StaffOrdersPage() {
           <div className="relative">
             <Search
               size={17}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#241b35]/30"
             />
 
             <input
@@ -203,7 +203,7 @@ export default function StaffOrdersPage() {
                 setSearchInput(event.target.value)
               }
               placeholder="Search order number or customer..."
-              className="w-full rounded-xl border border-white/10 bg-black/20 py-3 pl-10 pr-4 text-sm outline-none transition focus:border-sky-400/40"
+              className="w-full rounded-xl border border-[#e6dff7] bg-black/20 py-3 pl-10 pr-4 text-sm outline-none transition focus:border-violet-500/40"
             />
           </div>
 
@@ -213,7 +213,7 @@ export default function StaffOrdersPage() {
               onChange={(event) =>
                 handleOrderStatus(event.target.value)
               }
-              className="rounded-xl border border-white/10 bg-[#0a1118] px-3 py-3 text-sm outline-none"
+              className="rounded-xl border border-[#e6dff7] bg-[#ffffff] px-3 py-3 text-sm outline-none"
             >
               {ORDER_STATUSES.map((option) => (
                 <option
@@ -230,7 +230,7 @@ export default function StaffOrdersPage() {
               onChange={(event) =>
                 handlePaymentStatus(event.target.value)
               }
-              className="rounded-xl border border-white/10 bg-[#0a1118] px-3 py-3 text-sm outline-none"
+              className="rounded-xl border border-[#e6dff7] bg-[#ffffff] px-3 py-3 text-sm outline-none"
             >
               {PAYMENT_STATUSES.map((option) => (
                 <option
@@ -244,7 +244,7 @@ export default function StaffOrdersPage() {
 
             <button
               type="submit"
-              className="rounded-xl bg-[#0786AD] px-5 py-3 text-sm font-semibold transition hover:bg-[#0799C4]"
+              className="rounded-xl bg-[#a584dd] px-5 py-3 text-sm font-semibold transition hover:bg-[#8e6bc8]"
             >
               Search orders
             </button>
@@ -253,21 +253,21 @@ export default function StaffOrdersPage() {
       </div>
 
       {error && (
-        <div className="rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-200">
+        <div className="rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.025]">
-        <div className="flex items-center justify-between border-b border-white/[0.07] px-5 py-4">
+      <div className="overflow-hidden rounded-2xl border border-[#e6dff7] bg-[#f1e9fc]">
+        <div className="flex items-center justify-between border-b border-[#e6dff7] px-5 py-4">
           <div>
             <h2 className="font-semibold">Customer orders</h2>
-            <p className="mt-1 text-xs text-white/35">
+            <p className="mt-1 text-xs text-[#241b35]/35">
               {data.count} total orders
             </p>
           </div>
 
-          <span className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/50">
+          <span className="rounded-lg border border-[#e6dff7] bg-[#f1e9fc] px-3 py-1.5 text-xs text-[#241b35]/50">
             Page {page}
           </span>
         </div>
@@ -277,14 +277,14 @@ export default function StaffOrdersPage() {
             {[1, 2, 3, 4].map((item) => (
               <div
                 key={item}
-                className="h-20 animate-pulse rounded-xl bg-white/[0.04]"
+                className="h-20 animate-pulse rounded-xl bg-[#f1e9fc]"
               />
             ))}
           </div>
         ) : orders.length === 0 ? (
           <div className="px-6 py-16 text-center">
             <ClipboardList
-              className="mx-auto text-white/20"
+              className="mx-auto text-[#241b35]/20"
               size={38}
             />
 
@@ -292,12 +292,12 @@ export default function StaffOrdersPage() {
               No orders found
             </h3>
 
-            <p className="mt-2 text-sm text-white/40">
+            <p className="mt-2 text-sm text-[#241b35]/40">
               Try changing your search or filter criteria.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-white/[0.06]">
+          <div className="divide-y divide-[#ece5f8]">
             {orders.map((order) => {
               const customerName = [
                 order.customer.first_name,
@@ -310,22 +310,22 @@ export default function StaffOrdersPage() {
                 <Link
                   key={order.id}
                   href={`/staff/orders/${encodeURIComponent(order.order_number)}`}
-                  className="flex flex-col gap-3 px-5 py-4 transition hover:bg-white/[0.025] sm:flex-row sm:items-center"
+                  className="flex flex-col gap-3 px-5 py-4 transition hover:bg-[#f1e9fc] sm:flex-row sm:items-center"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="font-semibold">
                       {order.order_number}
                     </div>
 
-                    <div className="mt-1 truncate text-sm text-white/45">
+                    <div className="mt-1 truncate text-sm text-[#241b35]/45">
                       {customerName || order.customer.email}
                     </div>
 
-                    <div className="mt-1 truncate text-xs text-white/30">
+                    <div className="mt-1 truncate text-xs text-[#241b35]/30">
                       {order.customer.email}
                     </div>
 
-                    <div className="mt-1 text-xs text-white/30">
+                    <div className="mt-1 text-xs text-[#241b35]/30">
                       {formatDate(order.created_at)}
                     </div>
                   </div>
@@ -354,7 +354,7 @@ export default function StaffOrdersPage() {
 
                     <ChevronRight
                       size={18}
-                      className="text-white/25"
+                      className="text-[#241b35]/25"
                     />
                   </div>
                 </Link>
@@ -363,18 +363,18 @@ export default function StaffOrdersPage() {
           </div>
         )}
 
-        <div className="flex items-center justify-between border-t border-white/[0.07] px-5 py-4">
+        <div className="flex items-center justify-between border-t border-[#e6dff7] px-5 py-4">
           <button
             type="button"
             onClick={() => setPage((current) => current - 1)}
             disabled={!data.previous || loading}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-3 py-2 text-sm transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-30"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#e6dff7] px-3 py-2 text-sm transition hover:bg-[#f1e9fc] disabled:cursor-not-allowed disabled:opacity-30"
           >
             <ChevronLeft size={16} />
             Previous
           </button>
 
-          <span className="text-xs text-white/35">
+          <span className="text-xs text-[#241b35]/35">
             {orders.length} orders on this page
           </span>
 
@@ -382,7 +382,7 @@ export default function StaffOrdersPage() {
             type="button"
             onClick={() => setPage((current) => current + 1)}
             disabled={!data.next || loading}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-3 py-2 text-sm transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-30"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#e6dff7] px-3 py-2 text-sm transition hover:bg-[#f1e9fc] disabled:cursor-not-allowed disabled:opacity-30"
           >
             Next
             <ChevronRight size={16} />

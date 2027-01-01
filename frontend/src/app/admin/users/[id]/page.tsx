@@ -162,10 +162,10 @@ export default function AdminUserDetailPage() {
   if (loading) {
     return (
       <AdminShell>
-        <div className="animate-pulse rounded-3xl border border-white/[0.15] bg-white/[0.055] p-8">
-          <div className="h-7 w-56 rounded-lg bg-white/10" />
-          <div className="mt-4 h-4 w-80 rounded bg-white/10" />
-          <div className="mt-8 h-48 rounded-2xl bg-white/[0.11]" />
+        <div className="animate-pulse rounded-3xl border border-[#e6dff7] bg-[#f1e9fc] p-8">
+          <div className="h-7 w-56 rounded-lg bg-[#ece2fb]" />
+          <div className="mt-4 h-4 w-80 rounded bg-[#ece2fb]" />
+          <div className="mt-8 h-48 rounded-2xl bg-[#f1e9fc]" />
         </div>
       </AdminShell>
     );
@@ -175,15 +175,15 @@ export default function AdminUserDetailPage() {
     return (
       <AdminShell>
         <div className="rounded-3xl border border-red-500/20 bg-red-500/5 p-8 text-center">
-          <UserX className="mx-auto h-10 w-10 text-red-400" />
-          <h1 className="mt-4 text-xl font-semibold text-white">
+          <UserX className="mx-auto h-10 w-10 text-red-600" />
+          <h1 className="mt-4 text-xl font-semibold text-[#241b35]">
             Unable to load user
           </h1>
-          <p className="mt-2 text-sm text-slate-200">{error}</p>
+          <p className="mt-2 text-sm text-[#3a3050]">{error}</p>
 
           <Link
             href="/admin/users"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl border border-white/[0.15] bg-white/[0.08] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/[0.08]"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl border border-[#e6dff7] bg-[#f1e9fc] px-4 py-2.5 text-sm font-medium text-[#241b35] transition hover:bg-[#f1e9fc]"
           >
             <ArrowLeft size={16} />
             Back to Users
@@ -213,20 +213,20 @@ export default function AdminUserDetailPage() {
       <header className="mb-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300 shadow-[0_0_30px_rgba(57,213,242,0.08)]">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-violet-500/20 bg-violet-500/10 text-violet-700 shadow-[0_0_30px_rgba(57,213,242,0.08)]">
               <UserRound size={26} />
             </div>
 
             <div>
-              <p className="text-sm font-medium text-cyan-300">
-                G-BYT Administration
+              <p className="text-sm font-medium text-violet-700">
+                GBYT Global Links Administration
               </p>
 
-              <h1 className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#241b35] sm:text-3xl">
                 {user.full_name || "Unnamed User"}
               </h1>
 
-              <p className="mt-1 text-sm text-slate-300">
+              <p className="mt-1 text-sm text-[#4a405e]">
                 User ID #{user.id}
               </p>
             </div>
@@ -237,13 +237,13 @@ export default function AdminUserDetailPage() {
       </header>
 
       {error && (
-        <div className="mb-5 rounded-2xl border border-red-500/20 bg-red-500/5 px-4 py-3 text-sm text-red-300">
+        <div className="mb-5 rounded-2xl border border-red-500/20 bg-red-500/5 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
 
       {success && (
-        <div className="mb-5 flex items-center gap-2 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 text-sm text-emerald-300">
+        <div className="mb-5 flex items-center gap-2 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 text-sm text-emerald-700">
           <CheckCircle2 size={17} />
           {success}
         </div>
@@ -272,16 +272,16 @@ export default function AdminUserDetailPage() {
               />
 
               <div className="sm:col-span-2">
-                <label className="mb-2 block text-sm font-medium text-slate-200">
+                <label className="mb-2 block text-sm font-medium text-[#3a3050]">
                   Email Address
                 </label>
 
-                <div className="flex items-center gap-3 rounded-xl border border-white/[0.15] bg-[#09131c] px-4 py-3 text-slate-200">
+                <div className="flex items-center gap-3 rounded-xl border border-[#e6dff7] bg-[#ffffff] px-4 py-3 text-[#3a3050]">
                   <Mail size={17} />
                   <span className="text-sm">{user.email}</span>
                 </div>
 
-                <p className="mt-2 text-xs text-slate-400">
+                <p className="mt-2 text-xs text-[#6f6585]">
                   Email addresses cannot be changed from this screen.
                 </p>
               </div>
@@ -304,7 +304,7 @@ export default function AdminUserDetailPage() {
                 />
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-200">
+                  <label className="mb-2 block text-sm font-medium text-[#3a3050]">
                     Date of Birth
                   </label>
 
@@ -387,15 +387,15 @@ export default function AdminUserDetailPage() {
                   <div className="flex gap-3">
                     <Shield
                       size={18}
-                      className="mt-0.5 shrink-0 text-amber-300"
+                      className="mt-0.5 shrink-0 text-amber-700"
                     />
 
                     <div>
-                      <p className="text-sm font-medium text-amber-200">
+                      <p className="text-sm font-medium text-amber-700">
                         Super administrator account
                       </p>
 
-                      <p className="mt-1 text-xs leading-5 text-amber-200/60">
+                      <p className="mt-1 text-xs leading-5 text-amber-700/60">
                         Super administrator accounts cannot be
                         deactivated from this interface.
                       </p>
@@ -411,7 +411,7 @@ export default function AdminUserDetailPage() {
               type="button"
               onClick={handleSave}
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(7,134,173,0.18)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-[#241b35] shadow-[0_8px_30px_rgba(7,134,173,0.18)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Save size={17} />
               {saving ? "Saving..." : "Save Changes"}
@@ -439,8 +439,8 @@ export default function AdminUserDetailPage() {
                 <span
                   className={
                     user.is_email_verified
-                      ? "text-emerald-300"
-                      : "text-amber-300"
+                      ? "text-emerald-700"
+                      : "text-amber-700"
                   }
                 >
                   {user.is_email_verified
@@ -450,13 +450,13 @@ export default function AdminUserDetailPage() {
               </InfoRow>
 
               <InfoRow label="Staff Access">
-                <span className="text-slate-200">
+                <span className="text-[#3a3050]">
                   {user.is_staff ? "Enabled" : "Disabled"}
                 </span>
               </InfoRow>
 
               <InfoRow label="Super Admin">
-                <span className="text-slate-200">
+                <span className="text-[#3a3050]">
                   {user.is_superuser ? "Yes" : "No"}
                 </span>
               </InfoRow>
@@ -471,13 +471,13 @@ export default function AdminUserDetailPage() {
 
             <div className="space-y-4">
               <InfoRow label="Joined">
-                <span className="text-slate-200">
+                <span className="text-[#3a3050]">
                   {formatDate(user.date_joined)}
                 </span>
               </InfoRow>
 
               <InfoRow label="Last Updated">
-                <span className="text-slate-200">
+                <span className="text-[#3a3050]">
                   {formatDate(user.updated_at)}
                 </span>
               </InfoRow>
@@ -504,15 +504,15 @@ function SectionHeader({
 }) {
   return (
     <div className="mb-6 flex items-start gap-3">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-300">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-violet-700">
         {icon}
       </div>
 
       <div>
-        <h2 className="font-semibold text-white">{title}</h2>
+        <h2 className="font-semibold text-[#241b35]">{title}</h2>
 
         {description && (
-          <p className="mt-1 text-xs leading-5 text-slate-300">
+          <p className="mt-1 text-xs leading-5 text-[#4a405e]">
             {description}
           </p>
         )}
@@ -532,7 +532,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="mb-2 block text-sm font-medium text-slate-200">
+      <label className="mb-2 block text-sm font-medium text-[#3a3050]">
         {label}
       </label>
 
@@ -559,10 +559,10 @@ function ToggleRow({
   onChange: (value: boolean) => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl border border-white/[0.14] bg-[#0b1620] p-4">
+    <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#e6dff7] bg-[#ffffff] p-4">
       <div>
-        <p className="text-sm font-medium text-white">{title}</p>
-        <p className="mt-1 text-xs leading-5 text-slate-300">
+        <p className="text-sm font-medium text-[#241b35]">{title}</p>
+        <p className="mt-1 text-xs leading-5 text-[#4a405e]">
           {description}
         </p>
       </div>
@@ -575,8 +575,8 @@ function ToggleRow({
         onClick={() => onChange(!checked)}
         className={`relative h-7 w-12 shrink-0 rounded-full border transition ${
           checked
-            ? "border-cyan-400/40 bg-cyan-400/20"
-            : "border-white/[0.15] bg-white/5"
+            ? "border-violet-500/40 bg-violet-500/20"
+            : "border-[#e6dff7] bg-[#f1e9fc]"
         } ${
           disabled
             ? "cursor-not-allowed opacity-40"
@@ -586,8 +586,8 @@ function ToggleRow({
         <span
           className={`absolute top-1 h-5 w-5 rounded-full transition ${
             checked
-              ? "left-6 bg-cyan-300 shadow-[0_0_12px_rgba(57,213,242,0.45)]"
-              : "left-1 bg-white/40"
+              ? "left-6 bg-violet-700 shadow-[0_0_12px_rgba(57,213,242,0.45)]"
+              : "left-1 bg-[#e2d6f8]"
           }`}
         />
       </button>
@@ -603,8 +603,8 @@ function InfoRow({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 border-b border-white/[0.12] pb-3 last:border-0 last:pb-0">
-      <span className="text-xs text-slate-300">{label}</span>
+    <div className="flex items-center justify-between gap-4 border-b border-[#e6dff7] pb-3 last:border-0 last:pb-0">
+      <span className="text-xs text-[#4a405e]">{label}</span>
       <div className="text-right text-sm">{children}</div>
     </div>
   );
@@ -615,8 +615,8 @@ function StatusBadge({ active }: { active: boolean }) {
     <span
       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium ${
         active
-          ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
-          : "border-red-400/20 bg-red-400/10 text-red-300"
+          ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-700"
+          : "border-red-400/20 bg-red-400/10 text-red-700"
       }`}
     >
       {active ? (
@@ -641,7 +641,7 @@ function RoleBadge({
       className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium ${
         isStaff
           ? "border-violet-400/20 bg-violet-400/10 text-violet-300"
-          : "border-cyan-400/20 bg-cyan-400/10 text-cyan-300"
+          : "border-violet-500/20 bg-violet-500/10 text-violet-700"
       }`}
     >
       {isStaff ? "Staff" : "Customer"}

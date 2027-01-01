@@ -89,7 +89,7 @@ export function Glass({
            BASE SHADOW
         ------------------------------------------------- */
 
-        "shadow-[0_8px_32px_rgba(8,126,164,0.08)]",
+        "shadow-[0_8px_32px_rgba(142, 107, 200,0.08)]",
         "dark:shadow-[0_8px_32px_rgba(0,0,0,0.30)]",
 
         /* -------------------------------------------------
@@ -108,7 +108,7 @@ export function Glass({
         hover && [
           "hover:-translate-y-1",
           "hover:border-primary/25",
-          "hover:shadow-[0_18px_45px_rgba(8,126,164,0.14)]",
+          "hover:shadow-[0_18px_45px_rgba(142, 107, 200,0.14)]",
           "dark:hover:border-primary/20",
           "dark:hover:shadow-[0_18px_45px_rgba(0,0,0,0.40)]",
         ],
@@ -122,7 +122,7 @@ export function Glass({
           "before:-inset-24",
           "before:-z-10",
           "before:rounded-full",
-          "before:bg-[radial-gradient(circle,rgba(57,213,242,0.14),transparent_65%)]",
+          "before:bg-[radial-gradient(circle,rgba(196, 167, 245,0.14),transparent_65%)]",
           "before:opacity-60",
           "before:blur-2xl",
           "before:transition-opacity",

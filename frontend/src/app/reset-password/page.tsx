@@ -57,12 +57,14 @@ function ResetPasswordContent() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#05090e] px-4 text-white">
-      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-white/[0.03] p-8">
-        <h1 className="text-xl font-semibold">Choose a new password</h1>
+    <main className="flex min-h-screen items-center justify-center bg-[var(--background)] px-4 text-[var(--foreground)]">
+      <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface-solid)] p-8 shadow-[0_20px_70px_rgba(60,41,100,0.10)]">
+        <h1 className="text-xl font-semibold text-[var(--heading)]">
+          Choose a new password
+        </h1>
 
         {linkIncomplete && (
-          <p className="mt-4 rounded-xl border border-red-400/20 bg-red-400/10 p-3 text-sm text-red-300">
+          <p className="mt-4 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-600">
             This reset link is incomplete. Request a new link from the
             forgot password page.
           </p>
@@ -70,13 +72,13 @@ function ResetPasswordContent() {
 
         {done ? (
           <div className="mt-6">
-            <p className="rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-4 text-sm text-emerald-200">
+            <p className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm text-emerald-700">
               Your password has been updated. You can now sign in.
             </p>
 
             <Link
               href="/login"
-              className="mt-6 block rounded-xl bg-[#0786AD] px-4 py-3 text-center text-sm font-medium text-white transition hover:bg-[#0997c4]"
+              className="mt-6 block rounded-xl bg-[var(--primary)] px-4 py-3 text-center text-sm font-medium text-white transition hover:bg-[var(--primary-deep)]"
             >
               Go to sign in
             </Link>
@@ -87,7 +89,7 @@ function ResetPasswordContent() {
               <div>
                 <label
                   htmlFor="password"
-                  className="mb-2 block text-sm font-medium"
+                  className="mb-2 block text-sm font-medium text-[var(--foreground)]"
                 >
                   New password
                 </label>
@@ -104,14 +106,14 @@ function ResetPasswordContent() {
                   }
                   placeholder="At least 8 characters"
                   disabled={isSubmitting}
-                  className="h-12 w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#39D5F2]"
+                  className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 text-sm text-[var(--foreground)] outline-none placeholder:text-[var(--muted-light)] focus:border-[var(--primary)]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="password-confirm"
-                  className="mb-2 block text-sm font-medium"
+                  className="mb-2 block text-sm font-medium text-[var(--foreground)]"
                 >
                   Confirm new password
                 </label>
@@ -128,12 +130,12 @@ function ResetPasswordContent() {
                   }
                   placeholder="Re-enter your new password"
                   disabled={isSubmitting}
-                  className="h-12 w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#39D5F2]"
+                  className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 text-sm text-[var(--foreground)] outline-none placeholder:text-[var(--muted-light)] focus:border-[var(--primary)]"
                 />
               </div>
 
               {error && (
-                <p className="rounded-xl border border-red-400/20 bg-red-400/10 p-3 text-sm text-red-300">
+                <p className="rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-600">
                   {error}
                 </p>
               )}
@@ -141,7 +143,7 @@ function ResetPasswordContent() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="h-12 w-full rounded-xl bg-[#0786AD] text-sm font-semibold text-white transition hover:bg-[#0997c4] disabled:opacity-60"
+                className="h-12 w-full rounded-xl bg-[var(--primary)] text-sm font-semibold text-white transition hover:bg-[var(--primary-deep)] disabled:opacity-60"
               >
                 {isSubmitting ? "Saving..." : "Save new password"}
               </button>
@@ -152,7 +154,7 @@ function ResetPasswordContent() {
         <div className="mt-6 text-center">
           <Link
             href="/login"
-            className="text-xs text-white/45 hover:text-white/75"
+            className="text-xs text-[var(--muted)] hover:text-[var(--primary)]"
           >
             Back to sign in
           </Link>

@@ -119,14 +119,14 @@ export default function PaymentCallbackContent() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f7fafc] px-5 py-16 text-slate-900 dark:bg-[#05090e] dark:text-white">
-      {/* Ambient G-BYT glow */}
+    <main className="relative min-h-screen overflow-hidden bg-[#faf8ff] px-5 py-16 text-slate-900 dark:bg-[#faf8ff] dark:text-white">
+      {/* Ambient GBYT Global Links glow */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#39D5F2]/10 blur-3xl" />
+        <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#9e7bd8]/10 blur-3xl" />
 
-        <div className="absolute -right-32 top-40 h-96 w-96 rounded-full bg-[#0786AD]/10 blur-3xl" />
+        <div className="absolute -right-32 top-40 h-96 w-96 rounded-full bg-[#8e6bc8]/10 blur-3xl" />
 
-        <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#39D5F2]/5 blur-3xl" />
+        <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#9e7bd8]/5 blur-3xl" />
       </div>
 
       <div className="relative mx-auto flex min-h-[65vh] max-w-xl items-center justify-center">
@@ -135,7 +135,7 @@ export default function PaymentCallbackContent() {
           {/* VERIFYING */}
           {state === "verifying" && (
             <>
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-[#E3F8FC] text-[#0786AD] dark:bg-[#0786AD]/10 dark:text-[#39D5F2]">
+              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-[#f1e9fc] text-[#8e6bc8] dark:bg-[#8e6bc8]/10 dark:text-[#9e7bd8]">
                 <Loader2
                   size={34}
                   className="animate-spin"
@@ -152,7 +152,7 @@ export default function PaymentCallbackContent() {
               </p>
 
               <div className="mx-auto mt-8 h-1.5 max-w-xs overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
-                <div className="h-full w-1/2 animate-pulse rounded-full bg-[#0786AD]" />
+                <div className="h-full w-1/2 animate-pulse rounded-full bg-[#8e6bc8]" />
               </div>
             </>
           )}
@@ -173,12 +173,12 @@ export default function PaymentCallbackContent() {
               </p>
 
               {orderNumber && (
-                <div className="mx-auto mt-6 w-fit rounded-2xl border border-[#0786AD]/10 bg-[#E3F8FC]/60 px-5 py-3 dark:border-white/10 dark:bg-white/5">
+                <div className="mx-auto mt-6 w-fit rounded-2xl border border-[#8e6bc8]/10 bg-[#f1e9fc]/60 px-5 py-3 dark:border-white/10 dark:bg-white/5">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
                     Order number
                   </p>
 
-                  <p className="mt-1 font-black text-[#05647F] dark:text-[#39D5F2]">
+                  <p className="mt-1 font-black text-[#6f4aa8] dark:text-[#9e7bd8]">
                     {orderNumber}
                   </p>
                 </div>
@@ -209,7 +209,7 @@ export default function PaymentCallbackContent() {
                 <button
                   type="button"
                   onClick={goToOrders}
-                  className="inline-flex items-center justify-center rounded-xl bg-[#0786AD] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#0786AD]/20 transition hover:bg-[#05647F]"
+                  className="inline-flex items-center justify-center rounded-xl bg-[#8e6bc8] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#8e6bc8]/20 transition hover:bg-[#6f4aa8]"
                 >
                   View my orders
                 </button>
@@ -217,7 +217,7 @@ export default function PaymentCallbackContent() {
                 <button
                   type="button"
                   onClick={goHome}
-                  className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white/80 px-5 py-3 text-sm font-bold text-slate-700 transition hover:border-[#0786AD]/30 hover:text-[#0786AD] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:text-[#39D5F2]"
+                  className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white/80 px-5 py-3 text-sm font-bold text-slate-700 transition hover:border-[#8e6bc8]/30 hover:text-[#8e6bc8] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:text-[#9e7bd8]"
                 >
                   Return home
                 </button>

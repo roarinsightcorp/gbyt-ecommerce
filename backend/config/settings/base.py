@@ -318,7 +318,7 @@ EMAIL_BACKEND = os.getenv(
 
 DEFAULT_FROM_EMAIL = os.getenv(
     "DEFAULT_FROM_EMAIL",
-    "G by T <no-reply@gbyt.local>",
+    "GBYT Global Links <no-reply@gbyt.local>",
 )
 
 EMAIL_HOST = os.getenv("EMAIL_HOST", "")

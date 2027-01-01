@@ -4,11 +4,17 @@ import {
   createContext,
   useContext,
   useEffect,
-  useState,
   type ReactNode,
 } from "react";
 
-export type Theme = "light" | "dark";
+/*
+ * The site uses one fixed theme: lilac and white.
+ * There is no dark mode and no theme toggle.
+ * The old saved theme value is cleared on load.
+ */
+export type Theme = "light";
+
+const STORAGE_KEY = "gbyt-theme";
 
 interface ThemeContextValue {
   theme: Theme;
@@ -21,89 +27,25 @@ const ThemeContext =
     undefined
   );
 
-const STORAGE_KEY = "gbyt-theme";
-
 export function ThemeProvider({
   children,
 }: {
   children: ReactNode;
 }) {
-  const [theme, setThemeState] =
-    useState<Theme>("light");
-
-  const [mounted, setMounted] = useState(false);
-
   useEffect(() => {
-    const storedTheme =
-      window.localStorage.getItem(STORAGE_KEY);
+    window.localStorage.removeItem(STORAGE_KEY);
 
-    const initialTheme: Theme =
-      storedTheme === "dark"
-        ? "dark"
-        : "light";
+    document.documentElement.classList.remove("dark");
 
-    setThemeState(initialTheme);
-
-    document.documentElement.classList.toggle(
-      "dark",
-      initialTheme === "dark"
-    );
-
-    document.documentElement.dataset.theme =
-      initialTheme;
-
-    setMounted(true);
+    document.documentElement.dataset.theme = "light";
   }, []);
-
-  function setTheme(nextTheme: Theme) {
-    setThemeState(nextTheme);
-
-    window.localStorage.setItem(
-      STORAGE_KEY,
-      nextTheme
-    );
-
-    document.documentElement.classList.toggle(
-      "dark",
-      nextTheme === "dark"
-    );
-
-    document.documentElement.dataset.theme =
-      nextTheme;
-  }
-
-  function toggleTheme() {
-    setTheme(
-      theme === "dark"
-        ? "light"
-        : "dark"
-    );
-  }
-
-  /*
-   * Prevent hydration mismatch while the browser
-   * determines the user's saved preference.
-   */
-  if (!mounted) {
-    return (
-      <ThemeContext.Provider
-        value={{
-          theme,
-          setTheme,
-          toggleTheme,
-        }}
-      >
-        {children}
-      </ThemeContext.Provider>
-    );
-  }
 
   return (
     <ThemeContext.Provider
       value={{
-        theme,
-        setTheme,
-        toggleTheme,
+        theme: "light",
+        setTheme: () => {},
+        toggleTheme: () => {},
       }}
     >
       {children}

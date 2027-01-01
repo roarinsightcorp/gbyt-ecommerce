@@ -43,7 +43,7 @@ export default function CartPage() {
 
   if (isLoading) {
     return (
-      <main className="min-h-screen bg-[#f7fafc] text-slate-900 dark:bg-[#05090e] dark:text-white">
+      <main className="min-h-screen bg-[#faf8ff] text-slate-900 dark:bg-[#faf8ff] dark:text-white">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
 
           <div className="mb-10 h-5 w-32 animate-pulse rounded-full bg-slate-200 dark:bg-white/10" />
@@ -78,11 +78,11 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <main className="relative min-h-screen overflow-hidden bg-[#f7fafc] text-slate-900 dark:bg-[#05090e] dark:text-white">
+      <main className="relative min-h-screen overflow-hidden bg-[#faf8ff] text-slate-900 dark:bg-[#faf8ff] dark:text-white">
 
         {/* Background */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-cyan-400/10 blur-[100px]" />
+          <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-violet-400/10 blur-[100px]" />
           <div className="absolute right-[-150px] top-1/3 h-[450px] w-[450px] rounded-full bg-blue-500/10 blur-[110px]" />
         </div>
 
@@ -90,16 +90,16 @@ export default function CartPage() {
 
           <div className="w-full rounded-[2rem] border border-slate-200/80 bg-white/85 p-8 text-center shadow-[0_25px_80px_rgba(15,23,42,0.08)] backdrop-blur-2xl dark:border-white/10 dark:bg-[#0b1119]/90 sm:p-14">
 
-            <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-[2rem] bg-gradient-to-br from-cyan-500/10 to-blue-500/10 text-cyan-600 dark:text-cyan-300">
+            <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-[2rem] bg-gradient-to-br from-violet-500/10 to-blue-500/10 text-violet-600 dark:text-violet-300">
               <ShoppingBag className="h-10 w-10" />
             </div>
 
             <div className="mx-auto mt-8 max-w-lg">
 
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-300" />
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
 
-                <span className="text-[10px] font-bold uppercase tracking-[0.18em] !text-cyan-700 dark:!text-cyan-300">
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] !text-violet-700 dark:!text-violet-300">
                   Your cart
                 </span>
               </div>
@@ -117,7 +117,7 @@ export default function CartPage() {
 
             <Link
               href="/products"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#05627F] to-[#087EA4] px-6 py-3.5 text-sm font-bold !text-white shadow-lg shadow-cyan-900/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#6f4aa8] to-[#8e6bc8] px-6 py-3.5 text-sm font-bold !text-white shadow-lg shadow-violet-900/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl"
             >
               <ShoppingBag className="h-4 w-4" />
               Continue Shopping
@@ -135,7 +135,7 @@ export default function CartPage() {
   ========================================================= */
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f7fafc] text-slate-900 dark:bg-[#05090e] dark:text-white">
+    <main className="relative min-h-screen overflow-hidden bg-[#faf8ff] text-slate-900 dark:bg-[#faf8ff] dark:text-white">
 
       {/* =====================================================
           AMBIENT BACKGROUND
@@ -143,11 +143,11 @@ export default function CartPage() {
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
 
-        <div className="absolute -left-48 -top-48 h-[600px] w-[600px] rounded-full bg-cyan-400/[0.08] blur-[130px]" />
+        <div className="absolute -left-48 -top-48 h-[600px] w-[600px] rounded-full bg-violet-400/[0.08] blur-[130px]" />
 
         <div className="absolute right-[-220px] top-[20%] h-[550px] w-[550px] rounded-full bg-blue-500/[0.08] blur-[130px]" />
 
-        <div className="absolute bottom-[-250px] left-[25%] h-[500px] w-[500px] rounded-full bg-cyan-500/[0.05] blur-[120px]" />
+        <div className="absolute bottom-[-250px] left-[25%] h-[500px] w-[500px] rounded-full bg-violet-500/[0.05] blur-[120px]" />
 
         <div
           className="absolute inset-0 opacity-[0.025] dark:opacity-[0.04]"
@@ -170,7 +170,7 @@ export default function CartPage() {
 
           <Link
             href="/products"
-            className="group inline-flex items-center gap-2 rounded-xl px-2 py-2 text-sm font-bold !text-slate-600 transition hover:!text-cyan-700 dark:!text-slate-300 dark:hover:!text-cyan-300"
+            className="group inline-flex items-center gap-2 rounded-xl px-2 py-2 text-sm font-bold !text-slate-600 transition hover:!text-violet-700 dark:!text-slate-300 dark:hover:!text-violet-300"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
             Continue Shopping
@@ -189,11 +189,11 @@ export default function CartPage() {
 
         <header className="mb-9">
 
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1.5">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1.5">
 
-            <ShoppingBag className="h-3.5 w-3.5 !text-cyan-700 dark:!text-cyan-300" />
+            <ShoppingBag className="h-3.5 w-3.5 !text-violet-700 dark:!text-violet-300" />
 
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] !text-cyan-700 dark:!text-cyan-300">
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] !text-violet-700 dark:!text-violet-300">
               Shopping Cart
             </span>
 
@@ -213,7 +213,7 @@ export default function CartPage() {
 
             <div className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white/70 px-4 py-2.5 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04]">
 
-              <Package className="h-4 w-4 !text-cyan-600 dark:!text-cyan-400" />
+              <Package className="h-4 w-4 !text-violet-600 dark:!text-violet-400" />
 
               <span className="text-sm font-bold !text-slate-700 dark:!text-slate-200">
                 {itemCount} {itemCount === 1 ? "item" : "items"}
@@ -265,11 +265,11 @@ export default function CartPage() {
                 return (
                   <article
                     key={item.id}
-                    className="group relative overflow-hidden rounded-[1.5rem] border border-slate-200/80 bg-white/85 p-4 shadow-[0_12px_40px_rgba(15,23,42,0.05)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-cyan-300/60 hover:shadow-[0_18px_50px_rgba(8,126,164,0.10)] dark:border-white/[0.08] dark:bg-[#0b1119]/85 dark:shadow-black/20"
+                    className="group relative overflow-hidden rounded-[1.5rem] border border-slate-200/80 bg-white/85 p-4 shadow-[0_12px_40px_rgba(15,23,42,0.05)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-violet-300/60 hover:shadow-[0_18px_50px_rgba(142, 107, 200,0.10)] dark:border-white/[0.08] dark:bg-[#0b1119]/85 dark:shadow-black/20"
                   >
 
                     {/* Accent */}
-                    <div className="absolute left-0 top-6 h-10 w-1 rounded-r-full bg-gradient-to-b from-cyan-400 to-blue-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    <div className="absolute left-0 top-6 h-10 w-1 rounded-r-full bg-gradient-to-b from-violet-400 to-blue-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
                     <div className="flex flex-col gap-5 sm:flex-row">
 
@@ -308,7 +308,7 @@ export default function CartPage() {
 
                           <Link
                             href={`/products/${item.product_slug}`}
-                            className="line-clamp-2 text-base font-black !text-slate-950 transition hover:!text-cyan-700 dark:!text-white dark:hover:!text-cyan-300 sm:text-lg"
+                            className="line-clamp-2 text-base font-black !text-slate-950 transition hover:!text-violet-700 dark:!text-white dark:hover:!text-violet-300 sm:text-lg"
                           >
                             {item.product_name}
                           </Link>
@@ -342,7 +342,7 @@ export default function CartPage() {
                                 updateItem(item.id, quantity - 1)
                               }
                               aria-label={`Decrease quantity of ${item.product_name}`}
-                              className="flex h-8 w-8 items-center justify-center rounded-lg !text-slate-500 transition hover:bg-white hover:!text-cyan-600 disabled:cursor-not-allowed disabled:opacity-30 dark:!text-slate-300 dark:hover:bg-white/10 dark:hover:!text-cyan-300"
+                              className="flex h-8 w-8 items-center justify-center rounded-lg !text-slate-500 transition hover:bg-white hover:!text-violet-600 disabled:cursor-not-allowed disabled:opacity-30 dark:!text-slate-300 dark:hover:bg-white/10 dark:hover:!text-violet-300"
                             >
                               <Minus className="h-3.5 w-3.5" />
                             </button>
@@ -357,7 +357,7 @@ export default function CartPage() {
                                 updateItem(item.id, quantity + 1)
                               }
                               aria-label={`Increase quantity of ${item.product_name}`}
-                              className="flex h-8 w-8 items-center justify-center rounded-lg !text-slate-500 transition hover:bg-white hover:!text-cyan-600 dark:!text-slate-300 dark:hover:bg-white/10 dark:hover:!text-cyan-300"
+                              className="flex h-8 w-8 items-center justify-center rounded-lg !text-slate-500 transition hover:bg-white hover:!text-violet-600 dark:!text-slate-300 dark:hover:bg-white/10 dark:hover:!text-violet-300"
                             >
                               <Plus className="h-3.5 w-3.5" />
                             </button>
@@ -434,14 +434,14 @@ export default function CartPage() {
 
               {/* Glow */}
 
-              <div className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-cyan-400/10 blur-[70px]" />
+              <div className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-violet-400/10 blur-[70px]" />
 
               <div className="relative">
 
                 <div className="flex items-center justify-between">
 
                   <div>
-                    <p className="text-[10px] font-black uppercase tracking-[0.18em] !text-cyan-600 dark:!text-cyan-400">
+                    <p className="text-[10px] font-black uppercase tracking-[0.18em] !text-violet-600 dark:!text-violet-400">
                       Checkout
                     </p>
 
@@ -450,8 +450,8 @@ export default function CartPage() {
                     </h2>
                   </div>
 
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-400/10">
-                    <ShoppingBag className="h-5 w-5 !text-cyan-600 dark:!text-cyan-400" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-400/10">
+                    <ShoppingBag className="h-5 w-5 !text-violet-600 dark:!text-violet-400" />
                   </div>
 
                 </div>
@@ -506,7 +506,7 @@ export default function CartPage() {
 
                 <Link
                   href="/checkout"
-                  className="group mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#05627F] via-[#087EA4] to-[#0b8fb7] px-5 py-4 text-sm font-black !text-white shadow-lg shadow-cyan-900/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-900/25"
+                  className="group mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6f4aa8] via-[#8e6bc8] to-[#a584dd] px-5 py-4 text-sm font-black !text-white shadow-lg shadow-violet-900/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-violet-900/25"
                 >
                   Proceed to Checkout
 
@@ -534,7 +534,7 @@ export default function CartPage() {
 
             <Link
               href="/products"
-              className="group mt-4 flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-4 py-3 text-sm font-bold !text-slate-600 backdrop-blur-xl transition hover:border-cyan-300 hover:!text-cyan-700 dark:border-white/10 dark:bg-white/[0.03] dark:!text-slate-300 dark:hover:!text-cyan-300"
+              className="group mt-4 flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-4 py-3 text-sm font-bold !text-slate-600 backdrop-blur-xl transition hover:border-violet-300 hover:!text-violet-700 dark:border-white/10 dark:bg-white/[0.03] dark:!text-slate-300 dark:hover:!text-violet-300"
             >
               <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
               Continue Shopping
@@ -553,7 +553,7 @@ export default function CartPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
 
           <span>
-            Secure G by T shopping experience
+            Secure GBYT Global Links shopping experience
           </span>
 
         </footer>

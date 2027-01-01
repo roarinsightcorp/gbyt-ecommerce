@@ -154,7 +154,7 @@ export default function AdminUsersPage() {
         <div className="mb-6">
           <Link
             href="/admin"
-            className="inline-flex items-center gap-2 text-sm font-medium text-cyan-300 transition-opacity hover:opacity-80"
+            className="inline-flex items-center gap-2 text-sm font-medium text-violet-700 transition-opacity hover:opacity-80"
           >
             <ArrowLeft size={16} />
             Back to Admin Dashboard
@@ -163,20 +163,20 @@ export default function AdminUsersPage() {
 
         <header className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300 shadow-[0_0_25px_rgba(57,213,242,0.06)]">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-violet-500/20 bg-violet-500/10 text-violet-700 shadow-[0_0_25px_rgba(57,213,242,0.06)]">
               <Users size={24} />
             </div>
 
             <div>
-              <p className="text-sm font-medium text-cyan-300">
-                G-BYT Administration
+              <p className="text-sm font-medium text-violet-700">
+                GBYT Global Links Administration
               </p>
 
-              <h1 className="mt-1 text-3xl font-semibold tracking-tight text-white">
+              <h1 className="mt-1 text-3xl font-semibold tracking-tight text-[#241b35]">
                 User Management
               </h1>
 
-              <p className="mt-2 text-sm text-slate-300">
+              <p className="mt-2 text-sm text-[#4a405e]">
                 Manage customers and staff accounts.
               </p>
             </div>
@@ -184,7 +184,7 @@ export default function AdminUsersPage() {
 
           <Link
             href="/admin/users/create-staff"
-            className="inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 px-4 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:brightness-110"
+            className="inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-xl bg-gradient-to-r from-violet-500 to-violet-500 px-4 text-sm font-bold text-white shadow-lg shadow-violet-200/30 transition hover:brightness-110"
           >
             <UserPlus size={16} />
             Create Staff
@@ -192,7 +192,7 @@ export default function AdminUsersPage() {
         </header>
 
         {/* Search + Filters */}
-        <section className="rounded-3xl border border-white/[0.16] bg-white/[0.055] p-5 shadow-[0_18px_60px_rgba(0,0,0,0.16)] backdrop-blur-xl">
+        <section className="rounded-3xl border border-[#e6dff7] bg-[#f1e9fc] p-5 shadow-[0_18px_60px_rgba(0,0,0,0.16)] backdrop-blur-xl">
           <form
             onSubmit={handleSearchSubmit}
             className="flex flex-col gap-3 sm:flex-row"
@@ -200,7 +200,7 @@ export default function AdminUsersPage() {
             <div className="relative flex-1">
               <Search
                 size={18}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6f6585]"
               />
 
               <input
@@ -209,13 +209,13 @@ export default function AdminUsersPage() {
                   setSearch(event.target.value)
                 }
                 placeholder="Search by name or email..."
-                className="w-full rounded-xl border border-white/[0.15] bg-[#09131c] py-3 pl-10 pr-4 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-cyan-400/40 focus:ring-2 focus:ring-cyan-400/10"
+                className="w-full rounded-xl border border-[#e6dff7] bg-[#ffffff] py-3 pl-10 pr-4 text-sm text-[#241b35] outline-none transition placeholder:text-[#6f6585] focus:border-violet-500/40 focus:ring-2 focus:ring-violet-500/10"
               />
             </div>
 
             <button
               type="submit"
-              className="rounded-xl bg-[var(--primary)] px-5 py-3 text-sm font-medium text-white transition hover:opacity-90"
+              className="rounded-xl bg-[var(--primary)] px-5 py-3 text-sm font-medium text-[#241b35] transition hover:opacity-90"
             >
               Search
             </button>
@@ -284,41 +284,41 @@ export default function AdminUsersPage() {
         {/* Results */}
         <section className="mt-6">
           {loading && (
-            <div className="rounded-3xl border border-white/[0.16] bg-white/[0.055] p-8 text-center text-sm text-slate-300">
+            <div className="rounded-3xl border border-[#e6dff7] bg-[#f1e9fc] p-8 text-center text-sm text-[#4a405e]">
               Loading users...
             </div>
           )}
 
           {error && !loading && (
-            <div className="rounded-3xl border border-red-500/20 bg-red-500/5 p-8 text-center text-sm text-red-300">
+            <div className="rounded-3xl border border-red-500/20 bg-red-500/5 p-8 text-center text-sm text-red-700">
               {error}
             </div>
           )}
 
           {!loading && !error && (
-            <div className="overflow-hidden rounded-3xl border border-white/[0.16] bg-white/[0.055] shadow-[0_18px_60px_rgba(0,0,0,0.16)] backdrop-blur-xl">
-              <div className="flex flex-col gap-3 border-b border-white/[0.14] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="overflow-hidden rounded-3xl border border-[#e6dff7] bg-[#f1e9fc] shadow-[0_18px_60px_rgba(0,0,0,0.16)] backdrop-blur-xl">
+              <div className="flex flex-col gap-3 border-b border-[#e6dff7] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-sm font-medium text-white">
+                  <p className="text-sm font-medium text-[#241b35]">
                     Users
                   </p>
 
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-[#6f6585]">
                     {totalUsers === 0
                       ? "No results"
                       : `Showing ${firstResult}–${lastResult} of ${totalUsers}`}
                   </p>
                 </div>
 
-                <div className="text-xs text-slate-400">
+                <div className="text-xs text-[#6f6585]">
                   Page {page}
                 </div>
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[820px] text-white">
+                <table className="w-full min-w-[820px] text-[#241b35]">
                   <thead>
-                    <tr className="border-b border-white/[0.15] text-left text-xs uppercase tracking-wide text-slate-400">
+                    <tr className="border-b border-[#e6dff7] text-left text-xs uppercase tracking-wide text-[#6f6585]">
                       <th className="px-5 py-4 font-medium">
                         User
                       </th>
@@ -350,15 +350,15 @@ export default function AdminUsersPage() {
                         onClick={() => {
                           window.location.href = `/admin/users/${user.id}`;
                         }}
-                        className="cursor-pointer border-b border-white/[0.12] transition-colors last:border-0 hover:bg-white/[0.11]"
+                        className="cursor-pointer border-b border-[#e6dff7] transition-colors last:border-0 hover:bg-[#f1e9fc]"
                       >
                         <td className="px-5 py-4">
-                          <div className="font-medium text-white">
+                          <div className="font-medium text-[#241b35]">
                             {user.full_name ||
                               "Unnamed User"}
                           </div>
 
-                          <div className="mt-1 text-sm text-slate-300">
+                          <div className="mt-1 text-sm text-[#4a405e]">
                             {user.email}
                           </div>
                         </td>
@@ -368,7 +368,7 @@ export default function AdminUsersPage() {
                             className={`inline-flex rounded-full border px-3 py-1 text-xs font-medium ${
                               user.role === "STAFF"
                                 ? "border-violet-400/20 bg-violet-400/10 text-violet-300"
-                                : "border-cyan-400/20 bg-cyan-400/10 text-cyan-300"
+                                : "border-violet-500/20 bg-violet-500/10 text-violet-700"
                             }`}
                           >
                             {user.role === "STAFF"
@@ -381,8 +381,8 @@ export default function AdminUsersPage() {
                           <span
                             className={`inline-flex rounded-full border px-3 py-1 text-xs font-medium ${
                               user.is_active
-                                ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
-                                : "border-red-400/20 bg-red-400/10 text-red-300"
+                                ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-700"
+                                : "border-red-400/20 bg-red-400/10 text-red-700"
                             }`}
                           >
                             {user.is_active
@@ -395,8 +395,8 @@ export default function AdminUsersPage() {
                           <span
                             className={
                               user.is_email_verified
-                                ? "text-emerald-300"
-                                : "text-amber-300"
+                                ? "text-emerald-700"
+                                : "text-amber-700"
                             }
                           >
                             {user.is_email_verified
@@ -405,7 +405,7 @@ export default function AdminUsersPage() {
                           </span>
                         </td>
 
-                        <td className="px-5 py-4 text-sm text-slate-300">
+                        <td className="px-5 py-4 text-sm text-[#4a405e]">
                           {new Date(
                             user.date_joined
                           ).toLocaleDateString()}
@@ -414,7 +414,7 @@ export default function AdminUsersPage() {
                         <td className="px-5 py-4 text-right">
                           <ChevronRight
                             size={17}
-                            className="text-slate-400"
+                            className="text-[#6f6585]"
                           />
                         </td>
                       </tr>
@@ -424,7 +424,7 @@ export default function AdminUsersPage() {
                       <tr>
                         <td
                           colSpan={6}
-                          className="px-5 py-12 text-center text-sm text-slate-400"
+                          className="px-5 py-12 text-center text-sm text-[#6f6585]"
                         >
                           No users found for this filter.
                         </td>
@@ -435,8 +435,8 @@ export default function AdminUsersPage() {
               </div>
 
               {/* Pagination */}
-              <div className="flex flex-col gap-3 border-t border-white/[0.14] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-slate-400">
+              <div className="flex flex-col gap-3 border-t border-[#e6dff7] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs text-[#6f6585]">
                   {totalUsers === 0
                     ? "No users to display"
                     : `Page ${page} of ${Math.ceil(
@@ -449,7 +449,7 @@ export default function AdminUsersPage() {
                     type="button"
                     onClick={handlePreviousPage}
                     disabled={!hasPrevious || loading}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.16] bg-[#0e1a26] px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:bg-white/[0.10] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#e6dff7] bg-[#ffffff] px-3.5 py-2 text-xs font-medium text-[#3a3050] transition hover:bg-[#f1e9fc] hover:text-[#241b35] disabled:cursor-not-allowed disabled:opacity-30"
                   >
                     <ChevronLeft size={15} />
                     Previous
@@ -459,7 +459,7 @@ export default function AdminUsersPage() {
                     type="button"
                     onClick={handleNextPage}
                     disabled={!hasNext || loading}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/15 bg-cyan-400/5 px-3.5 py-2 text-xs font-medium text-cyan-300 transition hover:bg-cyan-400/10 disabled:cursor-not-allowed disabled:opacity-30"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-violet-500/15 bg-violet-500/5 px-3.5 py-2 text-xs font-medium text-violet-700 transition hover:bg-violet-500/10 disabled:cursor-not-allowed disabled:opacity-30"
                   >
                     Next
                     <ChevronRight size={15} />
@@ -490,8 +490,8 @@ function FilterButton({
       onClick={onClick}
       className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition ${
         active
-          ? "border-cyan-400/25 bg-cyan-400/10 text-cyan-300 shadow-[0_0_20px_rgba(57,213,242,0.05)]"
-          : "border-white/[0.16] bg-[#0e1a26] text-slate-300 hover:border-white/15 hover:bg-white/[0.08] hover:text-slate-100"
+          ? "border-violet-500/25 bg-violet-500/10 text-violet-700 shadow-[0_0_20px_rgba(57,213,242,0.05)]"
+          : "border-[#e6dff7] bg-[#ffffff] text-[#4a405e] hover:border-[#e6dff7] hover:bg-[#f1e9fc] hover:text-[#2a2140]"
       }`}
     >
       {icon}

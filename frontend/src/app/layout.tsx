@@ -7,8 +7,8 @@ import { ThemeProvider } from "@/components/theme/theme-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "G-BYT Global Trading Ventures",
-  description: "G-BYT Global Trading Ventures",
+  title: "GBYT Global Links",
+  description: "GBYT Global Links",
   verification: {
     google: "JZMyMGRp0D4AbiOI9vK2EGKFAVCsmDnrKtItpQEHiJ4",
   },

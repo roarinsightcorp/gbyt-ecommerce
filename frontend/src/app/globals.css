@@ -1,6 +1,10 @@
 
 @import "tailwindcss";
 
+/* The site has one fixed light theme. Dark styles only apply when the
+   html element has the "dark" class, which the app never sets. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* =========================================================
    G-BYT ECOMMERCE — GLOBAL DESIGN SYSTEM
    Premium / Modern / Clean / High-Conversion
@@ -8,26 +12,26 @@
 
 :root {
   /* ---------- Core ---------- */
-  --background: #f5f8fa;
-  --foreground: #0a1720;
+  --background: #faf8ff;
+  --foreground: #2a2140;
 
   /* ---------- Surfaces ---------- */
-  --surface: rgba(255, 255, 255, 0.78);
+  --surface: rgba(255, 255, 255, 0.86);
   --surface-solid: #ffffff;
   --surface-elevated: #ffffff;
   --surface-soft: rgba(255, 255, 255, 0.78);
-  --surface-muted: #eef4f6;
+  --surface-muted: #f3eefc;
 
   /* ---------- Brand ---------- */
-  --primary: #0786ad;
-  --primary-deep: #05647f;
-  --primary-dark: #03465b;
-  --primary-glow: #39d5f2;
-  --primary-soft: #e3f8fc;
+  --primary: #8e6bc8;
+  --primary-deep: #6f4aa8;
+  --primary-dark: #4f327d;
+  --primary-glow: #c4a7f5;
+  --primary-soft: #f1e9fc;
 
   /* ---------- Accent ---------- */
-  --accent: #7c3aed;
-  --accent-soft: #f1eafe;
+  --accent: #a87fe0;
+  --accent-soft: #f6efff;
 
   /* ---------- Semantic ---------- */
   --success: #12805c;
@@ -40,36 +44,36 @@
   --danger-soft: #fdeaea;
 
   /* ---------- Typography ---------- */
-  --muted: #647984;
-  --muted-light: #8ca0aa;
-  --muted-strong: #475569;
-  --heading: #07151d;
+  --muted: #6f6585;
+  --muted-light: #9c93b0;
+  --muted-strong: #4a405e;
+  --heading: #241b35;
 
-  --brand: #0786ad;
-  --brand-deep: #05647f;
-  --brand-dark: #03465b;
-  --brand-glow: #39d5f2;
-  --brand-soft: #e3f8fc;
+  --brand: #8e6bc8;
+  --brand-deep: #6f4aa8;
+  --brand-dark: #4f327d;
+  --brand-glow: #c4a7f5;
+  --brand-soft: #f1e9fc;
 
   /* ---------- Borders ---------- */
-  --border: #dbe7eb;
-  --border-strong: #c7d9df;
+  --border: #e6dff7;
+  --border-strong: #d4c8f0;
 
   /* ---------- Effects ---------- */
   --shadow-xs:
-    0 1px 2px rgba(7, 21, 29, 0.04);
+    0 1px 2px rgba(60, 41, 100, 0.05);
 
   --shadow-sm:
-    0 4px 14px rgba(7, 21, 29, 0.06);
+    0 4px 14px rgba(60, 41, 100, 0.07);
 
   --shadow-md:
-    0 10px 30px rgba(7, 21, 29, 0.09);
+    0 10px 30px rgba(60, 41, 100, 0.10);
 
   --shadow-lg:
-    0 20px 55px rgba(7, 21, 29, 0.13);
+    0 20px 55px rgba(60, 41, 100, 0.14);
 
   --shadow-glow:
-    0 0 35px rgba(57, 213, 242, 0.18);
+    0 0 35px rgba(196, 167, 245, 0.28);
 
   /* ---------- Radius ---------- */
   --radius-sm: 8px;
@@ -85,66 +89,10 @@
 
 
 /* =========================================================
-   DARK MODE
+   THEME
+   The site uses one fixed theme: lilac and white.
+   There is no dark mode and no theme toggle.
    ========================================================= */
-
-.dark {
-  --background: #060b11;
-  --foreground: #f3f9fb;
-
-  --surface: #0c141d;
-  --surface-elevated: #101b26;
-  --surface-soft: rgba(12, 20, 29, 0.78);
-  --surface-muted: #111d28;
-  --surface-solid: #0a1118;
-
-  --primary: #38c9e8;
-  --primary-deep: #72e0f3;
-  --primary-dark: #9aebf8;
-  --primary-glow: #38c9e8;
-  --primary-soft: rgba(56, 201, 232, 0.12);
-
-  --accent: #a78bfa;
-  --accent-soft: rgba(167, 139, 250, 0.12);
-
-  --success: #35c58d;
-  --success-soft: rgba(53, 197, 141, 0.12);
-
-  --warning: #e5aa3d;
-  --warning-soft: rgba(229, 170, 61, 0.12);
-
-  --danger: #ff6b6b;
-  --danger-soft: rgba(255, 107, 107, 0.12);
-
-  --muted: #91a7b3;
-  --muted-light: #6e858f;
-  --muted-strong: #cbd5e1;
-  --heading: #f6fbfc;
-
-  --brand: #0786ad;
-  --brand-deep: #05647f;
-  --brand-dark: #03465b;
-  --brand-glow: #39d5f2;
-  --brand-soft: #073847;
-  
-  --border: #1d303c;
-  --border-strong: #2a414e;
-
-  --shadow-xs:
-    0 1px 2px rgba(0, 0, 0, 0.2);
-
-  --shadow-sm:
-    0 5px 18px rgba(0, 0, 0, 0.25);
-
-  --shadow-md:
-    0 12px 35px rgba(0, 0, 0, 0.32);
-
-  --shadow-lg:
-    0 24px 60px rgba(0, 0, 0, 0.45);
-
-  --shadow-glow:
-    0 0 45px rgba(56, 201, 232, 0.12);
-}
 
 
 /* =========================================================
@@ -196,9 +144,6 @@ html {
   color-scheme: light;
 }
 
-html.dark {
-  color-scheme: dark;
-}
 
 body {
   margin: 0;
@@ -208,13 +153,13 @@ body {
   background:
     radial-gradient(
       circle at 10% -10%,
-      rgba(57, 213, 242, 0.08),
-      transparent 30%
+      rgba(196, 167, 245, 0.22),
+      transparent 32%
     ),
     radial-gradient(
       circle at 90% 0%,
-      rgba(124, 58, 237, 0.05),
-      transparent 28%
+      rgba(168, 127, 224, 0.12),
+      transparent 30%
     ),
     var(--background);
 
@@ -278,7 +223,7 @@ a {
 
 ::selection {
   background: var(--primary-glow);
-  color: #031017;
+  color: #2a1747;
 }
 
 
@@ -343,7 +288,7 @@ button:disabled {
 
   box-shadow:
     0 0 0 3px var(--background),
-    0 0 0 5px rgba(57, 213, 242, 0.65);
+    0 0 0 5px rgba(142, 107, 200, 0.55);
 }
 
 
@@ -381,7 +326,7 @@ select:focus {
   border-color: var(--primary);
 
   box-shadow:
-    0 0 0 3px rgba(57, 213, 242, 0.12),
+    0 0 0 3px rgba(142, 107, 200, 0.14),
     var(--shadow-xs);
 }
 
@@ -399,10 +344,6 @@ select:focus {
   -webkit-backdrop-filter: blur(18px);
 
   box-shadow: var(--shadow-sm);
-}
-
-.dark .glass {
-  border-color: rgba(255, 255, 255, 0.06);
 }
 
 
@@ -469,7 +410,7 @@ select:focus {
   background:
     linear-gradient(
       135deg,
-      rgba(57, 213, 242, 0.05),
+      rgba(168, 127, 224, 0.08),
       transparent 35%
     );
 
@@ -481,7 +422,7 @@ select:focus {
 .product-card:hover {
   transform: translateY(-5px);
 
-  border-color: rgba(57, 213, 242, 0.35);
+  border-color: rgba(142, 107, 200, 0.35);
 
   box-shadow:
     var(--shadow-lg),
@@ -525,7 +466,7 @@ select:focus {
   font-weight: 650;
 
   box-shadow:
-    0 6px 18px rgba(7, 134, 173, 0.18);
+    0 6px 18px rgba(142, 107, 200, 0.24);
 
   transition:
     transform 180ms var(--ease),
@@ -539,7 +480,7 @@ select:focus {
   filter: brightness(1.04);
 
   box-shadow:
-    0 10px 25px rgba(7, 134, 173, 0.25);
+    0 10px 25px rgba(142, 107, 200, 0.32);
 }
 
 .btn-primary:active {
@@ -663,7 +604,7 @@ select:focus {
   background:
     radial-gradient(
       circle,
-      rgba(57, 213, 242, 0.14),
+      rgba(168, 127, 224, 0.18),
       transparent 70%
     );
 
@@ -723,16 +664,6 @@ select:focus {
     );
 
   animation: shimmer 1.6s infinite;
-}
-
-.dark .skeleton::after {
-  background:
-    linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.06),
-      transparent
-    );
 }
 
 @keyframes shimmer {
@@ -806,76 +737,76 @@ select:focus {
 }
 
 
+
 /* =========================================================
    ADMIN DESIGN SYSTEM
    ========================================================= */
 
 .admin-shell {
-  /* Keep admin surfaces high-contrast regardless of the storefront theme. */
-  --admin-bg: #060d14;
-  --admin-panel: #0e1a26;
-  --admin-panel-strong: #132230;
-  --admin-border: rgba(148, 163, 184, 0.16);
-  --admin-text: #f1f5f9;
-  --admin-muted: #94a3b8;
+  --admin-bg: #faf8ff;
+  --admin-panel: #ffffff;
+  --admin-panel-strong: #ffffff;
+  --admin-border: #e6dff7;
+  --admin-text: #2a2140;
+  --admin-muted: #6f6585;
 
-  --background: #060d14;
-  --foreground: #f1f5f9;
-  --heading: #ffffff;
-  --muted: #94a3b8;
-  --muted-light: #64748b;
-  --muted-strong: #cbd5e1;
+  --background: #faf8ff;
+  --foreground: #2a2140;
+  --heading: #241b35;
+  --muted: #6f6585;
+  --muted-light: #9c93b0;
+  --muted-strong: #4a405e;
 
-  --surface: #0e1a26;
-  --surface-solid: #0e1a26;
-  --surface-elevated: #132230;
-  --surface-soft: rgba(14, 26, 38, 0.88);
-  --surface-muted: #12202d;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-soft: rgba(255, 255, 255, 0.9);
+  --surface-muted: #f1e9fc;
 
-  --primary: #0786ad;
-  --primary-deep: #0b7f9d;
-  --primary-dark: #22d3ee;
-  --primary-glow: #67e8f9;
-  --primary-soft: rgba(34, 211, 238, 0.12);
+  --primary: #8e6bc8;
+  --primary-deep: #6f4aa8;
+  --primary-dark: #4f327d;
+  --primary-glow: #c4a7f5;
+  --primary-soft: #f1e9fc;
 
-  --accent: #a78bfa;
-  --accent-soft: rgba(167, 139, 250, 0.14);
-  --success: #34d399;
-  --success-soft: rgba(52, 211, 153, 0.12);
-  --warning: #fbbf24;
-  --warning-soft: rgba(251, 191, 36, 0.12);
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.12);
+  --accent: #a87fe0;
+  --accent-soft: #f1e9fc;
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
 
-  --border: rgba(148, 163, 184, 0.18);
-  --border-strong: rgba(148, 163, 184, 0.30);
+  --border: #e6dff7;
+  --border-strong: #d4c8f0;
 
-  --color-background: #060d14;
-  --color-foreground: #f1f5f9;
-  --color-primary: #0786ad;
-  --color-surface: #0e1a26;
-  --color-border: rgba(148, 163, 184, 0.18);
+  --color-background: #faf8ff;
+  --color-foreground: #2a2140;
+  --color-primary: #8e6bc8;
+  --color-surface: #ffffff;
+  --color-border: #e6dff7;
 
-  color-scheme: dark;
+  color-scheme: light;
   color: var(--admin-text);
   background:
     radial-gradient(
       1100px 600px at 12% -10%,
-      rgba(6, 182, 212, 0.13),
+      rgba(196, 167, 245, 0.22),
       transparent 55%
     ),
     radial-gradient(
       900px 500px at 100% 0%,
-      rgba(59, 130, 246, 0.10),
+      rgba(168, 127, 224, 0.14),
       transparent 50%
     ),
-    linear-gradient(180deg, #060d14 0%, #07111a 55%, #050b11 100%);
+    linear-gradient(180deg, #faf8ff 0%, #f7f3ff 55%, #faf8ff 100%);
   background-attachment: fixed;
 }
 
 .admin-shell ::selection {
-  background: #22d3ee;
-  color: #041017;
+  background: #c4a7f5;
+  color: #241b35;
 }
 
 .admin-shell .admin-card,
@@ -883,15 +814,10 @@ select:focus {
   position: relative;
   border: 1px solid var(--admin-border);
   border-radius: 1.5rem;
-  background:
-    linear-gradient(
-      145deg,
-      rgba(19, 34, 48, 0.94),
-      rgba(10, 20, 30, 0.96)
-    );
+  background: #ffffff;
   box-shadow:
-    0 20px 55px rgba(0, 0, 0, 0.30),
-    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    0 20px 55px rgba(120, 85, 180, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -903,8 +829,8 @@ select:focus {
 .admin-shell .admin-input {
   width: 100%;
   border-radius: 0.85rem;
-  border: 1px solid rgba(148, 163, 184, 0.20);
-  background: rgba(6, 14, 22, 0.82);
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
   color: var(--admin-text);
   padding: 0.75rem 1rem;
   outline: none;
@@ -915,13 +841,13 @@ select:focus {
 }
 
 .admin-shell .admin-input::placeholder {
-  color: #64748b;
+  color: #9c93b0;
 }
 
 .admin-shell .admin-input:focus {
-  border-color: rgba(34, 211, 238, 0.55);
-  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
-  background: rgba(6, 14, 22, 0.96);
+  border-color: #8e6bc8;
+  box-shadow: 0 0 0 3px rgba(142, 107, 200, 0.18);
+  background: #ffffff;
 }
 
 .admin-shell .admin-input:disabled {
@@ -930,12 +856,11 @@ select:focus {
 }
 
 .admin-shell select option {
-  background-color: #0d1822;
-  color: #f1f5f9;
+  background-color: #ffffff;
+  color: #2a2140;
 }
 
 .admin-shell input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(1);
   opacity: 0.75;
 }
 
@@ -945,11 +870,10 @@ select:focus {
 }
 
 .admin-shell thead th {
-  color: #94a3b8;
+  color: #6f6585;
   font-weight: 600;
 }
 
 .admin-shell tbody tr {
   transition: background-color 160ms ease;
 }
-

@@ -340,15 +340,15 @@ return ( <div className="space-y-6">
     variants={totalVariants}
   />
 
-  <section className="overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0e1a26]">
-    <div className="border-b border-white/[0.14] p-4">
+  <section className="overflow-hidden rounded-2xl border border-[#e6dff7] bg-[#ffffff]">
+    <div className="border-b border-[#e6dff7] p-4">
       <form
         onSubmit={handleSearch}
         className="flex flex-col gap-3 lg:flex-row"
       >
         <div className="relative flex-1">
           <Search
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6f6585]"
             size={17}
             aria-hidden="true"
           />
@@ -360,14 +360,14 @@ return ( <div className="space-y-6">
             }
             placeholder="Search products by name, brand or description..."
             aria-label="Search products"
-            className="w-full rounded-xl border border-white/[0.15] bg-[#09131c] py-2.5 pl-10 pr-3 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-[#0786AD]"
+            className="w-full rounded-xl border border-[#e6dff7] bg-[#ffffff] py-2.5 pl-10 pr-3 text-sm text-[#241b35] outline-none transition placeholder:text-[#6f6585] focus:border-[#a584dd]"
           />
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0891b2] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0b7f9d] disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#a584dd] px-5 py-2.5 text-sm font-semibold text-[#241b35] transition hover:bg-[#6f4aa8] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Search size={16} />
           Search
@@ -375,7 +375,7 @@ return ( <div className="space-y-6">
 
         <Link
           href="/admin/products/create"
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#0786AD]/40 bg-[#0891b2]/10 px-5 py-2.5 text-sm font-semibold text-[#7DE8FA] transition hover:bg-[#0891b2]/20"
+          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#a584dd]/40 bg-[#a584dd]/10 px-5 py-2.5 text-sm font-semibold text-[#6f4aa8] transition hover:bg-[#a584dd]/20"
         >
           <Plus size={17} />
           Add product
@@ -386,7 +386,7 @@ return ( <div className="space-y-6">
         <div className="flex flex-wrap items-center gap-2">
           <Filter
             size={16}
-            className="mr-1 text-slate-400"
+            className="mr-1 text-[#6f6585]"
             aria-hidden="true"
           />
 
@@ -493,7 +493,7 @@ return ( <div className="space-y-6">
             <button
               type="button"
               onClick={clearFilters}
-              className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/[0.08] hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-[#4a405e] transition hover:bg-[#f1e9fc] hover:text-[#241b35]"
             >
               <X size={14} />
               Clear
@@ -502,7 +502,7 @@ return ( <div className="space-y-6">
         </div>
 
         <div
-          className="flex items-center gap-1 self-start rounded-xl border border-white/[0.15] bg-[#0b1620] p-1"
+          className="flex items-center gap-1 self-start rounded-xl border border-[#e6dff7] bg-[#ffffff] p-1"
           role="group"
           aria-label="Product view"
         >
@@ -530,14 +530,14 @@ return ( <div className="space-y-6">
     </div>
 
     {error && (
-      <div className="m-4 rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-200">
+      <div className="m-4 rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-700">
         <div className="flex items-center justify-between gap-4">
           <span>{error}</span>
 
           <button
             type="button"
             onClick={refreshCurrentPage}
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-red-100 hover:bg-red-400/10"
+            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-400/10"
           >
             <RefreshCw size={13} />
             Retry
@@ -581,7 +581,7 @@ loading,
 onRefresh: () => void;
 loading: boolean;
 }) {
-return ( <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start"> <div> <div className="flex items-center gap-2"> <div className="rounded-xl border border-[#0786AD]/20 bg-[#0891b2]/10 p-2 text-[#39D5F2]"> <Package size={19} /> </div>
+return ( <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start"> <div> <div className="flex items-center gap-2"> <div className="rounded-xl border border-[#a584dd]/20 bg-[#a584dd]/10 p-2 text-[#6f4aa8]"> <Package size={19} /> </div>
 
 
       <div>
@@ -589,7 +589,7 @@ return ( <div className="flex flex-col justify-between gap-4 sm:flex-row sm:item
           Products
         </h1>
 
-        <p className="mt-1 text-sm text-slate-300">
+        <p className="mt-1 text-sm text-[#4a405e]">
           Manage your catalogue, publishing, variants and
           product configuration.
         </p>
@@ -601,7 +601,7 @@ return ( <div className="flex flex-col justify-between gap-4 sm:flex-row sm:item
     type="button"
     onClick={onRefresh}
     disabled={loading}
-    className="inline-flex items-center gap-2 self-start rounded-xl border border-white/[0.15] px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.08] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+    className="inline-flex items-center gap-2 self-start rounded-xl border border-[#e6dff7] px-4 py-2.5 text-sm font-medium text-[#3a3050] transition hover:bg-[#f1e9fc] hover:text-[#241b35] disabled:cursor-not-allowed disabled:opacity-50"
   >
     <RefreshCw
       size={16}
@@ -666,7 +666,7 @@ label: string;
 value: number;
 icon: React.ReactNode;
 }) {
-return ( <div className="rounded-2xl border border-white/[0.14] bg-[#0e1a26] p-5 transition hover:border-white/[0.12] hover:bg-white/[0.11]"> <div className="flex items-center justify-between text-slate-300"> <span className="text-sm">{label}</span>
+return ( <div className="rounded-2xl border border-[#e6dff7] bg-[#ffffff] p-5 transition hover:border-[#e6dff7] hover:bg-[#f1e9fc]"> <div className="flex items-center justify-between text-[#4a405e]"> <span className="text-sm">{label}</span>
 
 
     {icon}
@@ -700,13 +700,13 @@ onChange={(event) =>
 onChange(event.target.value)
 }
 aria-label="Product filter"
-className="rounded-xl border border-white/[0.15] bg-[#09131c] px-3 py-2 text-xs text-slate-200 outline-none transition focus:border-[#0786AD]"
+className="rounded-xl border border-[#e6dff7] bg-[#ffffff] px-3 py-2 text-xs text-[#3a3050] outline-none transition focus:border-[#a584dd]"
 >
 {options.map((option) => (
 <option
 key={option.value || "all"}
 value={option.value}
-className="bg-[#0d1925] text-white"
+className="bg-[#ffffff] text-[#241b35]"
 >
 {option.label} </option>
 ))} </select>
@@ -733,8 +733,8 @@ aria-pressed={active}
 onClick={onClick}
 className={`rounded-lg p-2 transition ${
         active
-          ? "bg-[#0891b2]/20 text-[#39D5F2]"
-          : "text-slate-400 hover:bg-white/[0.08] hover:text-slate-200"
+          ? "bg-[#a584dd]/20 text-[#6f4aa8]"
+          : "text-[#6f6585] hover:bg-[#f1e9fc] hover:text-[#3a3050]"
       }`}
 >
 {children} </button>
@@ -750,7 +750,7 @@ return (
   <div className="overflow-x-auto"> 
     <table className="w-full min-w-[900px] text-left"> 
       <thead> 
-        <tr className="border-b border-white/[0.12] text-xs uppercase tracking-wider text-slate-400"> 
+        <tr className="border-b border-[#e6dff7] text-xs uppercase tracking-wider text-[#6f6585]"> 
           <th className="px-5 py-3 font-medium">
             Product 
           </th>
@@ -777,7 +777,7 @@ return (
         </tr>
       </thead>
 
-      <tbody className="divide-y divide-white/[0.10]">
+      <tbody className="divide-y divide-[#ece5f8]">
         {products.map((product) => (
           <ProductRow
             key={product.id}
@@ -799,14 +799,14 @@ const productUrl = buildProductUrl(
 product.slug,
 );
 
-return ( <tr className="group transition hover:bg-[#0e1a26]"> <td className="px-5 py-4"> <div className="flex min-w-[280px] items-center gap-3"> <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/[0.16] bg-white/[0.10] text-slate-400"> <Package size={18} /> </div>
+return ( <tr className="group transition hover:bg-[#ffffff]"> <td className="px-5 py-4"> <div className="flex min-w-[280px] items-center gap-3"> <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#e6dff7] bg-[#f1e9fc] text-[#6f6585]"> <Package size={18} /> </div>
 
 
       <div className="min-w-0">
         <div className="flex items-center gap-2">
           <Link
             href={productUrl}
-            className="truncate font-medium text-white transition hover:text-[#39D5F2]"
+            className="truncate font-medium text-[#241b35] transition hover:text-[#6f4aa8]"
           >
             {product.name}
           </Link>
@@ -814,13 +814,13 @@ return ( <tr className="group transition hover:bg-[#0e1a26]"> <td className="px-
           {product.is_featured && (
             <Star
               size={13}
-              className="shrink-0 fill-current text-[#39D5F2]"
+              className="shrink-0 fill-current text-[#6f4aa8]"
               aria-label="Featured product"
             />
           )}
         </div>
 
-        <div className="mt-1 flex items-center gap-2 text-xs text-slate-400">
+        <div className="mt-1 flex items-center gap-2 text-xs text-[#6f6585]">
           <span>#{product.id}</span>
 
           {product.brand && (
@@ -838,7 +838,7 @@ return ( <tr className="group transition hover:bg-[#0e1a26]"> <td className="px-
   </td>
 
   <td className="px-5 py-4">
-    <span className="text-sm text-slate-200">
+    <span className="text-sm text-[#3a3050]">
       {product.category?.name ||
         "Uncategorised"}
     </span>
@@ -857,7 +857,7 @@ return ( <tr className="group transition hover:bg-[#0e1a26]"> <td className="px-
       ).toLocaleString("en-NG")}
     </div>
 
-    <div className="mt-0.5 text-xs text-slate-400">
+    <div className="mt-0.5 text-xs text-[#6f6585]">
       {Number(product.variant_count || 0) ===
       1
         ? "variant"
@@ -872,7 +872,7 @@ return ( <tr className="group transition hover:bg-[#0e1a26]"> <td className="px-
   <td className="px-5 py-4 text-right">
     <Link
       href={productUrl}
-      className="inline-flex items-center gap-2 rounded-xl border border-white/[0.15] px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-[#0786AD]/40 hover:bg-[#0891b2]/10 hover:text-[#7DE8FA]"
+      className="inline-flex items-center gap-2 rounded-xl border border-[#e6dff7] px-3 py-2 text-xs font-semibold text-[#3a3050] transition hover:border-[#a584dd]/40 hover:bg-[#a584dd]/10 hover:text-[#6f4aa8]"
     >
       <Pencil size={14} />
       Manage
@@ -900,10 +900,10 @@ product.slug,
       <Link
         key={product.id}
         href={productUrl}
-        className="group rounded-2xl border border-white/[0.14] bg-[#0d1924] p-5 transition hover:border-[#0786AD]/30 hover:bg-white/[0.11]"
+        className="group rounded-2xl border border-[#e6dff7] bg-[#ffffff] p-5 transition hover:border-[#a584dd]/30 hover:bg-[#f1e9fc]"
       >
         <div className="flex items-start justify-between gap-4">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.16] bg-white/[0.10] text-slate-400">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#e6dff7] bg-[#f1e9fc] text-[#6f6585]">
             <Package size={18} />
           </div>
 
@@ -914,20 +914,20 @@ product.slug,
 
         <div className="mt-5">
           <div className="flex items-center gap-2">
-            <h2 className="truncate font-semibold group-hover:text-[#39D5F2]">
+            <h2 className="truncate font-semibold group-hover:text-[#6f4aa8]">
               {product.name}
             </h2>
 
             {product.is_featured && (
               <Star
                 size={13}
-                className="shrink-0 fill-current text-[#39D5F2]"
+                className="shrink-0 fill-current text-[#6f4aa8]"
                 aria-label="Featured product"
               />
             )}
           </div>
 
-          <p className="mt-1 line-clamp-2 text-sm leading-6 text-slate-300">
+          <p className="mt-1 line-clamp-2 text-sm leading-6 text-[#4a405e]">
             {product.short_description ||
               "No short description provided."}
           </p>
@@ -938,7 +938,7 @@ product.slug,
             type={product.product_type}
           />
 
-          <span className="rounded-lg border border-white/[0.16] bg-[#0e1a26] px-2.5 py-1 text-xs text-slate-300">
+          <span className="rounded-lg border border-[#e6dff7] bg-[#ffffff] px-2.5 py-1 text-xs text-[#4a405e]">
             {Number(
               product.variant_count || 0,
             )}{" "}
@@ -950,7 +950,7 @@ product.slug,
           </span>
         </div>
 
-        <div className="mt-5 border-t border-white/[0.12] pt-4 text-xs text-slate-400">
+        <div className="mt-5 border-t border-[#e6dff7] pt-4 text-xs text-[#6f6585]">
           {product.category?.name ||
             "Uncategorised"}
         </div>
@@ -971,13 +971,13 @@ function StatusBadge({
 }) {
   const styles: Record<Product["status"], string> = {
     ACTIVE:
-      "border-emerald-400/20 bg-emerald-400/10 text-emerald-300",
+      "border-emerald-400/20 bg-emerald-400/10 text-emerald-700",
     DRAFT:
-      "border-amber-400/20 bg-amber-400/10 text-amber-300",
+      "border-amber-400/20 bg-amber-400/10 text-amber-700",
     INACTIVE:
-      "border-white/[0.15] bg-white/[0.11] text-slate-300",
+      "border-[#e6dff7] bg-[#f1e9fc] text-[#4a405e]",
     ARCHIVED:
-      "border-red-400/20 bg-red-400/10 text-red-300",
+      "border-red-400/20 bg-red-400/10 text-red-700",
   };
 
   return (
@@ -1001,7 +1001,7 @@ function ProductTypeBadge({
   };
 
   return (
-    <span className="inline-flex rounded-lg border border-white/[0.15] bg-white/[0.11] px-2.5 py-1 text-xs font-medium text-slate-200">
+    <span className="inline-flex rounded-lg border border-[#e6dff7] bg-[#f1e9fc] px-2.5 py-1 text-xs font-medium text-[#3a3050]">
       {labels[type]}
     </span>
   );
@@ -1018,7 +1018,7 @@ return ( <div
 {[1, 2, 3, 4, 5].map(
 (item) => ( <div
          key={item}
-         className="h-[72px] animate-pulse rounded-xl bg-white/[0.10]"
+         className="h-[72px] animate-pulse rounded-xl bg-[#f1e9fc]"
        />
 ),
 )} </div>
@@ -1034,12 +1034,12 @@ onClear: () => void;
 }) {
 return ( <div className="px-6 py-16 text-center">
 {filtered ? ( <Archive
-       className="mx-auto text-slate-400"
+       className="mx-auto text-[#6f6585]"
        size={38}
        aria-hidden="true"
      />
 ) : ( <Package
-       className="mx-auto text-slate-400"
+       className="mx-auto text-[#6f6585]"
        size={38}
        aria-hidden="true"
      />
@@ -1052,17 +1052,17 @@ return ( <div className="px-6 py-16 text-center">
       : "No products yet"}
   </h2>
 
-  <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-300">
+  <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#4a405e]">
     {filtered
       ? "Try changing your search or filters to find the products you're looking for."
-      : "Create your first product to begin building the G-BYT catalogue."}
+      : "Create your first product to begin building the GBYT Global Links catalogue."}
   </p>
 
   {filtered ? (
     <button
       type="button"
       onClick={onClear}
-      className="mt-5 inline-flex items-center gap-2 rounded-xl border border-white/[0.15] px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/[0.08] hover:text-white"
+      className="mt-5 inline-flex items-center gap-2 rounded-xl border border-[#e6dff7] px-4 py-2.5 text-sm font-semibold text-[#3a3050] transition hover:bg-[#f1e9fc] hover:text-[#241b35]"
     >
       <X size={15} />
       Clear filters
@@ -1070,7 +1070,7 @@ return ( <div className="px-6 py-16 text-center">
   ) : (
     <Link
       href="/admin/products/create"
-      className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#0891b2] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0b7f9d]"
+      className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#a584dd] px-4 py-2.5 text-sm font-semibold text-[#241b35] transition hover:bg-[#6f4aa8]"
     >
       <Plus size={16} />
       Create product
@@ -1096,7 +1096,7 @@ hasPrevious: boolean;
 onPrevious: () => void;
 onNext: () => void;
 }) {
-return ( <div className="flex flex-col gap-3 border-t border-white/[0.12] px-5 py-4 sm:flex-row sm:items-center sm:justify-between"> <p className="text-xs text-slate-400">
+return ( <div className="flex flex-col gap-3 border-t border-[#e6dff7] px-5 py-4 sm:flex-row sm:items-center sm:justify-between"> <p className="text-xs text-[#6f6585]">
 {count.toLocaleString("en-NG")}{" "}
 {count === 1
 ? "product"
@@ -1112,14 +1112,14 @@ in catalogue </p>
       disabled={!hasPrevious}
       onClick={onPrevious}
       aria-label="Previous product page"
-      className="inline-flex items-center gap-1 rounded-xl border border-white/[0.15] px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-30"
+      className="inline-flex items-center gap-1 rounded-xl border border-[#e6dff7] px-3 py-2 text-xs font-medium text-[#3a3050] transition hover:bg-[#f1e9fc] disabled:cursor-not-allowed disabled:opacity-30"
     >
       <ChevronLeft size={14} />
       Previous
     </button>
 
     <span
-      className="rounded-xl border border-white/[0.14] bg-[#0e1a26] px-3 py-2 text-xs text-slate-300"
+      className="rounded-xl border border-[#e6dff7] bg-[#ffffff] px-3 py-2 text-xs text-[#4a405e]"
       aria-current="page"
     >
       Page {page}
@@ -1130,7 +1130,7 @@ in catalogue </p>
       disabled={!hasNext}
       onClick={onNext}
       aria-label="Next product page"
-      className="inline-flex items-center gap-1 rounded-xl border border-white/[0.15] px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-30"
+      className="inline-flex items-center gap-1 rounded-xl border border-[#e6dff7] px-3 py-2 text-xs font-medium text-[#3a3050] transition hover:bg-[#f1e9fc] disabled:cursor-not-allowed disabled:opacity-30"
     >
       Next
       <ChevronRight size={14} />

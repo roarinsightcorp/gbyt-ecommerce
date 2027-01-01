@@ -4,7 +4,6 @@
 
 
 import { Glass } from "@/components/ui/glass";
-import ThemeToggle from "@/components/theme/theme-toggle";
 
 import { useEffect, useState } from "react";
 import { getCategories } from "@/lib/api/products";
@@ -147,7 +146,7 @@ export default function HomePage() {
             <a
               href="/"
               className="group flex min-w-0 items-center gap-3"
-              aria-label="G by T home"
+              aria-label="GBYT Global Links home"
             >
               <div
                 className="
@@ -155,7 +154,7 @@ export default function HomePage() {
                   overflow-hidden rounded-xl
                   bg-[var(--primary)]
                   text-sm font-black text-white
-                  shadow-[0_8px_24px_rgba(8,126,164,0.25)]
+                  shadow-[0_8px_24px_rgba(142, 107, 200,0.25)]
                   transition-transform duration-300
                   group-hover:scale-105
                 "
@@ -175,11 +174,11 @@ export default function HomePage() {
 
               <div className="min-w-0">
                 <p className="truncate text-sm font-black tracking-tight sm:text-base">
-                  G by T
+                  GBYT Global Links
                 </p>
 
                 <p className="hidden truncate text-[10px] font-medium tracking-wide text-[var(--muted)] sm:block">
-                  GLOBAL TRADING VENTURES
+                  STATIONERY · BOOKS · DIGITAL
                 </p>
               </div>
             </a>
@@ -234,8 +233,6 @@ export default function HomePage() {
 
             {/* Actions */}
             <div className="flex items-center gap-2 sm:gap-3">
-              <ThemeToggle />
-
               <a
                 href="/cart"
                 className="
@@ -243,11 +240,11 @@ export default function HomePage() {
                   bg-[var(--primary)]
                   px-4 py-2.5
                   text-sm font-semibold text-white
-                  shadow-[0_8px_24px_rgba(8,126,164,0.20)]
+                  shadow-[0_8px_24px_rgba(142, 107, 200,0.20)]
                   transition-all duration-200
                   hover:-translate-y-0.5
                   hover:bg-[var(--primary-deep)]
-                  hover:shadow-[0_12px_30px_rgba(8,126,164,0.28)]
+                  hover:shadow-[0_12px_30px_rgba(142, 107, 200,0.28)]
                   sm:flex
                 "
               >
@@ -343,7 +340,7 @@ export default function HomePage() {
                   px-4 py-2
                   text-xs font-semibold
                   text-[var(--muted)]
-                  shadow-[0_8px_30px_rgba(7,21,29,0.04)]
+                  shadow-[0_8px_30px_rgba(60, 41, 100,0.04)]
                   backdrop-blur-xl
                 "
               >
@@ -408,8 +405,8 @@ export default function HomePage() {
                 "
               >
                 Discover thoughtfully selected stationery,
-                books and digital publications from G by T
-                Global Trading Ventures — made for work,
+                books and digital publications from GBYT Global Links
+                Global Links — made for work,
                 learning, creativity and everyday life.
               </p>
 
@@ -424,11 +421,11 @@ export default function HomePage() {
                     bg-[var(--primary)]
                     px-6 py-3.5
                     text-sm font-bold text-white
-                    shadow-[0_14px_35px_rgba(8,126,164,0.24)]
+                    shadow-[0_14px_35px_rgba(142, 107, 200,0.24)]
                     transition-all duration-300
                     hover:-translate-y-1
                     hover:bg-[var(--primary-deep)]
-                    hover:shadow-[0_18px_42px_rgba(8,126,164,0.32)]
+                    hover:shadow-[0_18px_42px_rgba(142, 107, 200,0.32)]
                     sm:px-7 sm:py-4
                   "
                 >
@@ -509,7 +506,7 @@ export default function HomePage() {
                   <div className="flex items-start justify-between">
                     <div>
                       <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--primary)]">
-                        G by T
+                        GBYT Global Links
                       </p>
 
                       <p className="mt-2 text-sm text-[var(--muted)]">
@@ -548,7 +545,7 @@ export default function HomePage() {
                         via-[var(--primary-deep)]
                         to-[var(--primary-dark)]
                         p-6
-                        shadow-[0_30px_70px_rgba(3,70,91,0.28)]
+                        shadow-[0_30px_70px_rgba(79, 50, 125,0.28)]
                         transition-transform duration-500
                         hover:rotate-[-4deg]
                       "
@@ -557,7 +554,7 @@ export default function HomePage() {
 
                       <div className="w-full">
                         <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-white/60">
-                          G by T
+                          GBYT Global Links
                         </p>
 
                         <p className="mt-12 text-3xl font-black leading-none tracking-tight text-white">
@@ -579,7 +576,7 @@ export default function HomePage() {
                         border border-[var(--border)]
                         bg-[var(--surface-elevated)]
                         p-3
-                        shadow-[0_20px_40px_rgba(7,21,29,0.12)]
+                        shadow-[0_20px_40px_rgba(60, 41, 100,0.12)]
                       "
                     >
                       <div className="space-y-2">
@@ -598,7 +595,7 @@ export default function HomePage() {
                         rounded-2xl
                         border border-[var(--border)]
                         bg-[var(--surface-elevated)]
-                        shadow-[0_20px_40px_rgba(7,21,29,0.10)]
+                        shadow-[0_20px_40px_rgba(60, 41, 100,0.10)]
                       "
                     />
                   </div>
@@ -831,7 +828,7 @@ export default function HomePage() {
 
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--primary)]">
-                The G by T approach
+                The GBYT Global Links approach
               </p>
 
               <h2 className="mt-4 text-3xl font-black tracking-[-0.04em] sm:text-4xl lg:text-5xl">
@@ -912,7 +909,7 @@ export default function HomePage() {
             </h2>
 
             <p className="mt-5 max-w-xl text-sm leading-7 text-[var(--muted)] sm:text-base">
-              Explore the G by T collection and discover stationery,
+              Explore the GBYT Global Links collection and discover stationery,
               books and publications selected with purpose.
             </p>
 
@@ -924,7 +921,7 @@ export default function HomePage() {
                 bg-[var(--primary)]
                 px-6 py-3.5
                 text-sm font-bold text-white
-                shadow-[0_14px_35px_rgba(8,126,164,0.22)]
+                shadow-[0_14px_35px_rgba(142, 107, 200,0.22)]
                 transition-all duration-300
                 hover:-translate-y-1
                 hover:bg-[var(--primary-deep)]
@@ -986,9 +983,9 @@ export default function HomePage() {
                 </div>
 
                 <div>
-                  <p className="text-sm font-black">G by T</p>
+                  <p className="text-sm font-black">GBYT Global Links</p>
                   <p className="text-[10px] text-[var(--muted)]">
-                    Global Trading Ventures
+                    Store
                   </p>
                 </div>
               </div>
@@ -1070,7 +1067,7 @@ export default function HomePage() {
                   href="/"
                   className="block text-sm text-[var(--muted)] transition-colors hover:text-[var(--primary)]"
                 >
-                  About G by T
+                  About GBYT Global Links
                 </a>
 
                 <a
@@ -1100,7 +1097,7 @@ export default function HomePage() {
             "
           >
             <p>
-              © {new Date().getFullYear()} G by T Global Trading Ventures.
+              © {new Date().getFullYear()} GBYT Global Links.
               All rights reserved.
             </p>
 

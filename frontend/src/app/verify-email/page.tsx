@@ -46,21 +46,21 @@ function VerifyEmailContent() {
   }, [uid, token, missingParams]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#05090e] px-4 text-white">
-      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center">
+    <main className="flex min-h-screen items-center justify-center bg-[var(--background)] px-4 text-[var(--foreground)]">
+      <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface-solid)] p-8 text-center shadow-[0_20px_70px_rgba(60,41,100,0.10)]">
         {effectiveState === "verifying" && (
-          <Loader2 className="mx-auto h-10 w-10 animate-spin text-[#39D5F2]" />
+          <Loader2 className="mx-auto h-10 w-10 animate-spin text-[var(--primary)]" />
         )}
 
         {effectiveState === "success" && (
-          <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-400" />
+          <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
         )}
 
         {effectiveState === "error" && (
-          <XCircle className="mx-auto h-10 w-10 text-red-400" />
+          <XCircle className="mx-auto h-10 w-10 text-red-600" />
         )}
 
-        <h1 className="mt-4 text-xl font-semibold">
+        <h1 className="mt-4 text-xl font-semibold text-[var(--heading)]">
           {effectiveState === "verifying"
             ? "Verifying email"
             : effectiveState === "success"
@@ -68,20 +68,20 @@ function VerifyEmailContent() {
               : "Verification failed"}
         </h1>
 
-        <p className="mt-2 text-sm text-white/60">{effectiveMessage}</p>
+        <p className="mt-2 text-sm text-[var(--muted)]">{effectiveMessage}</p>
 
         {effectiveState !== "verifying" && (
           <div className="mt-6 flex flex-col gap-3">
             <Link
               href="/account"
-              className="rounded-xl bg-[#0786AD] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#0997c4]"
+              className="rounded-xl bg-[var(--primary)] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[var(--primary-deep)]"
             >
               Go to my account
             </Link>
 
             <Link
               href="/login"
-              className="text-xs text-white/45 hover:text-white/75"
+              className="text-xs text-[var(--muted)] hover:text-[var(--primary)]"
             >
               Back to sign in
             </Link>
@@ -96,8 +96,8 @@ export default function VerifyEmailPage() {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-[#05090e] text-white">
-          <Loader2 className="h-10 w-10 animate-spin text-[#39D5F2]" />
+        <main className="flex min-h-screen items-center justify-center bg-[var(--background)]">
+          <Loader2 className="h-10 w-10 animate-spin text-[var(--primary)]" />
         </main>
       }
     >

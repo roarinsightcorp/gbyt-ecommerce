@@ -171,7 +171,7 @@ export default function ProductDetailPage() {
     }
 
     if (error || !product) {
-    return ( <main className="flex min-h-screen items-center justify-center bg-[var(--background)] px-4"> <div className="w-full max-w-lg rounded-[32px] border border-[var(--border)] bg-[var(--surface)] p-10 text-center shadow-[0_20px_55px_rgba(7,21,29,0.08)]"> <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--primarySoft)] text-2xl font-extrabold text-[var(--primary)]">
+    return ( <main className="flex min-h-screen items-center justify-center bg-[var(--background)] px-4"> <div className="w-full max-w-lg rounded-[32px] border border-[var(--border)] bg-[var(--surface)] p-10 text-center shadow-[0_20px_55px_rgba(60, 41, 100,0.08)]"> <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--primarySoft)] text-2xl font-extrabold text-[var(--primary)]">
     G </div>
 
 
@@ -257,7 +257,7 @@ return (
     <section className="grid gap-10 lg:grid-cols-2 lg:gap-16">
       {/* Product gallery */}
       <div>
-        <div className="relative overflow-hidden rounded-[32px] border border-[var(--border)] bg-[var(--surface)] shadow-[0_20px_55px_rgba(7,21,29,0.08)]">
+        <div className="relative overflow-hidden rounded-[32px] border border-[var(--border)] bg-[var(--surface)] shadow-[0_20px_55px_rgba(60, 41, 100,0.08)]">
           <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[var(--primaryGlow)]/10 blur-3xl" />
 
           <div className="relative aspect-square overflow-hidden bg-[var(--surface-muted)]">
@@ -454,6 +454,7 @@ return (
             type="button"
             onClick={handleAddToCart}
             disabled={isCartUpdating || !product.variants?.length}
+            className="inline-flex h-14 flex-1 items-center justify-center rounded-xl bg-[var(--primary-deep)] px-8 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(111,74,168,0.25)] transition hover:bg-[var(--primary-dark)] disabled:cursor-not-allowed disabled:opacity-60"
             >
             {isCartUpdating
                 ? "Adding..."
