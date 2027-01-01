@@ -33,6 +33,7 @@ import { useCart } from "@/providers/cart-provider";
 import { getAddresses, createAddress } from "@/lib/api/addresses";
 import {
   createCheckoutOrder,
+  getStoreConfig,
   initializePayment,
 } from "@/lib/api/orders";
 
@@ -78,13 +79,9 @@ const INITIAL_FORM: CheckoutForm = {
 };
 
 /*
- * The current Django checkout service calculates shipping_fee = 0.
- *
- * We therefore keep the delivery methods available in the UI, but do
- * NOT add a frontend-only fee to the payment total.
- *
- * Once the backend supports server-side delivery pricing, these prices
- * can be wired into the real order calculation.
+ * Shipping is one flat fee set by the store (shown in the summary).
+ * There is no separate express price in the backend yet, so only one
+ * delivery method is offered.
  */
 const DELIVERY_OPTIONS: Record<
   DeliveryMethod,
@@ -95,11 +92,13 @@ const DELIVERY_OPTIONS: Record<
 > = {
   standard: {
     label: "Standard Delivery",
-    description: "Reliable delivery within 3–7 business days",
+    description:
+      "Delivery time is confirmed by the store after your order.",
   },
   express: {
     label: "Express Delivery",
-    description: "Priority delivery within 1–3 business days",
+    description:
+      "Delivery time is confirmed by the store after your order.",
   },
 };
 
@@ -143,6 +142,14 @@ export default function CheckoutPage() {
     useState(false);
 
   const [error, setError] = useState("");
+
+  const [storeConfig, setStoreConfig] = useState<{
+    shipping_fee: string;
+    tax_rate: string;
+  }>({
+    shipping_fee: "0.00",
+    tax_rate: "0.00",
+  });
 
   const [theme, setTheme] = useState<"light" | "dark">(
     "light"
@@ -321,6 +328,17 @@ export default function CheckoutPage() {
     isAuthenticated,
   ]);
 
+  useEffect(() => {
+    getStoreConfig()
+      .then((config) => {
+        setStoreConfig(config);
+      })
+      .catch(() => {
+        // Keep the zero defaults. The backend still sets the final
+        // amounts when the order is created.
+      });
+  }, []);
+
   /* ==============================================================
      SELECT SAVED ADDRESS
   ============================================================== */
@@ -372,14 +390,25 @@ export default function CheckoutPage() {
     subtotal || 0
   );
 
-  /*
-   * Current backend shipping fee is 0.
-   * Do not manufacture a different payment amount on the frontend.
-   */
-  const shippingAmount = 0;
+  // Use the same rules as the backend order calculation:
+  // flat shipping fee for orders with physical items, tax on subtotal.
+  const hasPhysicalItems = items.some(
+    (item) => item.has_physical_item !== false
+  );
+
+  const shippingAmount = hasPhysicalItems
+    ? Number(storeConfig.shipping_fee || 0)
+    : 0;
+
+  const taxAmount =
+    Math.round(
+      subtotalAmount *
+        Number(storeConfig.tax_rate || 0) *
+        100
+    ) / 100;
 
   const totalAmount =
-    subtotalAmount + shippingAmount;
+    subtotalAmount + shippingAmount + taxAmount;
 
   const formatPrice = (value: number) =>
     new Intl.NumberFormat("en-NG", {
@@ -577,10 +606,24 @@ export default function CheckoutPage() {
          2. INITIALIZE PAYSTACK
       ---------------------------------------------------------- */
 
-      const payment =
-        await initializePayment(
+      let payment;
+
+      try {
+        payment = await initializePayment(
           order.order_number
         );
+      } catch (paymentError) {
+        // The order was created but payment could not start. The backend
+        // cancels that order and puts the items back in the cart.
+        console.error(
+          "Payment initialization error:",
+          paymentError
+        );
+
+        throw new Error(
+          "We could not start payment. Your items are back in your cart. Please try again."
+        );
+      }
 
       if (
         !payment.authorization_url
@@ -1310,12 +1353,12 @@ export default function CheckoutPage() {
                 )}
               </div>
 
-              <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 dark:border-amber-400/10 dark:bg-amber-400/[0.04]">
-                <p className="text-[11px] font-medium leading-5 !text-amber-800 dark:!text-amber-300">
-                  Delivery charges are currently
-                  handled by the G-BYT order service.
-                  The selected delivery method will
-                  be attached to your order.
+              <div className="mt-4 rounded-xl border border-cyan-200 bg-cyan-50 p-3 dark:border-cyan-400/10 dark:bg-cyan-400/[0.04]">
+                <p className="text-[11px] font-medium leading-5 !text-cyan-800 dark:!text-cyan-300">
+                  The shipping fee shown in the summary
+                  is set by the store. Your selected
+                  delivery method is added to the
+                  order for the store team.
                 </p>
               </div>
             </section>
@@ -1510,12 +1553,21 @@ export default function CheckoutPage() {
                     value={
                       shippingAmount ===
                       0
-                        ? "Calculated"
+                        ? "Free"
                         : formatPrice(
                             shippingAmount
                           )
                     }
                   />
+
+                  {taxAmount > 0 && (
+                    <SummaryRow
+                      label="Tax"
+                      value={formatPrice(
+                        taxAmount
+                      )}
+                    />
+                  )}
 
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-sm font-medium !text-slate-700 dark:!text-slate-300">

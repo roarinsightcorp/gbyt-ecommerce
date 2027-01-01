@@ -7,6 +7,7 @@ from .views import (
     PaymentInitializeView,
     PaymentVerifyView,
     PaystackWebhookView,
+    StoreConfigView,
     StaffOrderCancelView,
     StaffOrderDetailView,
     StaffOrderListView,
@@ -14,6 +15,12 @@ from .views import (
 )
 
 urlpatterns = [
+    path(
+        "store/config/",
+        StoreConfigView.as_view(),
+        name="store-config",
+    ),
+
     path(
         "checkout/",
         CheckoutView.as_view(),

@@ -55,6 +55,27 @@ SECURE_HSTS_PRELOAD = True
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
+# Fail closed: verification and password-reset emails must not silently
+# go to the console in production.
+_email_backend = os.getenv("EMAIL_BACKEND", "").strip()
+
+if not _email_backend or "console" in _email_backend.lower():
+    raise ImproperlyConfigured(
+        "EMAIL_BACKEND must be set to a real email backend in production."
+    )
+
+if _email_backend == "django.core.mail.backends.smtp.EmailBackend" and not os.getenv(
+    "EMAIL_HOST", ""
+).strip():
+    raise ImproperlyConfigured(
+        "EMAIL_HOST must be set when using the SMTP email backend."
+    )
+
+if not os.getenv("DEFAULT_FROM_EMAIL", "").strip():
+    raise ImproperlyConfigured(
+        "DEFAULT_FROM_EMAIL must be set to a real sender address in production."
+    )
+
 
 # ============================================================
 # CORS

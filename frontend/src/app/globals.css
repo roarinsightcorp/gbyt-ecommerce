@@ -805,3 +805,151 @@ select:focus {
   }
 }
 
+
+/* =========================================================
+   ADMIN DESIGN SYSTEM
+   ========================================================= */
+
+.admin-shell {
+  /* Keep admin surfaces high-contrast regardless of the storefront theme. */
+  --admin-bg: #060d14;
+  --admin-panel: #0e1a26;
+  --admin-panel-strong: #132230;
+  --admin-border: rgba(148, 163, 184, 0.16);
+  --admin-text: #f1f5f9;
+  --admin-muted: #94a3b8;
+
+  --background: #060d14;
+  --foreground: #f1f5f9;
+  --heading: #ffffff;
+  --muted: #94a3b8;
+  --muted-light: #64748b;
+  --muted-strong: #cbd5e1;
+
+  --surface: #0e1a26;
+  --surface-solid: #0e1a26;
+  --surface-elevated: #132230;
+  --surface-soft: rgba(14, 26, 38, 0.88);
+  --surface-muted: #12202d;
+
+  --primary: #0786ad;
+  --primary-deep: #0b7f9d;
+  --primary-dark: #22d3ee;
+  --primary-glow: #67e8f9;
+  --primary-soft: rgba(34, 211, 238, 0.12);
+
+  --accent: #a78bfa;
+  --accent-soft: rgba(167, 139, 250, 0.14);
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.12);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.12);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+
+  --border: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(148, 163, 184, 0.30);
+
+  --color-background: #060d14;
+  --color-foreground: #f1f5f9;
+  --color-primary: #0786ad;
+  --color-surface: #0e1a26;
+  --color-border: rgba(148, 163, 184, 0.18);
+
+  color-scheme: dark;
+  color: var(--admin-text);
+  background:
+    radial-gradient(
+      1100px 600px at 12% -10%,
+      rgba(6, 182, 212, 0.13),
+      transparent 55%
+    ),
+    radial-gradient(
+      900px 500px at 100% 0%,
+      rgba(59, 130, 246, 0.10),
+      transparent 50%
+    ),
+    linear-gradient(180deg, #060d14 0%, #07111a 55%, #050b11 100%);
+  background-attachment: fixed;
+}
+
+.admin-shell ::selection {
+  background: #22d3ee;
+  color: #041017;
+}
+
+.admin-shell .admin-card,
+.admin-shell .glass-card {
+  position: relative;
+  border: 1px solid var(--admin-border);
+  border-radius: 1.5rem;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(19, 34, 48, 0.94),
+      rgba(10, 20, 30, 0.96)
+    );
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.admin-shell .admin-card {
+  padding: 1.5rem;
+}
+
+.admin-shell .admin-input {
+  width: 100%;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(148, 163, 184, 0.20);
+  background: rgba(6, 14, 22, 0.82);
+  color: var(--admin-text);
+  padding: 0.75rem 1rem;
+  outline: none;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.admin-shell .admin-input::placeholder {
+  color: #64748b;
+}
+
+.admin-shell .admin-input:focus {
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+  background: rgba(6, 14, 22, 0.96);
+}
+
+.admin-shell .admin-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.admin-shell select option {
+  background-color: #0d1822;
+  color: #f1f5f9;
+}
+
+.admin-shell input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.75;
+}
+
+.admin-shell table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.admin-shell thead th {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.admin-shell tbody tr {
+  transition: background-color 160ms ease;
+}
+

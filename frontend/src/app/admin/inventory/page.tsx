@@ -234,7 +234,7 @@ export default function InventoryPage() {
           <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
             Inventory
           </h1>
-          <p className="mt-1 text-sm text-white/45">
+          <p className="mt-1 text-sm text-slate-300">
             Monitor physical stock, reservations, availability and reorder
             levels.
           </p>
@@ -247,7 +247,7 @@ export default function InventoryPage() {
             void loadLowStockCount();
           }}
           disabled={loading}
-          className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-white/75 transition hover:border-[#39D5F2]/30 hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-white/[0.15] bg-white/[0.055] px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-[#39D5F2]/30 hover:bg-white/[0.10] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
           Refresh
@@ -296,10 +296,10 @@ export default function InventoryPage() {
         />
       </div>
 
-      <section className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4 sm:p-5">
+      <section className="rounded-2xl border border-white/[0.14] bg-[#0e1a26] p-4 sm:p-5">
         <div className="mb-4">
           <h2 className="font-semibold text-white">Find inventory</h2>
-          <p className="mt-1 text-xs text-white/40">
+          <p className="mt-1 text-xs text-slate-300">
             SKU filtering uses an exact match. Location and low-stock filters
             are applied by the server.
           </p>
@@ -312,28 +312,28 @@ export default function InventoryPage() {
           <div className="relative">
             <Search
               size={17}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/30"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
             />
             <input
               value={sku}
               onChange={(event) => setSku(event.target.value)}
               placeholder="Enter exact SKU..."
               aria-label="Exact SKU"
-              className="w-full rounded-xl border border-white/10 bg-black/20 py-3 pl-10 pr-3 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#39D5F2]/50"
+              className="w-full rounded-xl border border-white/[0.15] bg-[#09131c] py-3 pl-10 pr-3 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-[#39D5F2]/50"
             />
           </div>
 
           <div className="relative">
             <MapPin
               size={16}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/30"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
             />
             <select
               value={location}
               onChange={(event) => setLocation(event.target.value)}
               disabled={locationsLoading}
               aria-label="Filter by location"
-              className="w-full appearance-none rounded-xl border border-white/10 bg-[#111820] py-3 pl-9 pr-3 text-sm text-white outline-none focus:border-[#39D5F2]/50 disabled:opacity-50"
+              className="w-full appearance-none rounded-xl border border-white/[0.15] bg-[#0d1925] py-3 pl-9 pr-3 text-sm text-white outline-none focus:border-[#39D5F2]/50 disabled:opacity-50"
             >
               <option value="">All locations</option>
               {locations.map((item) => (
@@ -345,7 +345,7 @@ export default function InventoryPage() {
             </select>
           </div>
 
-          <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 px-3 py-3 text-sm text-white/65">
+          <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-white/[0.15] px-3 py-3 text-sm text-slate-200">
             <input
               type="checkbox"
               checked={lowStockOnly}
@@ -358,7 +358,7 @@ export default function InventoryPage() {
           <button
             type="submit"
             disabled={loading}
-            className="rounded-xl bg-[#0786AD] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0799C4] disabled:opacity-50"
+            className="rounded-xl bg-[#0891b2] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0aa6c7] disabled:opacity-50"
           >
             Apply filters
           </button>
@@ -374,22 +374,22 @@ export default function InventoryPage() {
           <button
             type="button"
             onClick={clearFilters}
-            className="text-xs font-medium text-white/40 transition hover:text-[#39D5F2]"
+            className="text-xs font-medium text-slate-300 transition hover:text-[#39D5F2]"
           >
             Clear filters
           </button>
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.025]">
-        <div className="flex flex-col justify-between gap-2 border-b border-white/[0.07] px-5 py-4 sm:flex-row sm:items-center">
+      <section className="overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0e1a26]">
+        <div className="flex flex-col justify-between gap-2 border-b border-white/[0.14] px-5 py-4 sm:flex-row sm:items-center">
           <div>
             <h2 className="font-semibold text-white">Stock ledger</h2>
-            <p className="mt-1 text-xs text-white/40">
+            <p className="mt-1 text-xs text-slate-300">
               {formatNumber(data.count)} matching inventory records
             </p>
           </div>
-          <span className="text-xs text-white/35">
+          <span className="text-xs text-slate-400">
             {rows.length ? `Showing ${rows.length} on this page` : " "}
           </span>
         </div>
@@ -399,19 +399,19 @@ export default function InventoryPage() {
             {[1, 2, 3, 4, 5].map((item) => (
               <div
                 key={item}
-                className="h-[68px] animate-pulse rounded-xl bg-white/[0.04]"
+                className="h-[68px] animate-pulse rounded-xl bg-white/[0.11]"
               />
             ))}
           </div>
         ) : rows.length === 0 ? (
           <div className="px-6 py-16 text-center">
-            <div className="mx-auto flex size-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] text-white/30">
+            <div className="mx-auto flex size-14 items-center justify-center rounded-2xl border border-white/[0.15] bg-white/[0.055] text-slate-400">
               <Boxes size={25} />
             </div>
             <h3 className="mt-4 font-semibold text-white">
               No inventory records found
             </h3>
-            <p className="mx-auto mt-2 max-w-md text-sm text-white/40">
+            <p className="mx-auto mt-2 max-w-md text-sm text-slate-300">
               There are no records matching these filters. Try another SKU,
               location or stock filter.
             </p>
@@ -425,7 +425,7 @@ export default function InventoryPage() {
           </div>
         ) : (
           <>
-            <div className="hidden grid-cols-[minmax(0,2fr)_0.8fr_0.8fr_0.8fr_0.8fr] gap-4 border-b border-white/[0.06] px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-white/35 lg:grid">
+            <div className="hidden grid-cols-[minmax(0,2fr)_0.8fr_0.8fr_0.8fr_0.8fr] gap-4 border-b border-white/[0.12] px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 lg:grid">
               <span>Product / SKU</span>
               <span>On hand</span>
               <span>Reserved</span>
@@ -433,20 +433,20 @@ export default function InventoryPage() {
               <span>Status</span>
             </div>
 
-            <div className="divide-y divide-white/[0.055]">
+            <div className="divide-y divide-white/[0.10]">
               {rows.map((item) => (
                 <Link
                   key={item.id}
                   href={`/admin/inventory/${item.id}`}
-                  className="grid gap-4 px-5 py-4 transition hover:bg-white/[0.035] lg:grid-cols-[minmax(0,2fr)_0.8fr_0.8fr_0.8fr_0.8fr] lg:items-center"
+                  className="grid gap-4 px-5 py-4 transition hover:bg-white/[0.10] lg:grid-cols-[minmax(0,2fr)_0.8fr_0.8fr_0.8fr_0.8fr] lg:items-center"
                 >
                   <div className="min-w-0">
                     <div className="truncate font-medium text-white">
                       {item.product_name || "Unnamed product"}
                     </div>
-                    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-white/40">
+                    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-300">
                       <span>{item.sku || `Variant #${item.variant}`}</span>
-                      <span className="text-white/20">Â·</span>
+                      <span className="text-slate-400">Â·</span>
                       <span className="inline-flex items-center gap-1">
                         <MapPin size={11} />
                         {item.location_name || "Unknown location"}
@@ -469,7 +469,7 @@ export default function InventoryPage() {
                   />
 
                   <div className="flex items-center justify-between gap-3 lg:block">
-                    <span className="text-xs text-white/35 lg:hidden">
+                    <span className="text-xs text-slate-400 lg:hidden">
                       Stock status
                     </span>
                     {item.is_low_stock ? (
@@ -483,7 +483,7 @@ export default function InventoryPage() {
                         In stock
                       </span>
                     )}
-                    <div className="mt-1 text-[11px] text-white/30">
+                    <div className="mt-1 text-[11px] text-slate-400">
                       Reorder at {formatNumber(item.reorder_level)}
                     </div>
                   </div>
@@ -491,8 +491,8 @@ export default function InventoryPage() {
               ))}
             </div>
 
-            <div className="flex flex-col justify-between gap-3 border-t border-white/[0.07] px-5 py-4 sm:flex-row sm:items-center">
-              <p className="text-xs text-white/40">
+            <div className="flex flex-col justify-between gap-3 border-t border-white/[0.14] px-5 py-4 sm:flex-row sm:items-center">
+              <p className="text-xs text-slate-300">
                 Page {page} Â· {formatNumber(data.count)} total records
               </p>
               <div className="flex items-center gap-2">
@@ -500,7 +500,7 @@ export default function InventoryPage() {
                   type="button"
                   disabled={!data.previous || loading}
                   onClick={() => void load(page - 1)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-3 py-2 text-xs font-medium text-white/70 transition hover:bg-white/[0.05] disabled:cursor-not-allowed disabled:opacity-30"
+                  className="inline-flex items-center gap-1 rounded-lg border border-white/[0.15] px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-30"
                 >
                   <ChevronLeft size={14} />
                   Previous
@@ -509,7 +509,7 @@ export default function InventoryPage() {
                   type="button"
                   disabled={!data.next || loading}
                   onClick={() => void load(page + 1)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-3 py-2 text-xs font-medium text-white/70 transition hover:bg-white/[0.05] disabled:cursor-not-allowed disabled:opacity-30"
+                  className="inline-flex items-center gap-1 rounded-lg border border-white/[0.15] px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-30"
                 >
                   Next
                   <ChevronRight size={14} />
@@ -520,7 +520,7 @@ export default function InventoryPage() {
         )}
       </section>
 
-      <div className="flex items-start gap-2 text-xs leading-relaxed text-white/35">
+      <div className="flex items-start gap-2 text-xs leading-relaxed text-slate-400">
         <AlertTriangle size={14} className="mt-0.5 shrink-0" />
         <p>
           Available stock is physical quantity minus reserved quantity.
@@ -547,9 +547,9 @@ function StatCard({
   warning?: boolean;
 }) {
   return (
-    <div className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5">
+    <div className="rounded-2xl border border-white/[0.14] bg-[#0e1a26] p-5">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-sm text-white/45">{label}</span>
+        <span className="text-sm text-slate-300">{label}</span>
         <span
           className={`flex size-9 items-center justify-center rounded-xl border ${
             warning
@@ -563,7 +563,7 @@ function StatCard({
       <div className="mt-3 text-2xl font-bold tracking-tight text-white">
         {value}
       </div>
-      <p className="mt-1 text-xs text-white/35">{detail}</p>
+      <p className="mt-1 text-xs text-slate-400">{detail}</p>
     </div>
   );
 }
@@ -579,10 +579,10 @@ function QuantityCell({
 }) {
   return (
     <div className="flex items-center justify-between lg:block">
-      <span className="text-xs text-white/35 lg:hidden">{label}</span>
+      <span className="text-xs text-slate-400 lg:hidden">{label}</span>
       <div
         className={`text-sm font-semibold tabular-nums ${
-          highlight ? "text-amber-300" : "text-white/80"
+          highlight ? "text-amber-300" : "text-slate-100"
         }`}
       >
         {formatNumber(value)}

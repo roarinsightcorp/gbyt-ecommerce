@@ -33,7 +33,36 @@ from .serializers import (
     StaffOrderSerializer,
     StaffOrderStatusSerializer,
 )
-from .services import cancel_order, create_checkout_order
+from .services import (
+    cancel_order,
+    create_checkout_order,
+    restore_cart_from_order,
+)
+
+
+class StoreConfigView(APIView):
+    """Public store settings the checkout needs to show correct totals."""
+
+    permission_classes = []
+    authentication_classes = []
+
+    def get(self, request):
+        from decimal import Decimal, ROUND_HALF_UP
+        from django.conf import settings
+
+        shipping_fee = Decimal(str(settings.DEFAULT_SHIPPING_FEE)).quantize(
+            Decimal("0.01"),
+            rounding=ROUND_HALF_UP,
+        )
+
+        return Response(
+            {
+                "currency": "NGN",
+                "shipping_fee": str(shipping_fee),
+                "tax_rate": str(settings.TAX_RATE),
+            },
+            status=status.HTTP_200_OK,
+        )
 
 
 class CheckoutView(APIView):
@@ -159,6 +188,22 @@ class PaymentInitializeView(APIView):
                 order.order_number,
                 exc,
             )
+
+            # Payment could not start. Cancel the unpaid order (release
+            # reserved stock) and put the items back in the cart so the
+            # customer can try again.
+            try:
+                restore_cart_from_order(order)
+                cancel_order(
+                    order,
+                    reason="Payment initialization failed.",
+                )
+            except Exception:
+                logger.exception(
+                    "Failed to roll back order %s after payment "
+                    "initialization error.",
+                    order.order_number,
+                )
 
             return Response(
                 {

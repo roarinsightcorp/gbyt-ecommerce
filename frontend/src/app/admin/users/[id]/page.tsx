@@ -162,10 +162,10 @@ export default function AdminUserDetailPage() {
   if (loading) {
     return (
       <AdminShell>
-        <div className="animate-pulse rounded-3xl border border-white/10 bg-white/[0.03] p-8">
+        <div className="animate-pulse rounded-3xl border border-white/[0.15] bg-white/[0.055] p-8">
           <div className="h-7 w-56 rounded-lg bg-white/10" />
           <div className="mt-4 h-4 w-80 rounded bg-white/10" />
-          <div className="mt-8 h-48 rounded-2xl bg-white/[0.04]" />
+          <div className="mt-8 h-48 rounded-2xl bg-white/[0.11]" />
         </div>
       </AdminShell>
     );
@@ -179,11 +179,11 @@ export default function AdminUserDetailPage() {
           <h1 className="mt-4 text-xl font-semibold text-white">
             Unable to load user
           </h1>
-          <p className="mt-2 text-sm text-white/60">{error}</p>
+          <p className="mt-2 text-sm text-slate-200">{error}</p>
 
           <Link
             href="/admin/users"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/[0.08]"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl border border-white/[0.15] bg-white/[0.08] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/[0.08]"
           >
             <ArrowLeft size={16} />
             Back to Users
@@ -226,7 +226,7 @@ export default function AdminUserDetailPage() {
                 {user.full_name || "Unnamed User"}
               </h1>
 
-              <p className="mt-1 text-sm text-white/50">
+              <p className="mt-1 text-sm text-slate-300">
                 User ID #{user.id}
               </p>
             </div>
@@ -272,16 +272,16 @@ export default function AdminUserDetailPage() {
               />
 
               <div className="sm:col-span-2">
-                <label className="mb-2 block text-sm font-medium text-white/70">
+                <label className="mb-2 block text-sm font-medium text-slate-200">
                   Email Address
                 </label>
 
-                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-white/60">
+                <div className="flex items-center gap-3 rounded-xl border border-white/[0.15] bg-[#09131c] px-4 py-3 text-slate-200">
                   <Mail size={17} />
                   <span className="text-sm">{user.email}</span>
                 </div>
 
-                <p className="mt-2 text-xs text-white/35">
+                <p className="mt-2 text-xs text-slate-400">
                   Email addresses cannot be changed from this screen.
                 </p>
               </div>
@@ -304,7 +304,7 @@ export default function AdminUserDetailPage() {
                 />
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-white/70">
+                  <label className="mb-2 block text-sm font-medium text-slate-200">
                     Date of Birth
                   </label>
 
@@ -450,13 +450,13 @@ export default function AdminUserDetailPage() {
               </InfoRow>
 
               <InfoRow label="Staff Access">
-                <span className="text-white/70">
+                <span className="text-slate-200">
                   {user.is_staff ? "Enabled" : "Disabled"}
                 </span>
               </InfoRow>
 
               <InfoRow label="Super Admin">
-                <span className="text-white/70">
+                <span className="text-slate-200">
                   {user.is_superuser ? "Yes" : "No"}
                 </span>
               </InfoRow>
@@ -471,13 +471,13 @@ export default function AdminUserDetailPage() {
 
             <div className="space-y-4">
               <InfoRow label="Joined">
-                <span className="text-white/70">
+                <span className="text-slate-200">
                   {formatDate(user.date_joined)}
                 </span>
               </InfoRow>
 
               <InfoRow label="Last Updated">
-                <span className="text-white/70">
+                <span className="text-slate-200">
                   {formatDate(user.updated_at)}
                 </span>
               </InfoRow>
@@ -490,65 +490,7 @@ export default function AdminUserDetailPage() {
 }
 
 function AdminShell({ children }: { children: React.ReactNode }) {
-  return (
-    <main className="min-h-screen bg-[#05090e] text-white">
-      <div className="page-container py-8 sm:py-10">
-        {children}
-      </div>
-
-      <style jsx global>{`
-        .admin-card {
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          border-radius: 1.5rem;
-          background:
-            linear-gradient(
-              145deg,
-              rgba(255, 255, 255, 0.055),
-              rgba(255, 255, 255, 0.018)
-            );
-          box-shadow:
-            0 18px 60px rgba(0, 0, 0, 0.2),
-            inset 0 1px 0 rgba(255, 255, 255, 0.035);
-          backdrop-filter: blur(18px);
-          padding: 1.5rem;
-        }
-
-        .admin-input {
-          width: 100%;
-          border-radius: 0.75rem;
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          background: rgba(0, 0, 0, 0.2);
-          color: white;
-          padding: 0.75rem 1rem;
-          outline: none;
-          transition:
-            border-color 180ms ease,
-            box-shadow 180ms ease,
-            background 180ms ease;
-        }
-
-        .admin-input::placeholder {
-          color: rgba(255, 255, 255, 0.3);
-        }
-
-        .admin-input:focus {
-          border-color: rgba(57, 213, 242, 0.5);
-          box-shadow: 0 0 0 3px rgba(57, 213, 242, 0.08);
-          background: rgba(0, 0, 0, 0.28);
-        }
-
-        .admin-input:disabled {
-          cursor: not-allowed;
-          opacity: 0.5;
-        }
-
-        input[type="date"]::-webkit-calendar-picker-indicator {
-          filter: invert(1);
-          opacity: 0.55;
-        }
-      `}</style>
-    </main>
-  );
+  return <>{children}</>;
 }
 
 function SectionHeader({
@@ -570,7 +512,7 @@ function SectionHeader({
         <h2 className="font-semibold text-white">{title}</h2>
 
         {description && (
-          <p className="mt-1 text-xs leading-5 text-white/40">
+          <p className="mt-1 text-xs leading-5 text-slate-300">
             {description}
           </p>
         )}
@@ -590,7 +532,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="mb-2 block text-sm font-medium text-white/70">
+      <label className="mb-2 block text-sm font-medium text-slate-200">
         {label}
       </label>
 
@@ -617,10 +559,10 @@ function ToggleRow({
   onChange: (value: boolean) => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl border border-white/[0.07] bg-black/15 p-4">
+    <div className="flex items-center justify-between gap-4 rounded-2xl border border-white/[0.14] bg-[#0b1620] p-4">
       <div>
         <p className="text-sm font-medium text-white">{title}</p>
-        <p className="mt-1 text-xs leading-5 text-white/40">
+        <p className="mt-1 text-xs leading-5 text-slate-300">
           {description}
         </p>
       </div>
@@ -634,7 +576,7 @@ function ToggleRow({
         className={`relative h-7 w-12 shrink-0 rounded-full border transition ${
           checked
             ? "border-cyan-400/40 bg-cyan-400/20"
-            : "border-white/10 bg-white/5"
+            : "border-white/[0.15] bg-white/5"
         } ${
           disabled
             ? "cursor-not-allowed opacity-40"
@@ -661,8 +603,8 @@ function InfoRow({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-3 last:border-0 last:pb-0">
-      <span className="text-xs text-white/40">{label}</span>
+    <div className="flex items-center justify-between gap-4 border-b border-white/[0.12] pb-3 last:border-0 last:pb-0">
+      <span className="text-xs text-slate-300">{label}</span>
       <div className="text-right text-sm">{children}</div>
     </div>
   );

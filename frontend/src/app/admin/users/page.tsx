@@ -150,8 +150,7 @@ export default function AdminUsersPage() {
   );
 
   return (
-    <main className="min-h-screen bg-[#05090e] text-white">
-      <div className="page-container py-8 sm:py-10">
+    <div className="space-y-6">
         <div className="mb-6">
           <Link
             href="/admin"
@@ -162,7 +161,7 @@ export default function AdminUsersPage() {
           </Link>
         </div>
 
-        <header className="mb-8">
+        <header className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-4">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300 shadow-[0_0_25px_rgba(57,213,242,0.06)]">
               <Users size={24} />
@@ -177,22 +176,23 @@ export default function AdminUsersPage() {
                 User Management
               </h1>
 
-              <p className="mt-2 text-sm text-white/45">
+              <p className="mt-2 text-sm text-slate-300">
                 Manage customers and staff accounts.
               </p>
-              <Link
-                href="/admin/users/create-staff"
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-cyan-500 px-4 text-sm font-semibold text-[#031017] shadow-lg shadow-cyan-500/20 transition hover:bg-cyan-400"
-                >
-                <UserPlus size={16} />
-                Create Staff
-              </Link>
             </div>
           </div>
+
+          <Link
+            href="/admin/users/create-staff"
+            className="inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 px-4 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:brightness-110"
+          >
+            <UserPlus size={16} />
+            Create Staff
+          </Link>
         </header>
 
         {/* Search + Filters */}
-        <section className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-5 shadow-[0_18px_60px_rgba(0,0,0,0.16)] backdrop-blur-xl">
+        <section className="rounded-3xl border border-white/[0.16] bg-white/[0.055] p-5 shadow-[0_18px_60px_rgba(0,0,0,0.16)] backdrop-blur-xl">
           <form
             onSubmit={handleSearchSubmit}
             className="flex flex-col gap-3 sm:flex-row"
@@ -200,7 +200,7 @@ export default function AdminUsersPage() {
             <div className="relative flex-1">
               <Search
                 size={18}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-white/35"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
               />
 
               <input
@@ -209,7 +209,7 @@ export default function AdminUsersPage() {
                   setSearch(event.target.value)
                 }
                 placeholder="Search by name or email..."
-                className="w-full rounded-xl border border-white/10 bg-black/20 py-3 pl-10 pr-4 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-cyan-400/40 focus:ring-2 focus:ring-cyan-400/10"
+                className="w-full rounded-xl border border-white/[0.15] bg-[#09131c] py-3 pl-10 pr-4 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-cyan-400/40 focus:ring-2 focus:ring-cyan-400/10"
               />
             </div>
 
@@ -284,7 +284,7 @@ export default function AdminUsersPage() {
         {/* Results */}
         <section className="mt-6">
           {loading && (
-            <div className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-8 text-center text-sm text-white/50">
+            <div className="rounded-3xl border border-white/[0.16] bg-white/[0.055] p-8 text-center text-sm text-slate-300">
               Loading users...
             </div>
           )}
@@ -296,21 +296,21 @@ export default function AdminUsersPage() {
           )}
 
           {!loading && !error && (
-            <div className="overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.03] shadow-[0_18px_60px_rgba(0,0,0,0.16)] backdrop-blur-xl">
-              <div className="flex flex-col gap-3 border-b border-white/[0.07] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="overflow-hidden rounded-3xl border border-white/[0.16] bg-white/[0.055] shadow-[0_18px_60px_rgba(0,0,0,0.16)] backdrop-blur-xl">
+              <div className="flex flex-col gap-3 border-b border-white/[0.14] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-sm font-medium text-white">
                     Users
                   </p>
 
-                  <p className="mt-1 text-xs text-white/35">
+                  <p className="mt-1 text-xs text-slate-400">
                     {totalUsers === 0
                       ? "No results"
                       : `Showing ${firstResult}–${lastResult} of ${totalUsers}`}
                   </p>
                 </div>
 
-                <div className="text-xs text-white/30">
+                <div className="text-xs text-slate-400">
                   Page {page}
                 </div>
               </div>
@@ -318,7 +318,7 @@ export default function AdminUsersPage() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[820px] text-white">
                   <thead>
-                    <tr className="border-b border-white/10 text-left text-xs uppercase tracking-wide text-white/35">
+                    <tr className="border-b border-white/[0.15] text-left text-xs uppercase tracking-wide text-slate-400">
                       <th className="px-5 py-4 font-medium">
                         User
                       </th>
@@ -350,7 +350,7 @@ export default function AdminUsersPage() {
                         onClick={() => {
                           window.location.href = `/admin/users/${user.id}`;
                         }}
-                        className="cursor-pointer border-b border-white/5 transition-colors last:border-0 hover:bg-white/[0.04]"
+                        className="cursor-pointer border-b border-white/[0.12] transition-colors last:border-0 hover:bg-white/[0.11]"
                       >
                         <td className="px-5 py-4">
                           <div className="font-medium text-white">
@@ -358,7 +358,7 @@ export default function AdminUsersPage() {
                               "Unnamed User"}
                           </div>
 
-                          <div className="mt-1 text-sm text-white/40">
+                          <div className="mt-1 text-sm text-slate-300">
                             {user.email}
                           </div>
                         </td>
@@ -405,7 +405,7 @@ export default function AdminUsersPage() {
                           </span>
                         </td>
 
-                        <td className="px-5 py-4 text-sm text-white/40">
+                        <td className="px-5 py-4 text-sm text-slate-300">
                           {new Date(
                             user.date_joined
                           ).toLocaleDateString()}
@@ -414,7 +414,7 @@ export default function AdminUsersPage() {
                         <td className="px-5 py-4 text-right">
                           <ChevronRight
                             size={17}
-                            className="text-white/25"
+                            className="text-slate-400"
                           />
                         </td>
                       </tr>
@@ -424,7 +424,7 @@ export default function AdminUsersPage() {
                       <tr>
                         <td
                           colSpan={6}
-                          className="px-5 py-12 text-center text-sm text-white/35"
+                          className="px-5 py-12 text-center text-sm text-slate-400"
                         >
                           No users found for this filter.
                         </td>
@@ -435,8 +435,8 @@ export default function AdminUsersPage() {
               </div>
 
               {/* Pagination */}
-              <div className="flex flex-col gap-3 border-t border-white/[0.07] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-white/35">
+              <div className="flex flex-col gap-3 border-t border-white/[0.14] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs text-slate-400">
                   {totalUsers === 0
                     ? "No users to display"
                     : `Page ${page} of ${Math.ceil(
@@ -449,7 +449,7 @@ export default function AdminUsersPage() {
                     type="button"
                     onClick={handlePreviousPage}
                     disabled={!hasPrevious || loading}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3.5 py-2 text-xs font-medium text-white/60 transition hover:bg-white/[0.06] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.16] bg-[#0e1a26] px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:bg-white/[0.10] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
                   >
                     <ChevronLeft size={15} />
                     Previous
@@ -469,8 +469,7 @@ export default function AdminUsersPage() {
             </div>
           )}
         </section>
-      </div>
-    </main>
+    </div>
   );
 }
 
@@ -492,7 +491,7 @@ function FilterButton({
       className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition ${
         active
           ? "border-cyan-400/25 bg-cyan-400/10 text-cyan-300 shadow-[0_0_20px_rgba(57,213,242,0.05)]"
-          : "border-white/[0.08] bg-white/[0.025] text-white/45 hover:border-white/15 hover:bg-white/[0.05] hover:text-white/75"
+          : "border-white/[0.16] bg-[#0e1a26] text-slate-300 hover:border-white/15 hover:bg-white/[0.08] hover:text-slate-100"
       }`}
     >
       {icon}

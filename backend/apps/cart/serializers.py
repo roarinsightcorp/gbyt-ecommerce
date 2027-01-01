@@ -30,6 +30,10 @@ class CartItemSerializer(serializers.ModelSerializer):
         read_only=True,
     )
     primary_image = serializers.SerializerMethodField()
+    has_physical_item = serializers.BooleanField(
+        source="variant.product.has_physical_item",
+        read_only=True,
+    )
 
     class Meta:
         model = CartItem
@@ -42,6 +46,7 @@ class CartItemSerializer(serializers.ModelSerializer):
             "unit_price",
             "quantity",
             "line_total",
+            "has_physical_item",
             "primary_image",
             "created_at",
             "updated_at",
@@ -53,6 +58,7 @@ class CartItemSerializer(serializers.ModelSerializer):
             "product_slug",
             "unit_price",
             "line_total",
+            "has_physical_item",
             "primary_image",
             "created_at",
             "updated_at",

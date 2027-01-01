@@ -9,6 +9,7 @@ product_slug: string;
 unit_price: string;
 quantity: number;
 line_total: string;
+has_physical_item?: boolean;
 primary_image: {
 id: number;
 url: string;

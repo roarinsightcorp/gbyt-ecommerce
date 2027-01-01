@@ -374,13 +374,13 @@ export default function InventoryDetailPage() {
   if (loading) {
     return (
       <div className="space-y-5">
-        <div className="h-5 w-36 animate-pulse rounded bg-white/[0.05]" />
-        <div className="h-28 animate-pulse rounded-2xl bg-white/[0.04]" />
+        <div className="h-5 w-36 animate-pulse rounded bg-white/[0.08]" />
+        <div className="h-28 animate-pulse rounded-2xl bg-white/[0.11]" />
         <div className="grid gap-4 sm:grid-cols-3">
           {[1, 2, 3].map((value) => (
             <div
               key={value}
-              className="h-28 animate-pulse rounded-2xl bg-white/[0.04]"
+              className="h-28 animate-pulse rounded-2xl bg-white/[0.11]"
             />
           ))}
         </div>
@@ -410,7 +410,7 @@ export default function InventoryDetailPage() {
           <button
             type="button"
             onClick={() => void loadItem()}
-            className="mt-4 rounded-xl border border-white/10 px-4 py-2 text-sm text-white hover:bg-white/[0.05]"
+            className="mt-4 rounded-xl border border-white/[0.15] px-4 py-2 text-sm text-white hover:bg-white/[0.08]"
           >
             Try again
           </button>
@@ -440,9 +440,9 @@ export default function InventoryDetailPage() {
             {item.product_name || "Inventory item"}
           </h1>
 
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/45">
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-300">
             <span>SKU: {item.sku || "â€”"}</span>
-            <span className="text-white/20">Â·</span>
+            <span className="text-slate-400">Â·</span>
             <span>{item.location_name || "Unknown location"}</span>
           </div>
         </div>
@@ -451,7 +451,7 @@ export default function InventoryDetailPage() {
           type="button"
           onClick={() => void refresh()}
           disabled={loading || submitting}
-          className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-white/75 transition hover:bg-white/[0.06] disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-white/[0.15] bg-white/[0.055] px-4 py-2.5 text-sm text-slate-100 transition hover:bg-white/[0.10] disabled:opacity-50"
         >
           <RefreshCw size={15} />
           Refresh
@@ -492,11 +492,11 @@ export default function InventoryDetailPage() {
         />
       </section>
 
-      <section className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5">
+      <section className="rounded-2xl border border-white/[0.14] bg-[#0e1a26] p-5">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <h2 className="font-semibold text-white">Stock operations</h2>
-            <p className="mt-1 text-xs text-white/40">
+            <p className="mt-1 text-xs text-slate-300">
               All operations are validated and recorded by the backend.
             </p>
           </div>
@@ -522,7 +522,7 @@ export default function InventoryDetailPage() {
                 key={type}
                 type="button"
                 onClick={() => openOperation(type)}
-                className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-3 text-sm font-medium text-white/75 transition hover:border-[#39D5F2]/30 hover:bg-[#39D5F2]/[0.05] hover:text-white"
+                className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/[0.15] bg-[#0e1a26] px-3 py-3 text-sm font-medium text-slate-100 transition hover:border-[#39D5F2]/30 hover:bg-[#39D5F2]/[0.05] hover:text-white"
               >
                 {config.icon}
                 {config.title}
@@ -532,13 +532,13 @@ export default function InventoryDetailPage() {
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.025]">
-        <div className="flex flex-col justify-between gap-2 border-b border-white/[0.07] px-5 py-4 sm:flex-row sm:items-center">
+      <section className="overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0e1a26]">
+        <div className="flex flex-col justify-between gap-2 border-b border-white/[0.14] px-5 py-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2">
             <History size={17} className="text-[#39D5F2]" />
             <div>
               <h2 className="font-semibold text-white">Movement history</h2>
-              <p className="mt-1 text-xs text-white/40">
+              <p className="mt-1 text-xs text-slate-300">
                 {formatNumber(movementCount)} recorded movements
               </p>
             </div>
@@ -547,7 +547,7 @@ export default function InventoryDetailPage() {
             type="button"
             onClick={() => void loadMovements()}
             disabled={movementLoading}
-            className="inline-flex items-center gap-2 self-start text-xs text-white/50 hover:text-white disabled:opacity-40"
+            className="inline-flex items-center gap-2 self-start text-xs text-slate-300 hover:text-white disabled:opacity-40"
           >
             <RefreshCw
               size={13}
@@ -568,22 +568,22 @@ export default function InventoryDetailPage() {
             {[1, 2, 3].map((value) => (
               <div
                 key={value}
-                className="h-16 animate-pulse rounded-xl bg-white/[0.04]"
+                className="h-16 animate-pulse rounded-xl bg-white/[0.11]"
               />
             ))}
           </div>
         ) : movements.length === 0 ? (
           <div className="px-6 py-14 text-center">
-            <History size={28} className="mx-auto text-white/20" />
+            <History size={28} className="mx-auto text-slate-400" />
             <h3 className="mt-3 font-semibold text-white">
               No movements recorded
             </h3>
-            <p className="mt-1 text-sm text-white/40">
+            <p className="mt-1 text-sm text-slate-300">
               Stock operations will appear here once recorded.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-white/[0.055]">
+          <div className="divide-y divide-white/[0.10]">
             {movements.map((movement) => (
               <div
                 key={movement.id}
@@ -595,7 +595,7 @@ export default function InventoryDetailPage() {
                   >
                     {movementLabel(movement.movement_type)}
                   </div>
-                  <div className="mt-1 text-xs text-white/35">
+                  <div className="mt-1 text-xs text-slate-400">
                     {formatDate(movement.created_at)}
                   </div>
                 </div>
@@ -603,24 +603,24 @@ export default function InventoryDetailPage() {
                 <div className="text-sm font-semibold tabular-nums text-white">
                   {movement.quantity > 0 ? "+" : ""}
                   {formatNumber(movement.quantity)}
-                  <span className="ml-1 text-xs font-normal text-white/35">
+                  <span className="ml-1 text-xs font-normal text-slate-400">
                     units
                   </span>
                 </div>
 
                 <div className="min-w-0">
                   {movement.reference && (
-                    <div className="truncate text-xs text-white/65">
+                    <div className="truncate text-xs text-slate-200">
                       Ref: {movement.reference}
                     </div>
                   )}
                   {movement.notes && (
-                    <div className="mt-1 break-words text-xs text-white/40">
+                    <div className="mt-1 break-words text-xs text-slate-300">
                       {movement.notes}
                     </div>
                   )}
                   {!movement.reference && !movement.notes && (
-                    <span className="text-xs text-white/25">
+                    <span className="text-xs text-slate-400">
                       No additional details
                     </span>
                   )}
@@ -631,14 +631,14 @@ export default function InventoryDetailPage() {
         )}
 
         {movementCount > movements.length && (
-          <div className="border-t border-white/[0.06] px-5 py-3 text-xs text-white/35">
+          <div className="border-t border-white/[0.12] px-5 py-3 text-xs text-slate-400">
             Showing {movements.length} of {movementCount} movements. The
             movement endpoint is paginated.
           </div>
         )}
       </section>
 
-      <div className="text-xs text-white/35">
+      <div className="text-xs text-slate-400">
         Last updated: {formatDate(item.updated_at)}
       </div>
 
@@ -649,7 +649,7 @@ export default function InventoryDetailPage() {
             if (event.target === event.currentTarget) closeOperation();
           }}
         >
-          <div className="my-auto w-full max-w-lg rounded-2xl border border-white/10 bg-[#101820] p-5 shadow-2xl sm:p-6">
+          <div className="my-auto w-full max-w-lg rounded-2xl border border-white/[0.15] bg-[#0d1925] p-5 shadow-2xl sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-[#39D5F2]">
@@ -661,7 +661,7 @@ export default function InventoryDetailPage() {
                 <h2 className="mt-2 text-xl font-bold text-white">
                   {OPERATIONS[activeOperation].title}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-white/45">
+                <p className="mt-2 text-sm leading-relaxed text-slate-300">
                   {OPERATIONS[activeOperation].description}
                 </p>
               </div>
@@ -670,34 +670,34 @@ export default function InventoryDetailPage() {
                 onClick={closeOperation}
                 disabled={submitting}
                 aria-label="Close operation dialog"
-                className="rounded-lg p-2 text-white/45 hover:bg-white/[0.06] hover:text-white disabled:opacity-30"
+                className="rounded-lg p-2 text-slate-300 hover:bg-white/[0.10] hover:text-white disabled:opacity-30"
               >
                 Ã—
               </button>
             </div>
 
-            <div className="mt-5 rounded-xl border border-white/[0.07] bg-white/[0.025] p-3">
+            <div className="mt-5 rounded-xl border border-white/[0.14] bg-[#0e1a26] p-3">
               <div className="text-sm font-medium text-white">
                 {item.product_name}
               </div>
-              <div className="mt-1 text-xs text-white/40">
+              <div className="mt-1 text-xs text-slate-300">
                 {item.sku} Â· {item.location_name}
               </div>
               <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
                 <div>
-                  <div className="text-white/35">On hand</div>
+                  <div className="text-slate-400">On hand</div>
                   <div className="mt-1 font-semibold text-white">
                     {formatNumber(item.quantity)}
                   </div>
                 </div>
                 <div>
-                  <div className="text-white/35">Reserved</div>
+                  <div className="text-slate-400">Reserved</div>
                   <div className="mt-1 font-semibold text-white">
                     {formatNumber(item.reserved_quantity)}
                   </div>
                 </div>
                 <div>
-                  <div className="text-white/35">Available</div>
+                  <div className="text-slate-400">Available</div>
                   <div className="mt-1 font-semibold text-white">
                     {formatNumber(item.available_quantity)}
                   </div>
@@ -707,7 +707,7 @@ export default function InventoryDetailPage() {
 
             <form onSubmit={submitOperation} className="mt-5 space-y-4">
               <div>
-                <label className="mb-2 block text-sm font-medium text-white/75">
+                <label className="mb-2 block text-sm font-medium text-slate-100">
                   {OPERATIONS[activeOperation].quantityLabel}
                 </label>
                 <input
@@ -719,7 +719,7 @@ export default function InventoryDetailPage() {
                   value={quantity}
                   onChange={(event) => setQuantity(event.target.value)}
                   placeholder="Enter a whole number"
-                  className="w-full rounded-xl border border-white/10 bg-black/25 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#39D5F2]/50"
+                  className="w-full rounded-xl border border-white/[0.15] bg-[#09131c] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-[#39D5F2]/50"
                 />
                 {activeOperation === "adjust" && (
                   <p className="mt-2 text-xs text-amber-300/80">
@@ -729,28 +729,28 @@ export default function InventoryDetailPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-white/75">
-                  Reference <span className="text-white/30">(optional)</span>
+                <label className="mb-2 block text-sm font-medium text-slate-100">
+                  Reference <span className="text-slate-400">(optional)</span>
                 </label>
                 <input
                   value={reference}
                   onChange={(event) => setReference(event.target.value)}
                   maxLength={150}
                   placeholder="e.g. PO-2026-001 or stock count reference"
-                  className="w-full rounded-xl border border-white/10 bg-black/25 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#39D5F2]/50"
+                  className="w-full rounded-xl border border-white/[0.15] bg-[#09131c] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-[#39D5F2]/50"
                 />
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-white/75">
-                  Notes <span className="text-white/30">(optional)</span>
+                <label className="mb-2 block text-sm font-medium text-slate-100">
+                  Notes <span className="text-slate-400">(optional)</span>
                 </label>
                 <textarea
                   value={notes}
                   onChange={(event) => setNotes(event.target.value)}
                   rows={3}
                   placeholder="Add an explanation for this operation..."
-                  className="w-full resize-y rounded-xl border border-white/10 bg-black/25 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#39D5F2]/50"
+                  className="w-full resize-y rounded-xl border border-white/[0.15] bg-[#09131c] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-[#39D5F2]/50"
                 />
               </div>
 
@@ -765,14 +765,14 @@ export default function InventoryDetailPage() {
                   type="button"
                   onClick={closeOperation}
                   disabled={submitting}
-                  className="rounded-xl border border-white/10 px-4 py-3 text-sm font-medium text-white/65 transition hover:bg-white/[0.05] disabled:opacity-40"
+                  className="rounded-xl border border-white/[0.15] px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-white/[0.08] disabled:opacity-40"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting || quantity === ""}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0786AD] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0799C4] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0891b2] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0aa6c7] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {submitting ? (
                     <>
@@ -806,9 +806,9 @@ function MetricCard({
   warning?: boolean;
 }) {
   return (
-    <div className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5">
+    <div className="rounded-2xl border border-white/[0.14] bg-[#0e1a26] p-5">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-sm text-white/45">{label}</span>
+        <span className="text-sm text-slate-300">{label}</span>
         <span
           className={`flex size-9 items-center justify-center rounded-xl border ${
             warning
@@ -822,7 +822,7 @@ function MetricCard({
       <div className="mt-3 text-2xl font-bold tabular-nums text-white">
         {formatNumber(value)}
       </div>
-      <p className="mt-1 text-xs text-white/35">{detail}</p>
+      <p className="mt-1 text-xs text-slate-400">{detail}</p>
     </div>
   );
 }

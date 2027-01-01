@@ -617,6 +617,69 @@ class CheckoutIntegrityTests(OrderIntegrityTestMixin, APITestCase):
         self.assertEqual(self.inventory.reserved_quantity, 0)
 
 
+class StoreConfigTests(APITestCase):
+    @override_settings(
+        DEFAULT_SHIPPING_FEE="500.00",
+        TAX_RATE="0.075",
+    )
+    def test_store_config_is_public_and_matches_settings(self):
+        response = self.client.get(reverse("store-config"))
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["shipping_fee"], "500.00")
+        self.assertEqual(response.data["tax_rate"], "0.075")
+
+
+class PaymentInitializeRollbackTests(OrderIntegrityTestMixin, APITestCase):
+    def setUp(self):
+        self.build_catalog()
+
+    @override_settings(PAYSTACK_SECRET_KEY="sk_test_dummy")
+    def test_payment_init_failure_cancels_order_and_restores_cart(self):
+        self.client.force_authenticate(user=self.customer)
+        add_to_cart(self.customer, self.variant.pk, 2)
+
+        with patch(
+            "apps.orders.paystack.PaystackClient.initialize_transaction",
+            side_effect=PaystackError("Paystack is down."),
+        ):
+            response = self.client.post(
+                reverse("checkout"),
+                {"shipping_address_id": self.address.pk},
+                format="json",
+            )
+            self.assertEqual(
+                response.status_code,
+                status.HTTP_201_CREATED,
+            )
+            order_number = response.data["order_number"]
+
+            init_response = self.client.post(
+                reverse("payment-initialize"),
+                {"order_number": order_number},
+                format="json",
+            )
+
+        self.assertEqual(
+            init_response.status_code,
+            status.HTTP_502_BAD_GATEWAY,
+        )
+
+        order = Order.objects.get(order_number=order_number)
+        self.assertEqual(order.status, Order.Status.CANCELLED)
+
+        self.inventory.refresh_from_db()
+        self.assertEqual(self.inventory.reserved_quantity, 0)
+        self.assertEqual(self.inventory.quantity, 10)
+
+        self.assertTrue(
+            self.customer.cart.items.filter(
+                variant=self.variant,
+                quantity=2,
+            ).exists()
+        )
+
+
 class StaffOrderLifecycleTests(OrderIntegrityTestMixin, APITestCase):
     def setUp(self):
         self.build_catalog()

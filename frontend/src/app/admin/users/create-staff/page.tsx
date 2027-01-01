@@ -99,13 +99,12 @@ export default function CreateStaffPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#05090e] px-4 py-6 text-white sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-4xl">
+    <div className="mx-auto max-w-4xl">
         {/* Header */}
         <div className="mb-8 flex items-center gap-4">
           <Link
             href="/admin/users"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-gray-300 transition hover:border-cyan-400/30 hover:bg-cyan-400/10 hover:text-cyan-300"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.15] bg-white/[0.11] text-slate-200 transition hover:border-cyan-400/30 hover:bg-cyan-400/10 hover:text-cyan-300"
             aria-label="Back to users"
           >
             <ArrowLeft size={18} />
@@ -127,7 +126,7 @@ export default function CreateStaffPage() {
               Create Staff Account
             </h1>
 
-            <p className="mt-1 text-sm text-gray-400">
+            <p className="mt-1 text-sm text-slate-300">
               Create an internal staff account with
               controlled administrative access.
             </p>
@@ -135,7 +134,7 @@ export default function CreateStaffPage() {
         </div>
 
         {/* Form card */}
-        <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 shadow-2xl shadow-black/20 backdrop-blur-xl sm:p-7">
+        <div className="rounded-2xl border border-white/[0.15] bg-white/[0.10] p-5 shadow-2xl shadow-black/20 backdrop-blur-xl sm:p-7">
           <form
             onSubmit={handleSubmit}
             className="space-y-7"
@@ -147,7 +146,7 @@ export default function CreateStaffPage() {
                   Account Information
                 </h2>
 
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-slate-400">
                   These details are used to create the
                   staff login.
                 </p>
@@ -181,7 +180,7 @@ export default function CreateStaffPage() {
               </div>
             </section>
 
-            <div className="h-px bg-white/[0.07]" />
+            <div className="h-px bg-white/[0.11]" />
 
             {/* Personal */}
             <section>
@@ -190,7 +189,7 @@ export default function CreateStaffPage() {
                   Personal Information
                 </h2>
 
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-slate-400">
                   Basic information associated with
                   the staff member.
                 </p>
@@ -235,7 +234,7 @@ export default function CreateStaffPage() {
               </div>
             </section>
 
-            <div className="h-px bg-white/[0.07]" />
+            <div className="h-px bg-white/[0.11]" />
 
             {/* Employment */}
             <section>
@@ -244,7 +243,7 @@ export default function CreateStaffPage() {
                   Staff Profile
                 </h2>
 
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-slate-400">
                   Internal employment information.
                   Employee ID is generated automatically.
                 </p>
@@ -264,7 +263,7 @@ export default function CreateStaffPage() {
                 />
 
                 <div className="rounded-xl border border-cyan-400/10 bg-cyan-400/[0.03] p-4">
-                  <div className="text-sm font-medium text-gray-300">
+                  <div className="text-sm font-medium text-slate-200">
                     Employee ID
                   </div>
 
@@ -274,7 +273,7 @@ export default function CreateStaffPage() {
                     </div>
                   </div>
 
-                  <p className="mt-2 text-xs text-gray-500">
+                  <p className="mt-2 text-xs text-slate-400">
                     A unique GBT staff ID will be
                     assigned when the account is created.
                   </p>
@@ -309,7 +308,7 @@ export default function CreateStaffPage() {
                         </p>
 
                         <div className="mt-2 flex flex-wrap items-center gap-2">
-                          <span className="rounded-lg border border-emerald-400/20 bg-black/20 px-3 py-2 font-mono text-sm font-semibold text-emerald-300">
+                          <span className="rounded-lg border border-emerald-400/20 bg-[#09131c] px-3 py-2 font-mono text-sm font-semibold text-emerald-300">
                             {employeeId}
                           </span>
 
@@ -337,10 +336,10 @@ export default function CreateStaffPage() {
             )}
 
             {/* Actions */}
-            <div className="flex flex-col-reverse gap-3 border-t border-white/[0.07] pt-6 sm:flex-row sm:justify-end">
+            <div className="flex flex-col-reverse gap-3 border-t border-white/[0.14] pt-6 sm:flex-row sm:justify-end">
               <Link
                 href="/admin/users"
-                className="inline-flex h-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-5 text-sm font-medium text-gray-300 transition hover:bg-white/[0.08] hover:text-white"
+                className="inline-flex h-11 items-center justify-center rounded-xl border border-white/[0.15] bg-white/[0.11] px-5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.08] hover:text-white"
               >
                 Cancel
               </Link>
@@ -359,8 +358,7 @@ export default function CreateStaffPage() {
             </div>
           </form>
         </div>
-      </div>
-    </main>
+    </div>
   );
 }
 
@@ -383,7 +381,7 @@ function Field({
 }: FieldProps) {
   return (
     <label className="block">
-      <span className="mb-2 block text-sm font-medium text-gray-300">
+      <span className="mb-2 block text-sm font-medium text-slate-200">
         {label}
 
         {required && (
@@ -401,7 +399,7 @@ function Field({
         }
         placeholder={placeholder}
         required={required}
-        className="h-11 w-full rounded-xl border border-white/10 bg-black/20 px-4 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-cyan-400/50 focus:bg-cyan-400/[0.03] focus:ring-2 focus:ring-cyan-400/10"
+        className="h-11 w-full rounded-xl border border-white/[0.15] bg-[#09131c] px-4 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-cyan-400/50 focus:bg-cyan-400/[0.03] focus:ring-2 focus:ring-cyan-400/10"
       />
     </label>
   );

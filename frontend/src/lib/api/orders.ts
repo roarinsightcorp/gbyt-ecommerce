@@ -10,6 +10,16 @@ import type {
   PaymentVerification,
 } from "@/types/order";
 
+export interface StoreConfig {
+  currency: string;
+  shipping_fee: string;
+  tax_rate: string;
+}
+
+export async function getStoreConfig(): Promise<StoreConfig> {
+  return apiGet<StoreConfig>("/store/config/");
+}
+
 export async function createCheckoutOrder(
   payload: CheckoutPayload
 ): Promise<Order> {

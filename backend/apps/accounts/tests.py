@@ -351,6 +351,76 @@ class AdminUserPermissionTests(APITestCase):
         self.assertTrue(staff.staff_profile.employee_id.startswith("GBT-STAFF-"))
 
 
+class PasswordResetFlowTests(APITestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(
+            email="reset.user@example.com",
+            password="Old-Password-123!",
+        )
+        self.csrf_url = reverse("csrf")
+        self.client.get(self.csrf_url)
+        self.csrf_token = self.client.cookies["csrftoken"].value
+
+    def post(self, url, data):
+        return self.client.post(
+            url,
+            data,
+            format="json",
+            HTTP_X_CSRFTOKEN=self.csrf_token,
+        )
+
+    def test_request_returns_generic_message_for_unknown_email(self):
+        response = self.post(
+            reverse("password-reset"),
+            {"email": "nobody@example.com"},
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn("If an account exists", response.data["message"])
+
+    def test_reset_link_changes_password(self):
+        from django.contrib.auth.tokens import default_token_generator
+        from django.utils.encoding import force_bytes
+        from django.utils.http import urlsafe_base64_encode
+
+        response = self.post(
+            reverse("password-reset"),
+            {"email": self.user.email},
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+        uid = urlsafe_base64_encode(force_bytes(self.user.pk))
+        token = default_token_generator.make_token(self.user)
+
+        confirm = self.post(
+            reverse("password-reset-confirm"),
+            {
+                "uid": uid,
+                "token": token,
+                "password": "New-Strong-Password-456!",
+                "password_confirm": "New-Strong-Password-456!",
+            },
+        )
+        self.assertEqual(confirm.status_code, status.HTTP_200_OK)
+
+        self.user.refresh_from_db()
+        self.assertTrue(
+            self.user.check_password("New-Strong-Password-456!")
+        )
+
+        # The same link cannot be used twice.
+        reuse = self.post(
+            reverse("password-reset-confirm"),
+            {
+                "uid": uid,
+                "token": token,
+                "password": "Another-Password-789!",
+                "password_confirm": "Another-Password-789!",
+            },
+        )
+        self.assertEqual(reuse.status_code, status.HTTP_400_BAD_REQUEST)
+
+
 @override_settings(
     AUTH_PASSWORD_VALIDATORS=[
         {

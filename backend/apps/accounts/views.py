@@ -550,6 +550,130 @@ class ResendVerificationEmailView(APIView):
         )
 
 
+class PasswordResetRequestView(APIView):
+    """Send a password-reset link to the email address if it exists.
+
+    Always returns the same response so the endpoint cannot be used
+    to find out which email addresses have accounts.
+    """
+
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
+    throttle_classes = [AuthRateThrottle]
+
+    def post(self, request):
+        enforce_csrf(request)
+
+        email = str(request.data.get("email", "")).strip().lower()
+
+        user = None
+
+        if email:
+            user = User.objects.filter(
+                email=email,
+                is_active=True,
+            ).first()
+
+        if user is not None:
+            uid = urlsafe_base64_encode(force_bytes(user.pk))
+            token = default_token_generator.make_token(user)
+
+            reset_url = (
+                f"{settings.FRONTEND_URL}/reset-password"
+                f"?uid={uid}&token={token}"
+            )
+
+            try:
+                send_mail(
+                    subject="Reset your G by T password",
+                    message=(
+                        "We received a request to reset your G by T password.\n\n"
+                        "Use this link to choose a new password:\n"
+                        f"{reset_url}\n\n"
+                        "If you did not ask for this, you can ignore this email. "
+                        "Your password will not change."
+                    ),
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[user.email],
+                    fail_silently=False,
+                )
+            except Exception:
+                logger.exception(
+                    "Failed to send password reset email for user %s",
+                    user.pk,
+                )
+
+        return Response(
+            {
+                "message": (
+                    "If an account exists for that email address, "
+                    "a password reset link has been sent."
+                )
+            },
+            status=status.HTTP_200_OK,
+        )
+
+
+class PasswordResetConfirmView(APIView):
+    """Set a new password using the signed link from the reset email."""
+
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
+    throttle_classes = [AuthRateThrottle]
+
+    def post(self, request):
+        enforce_csrf(request)
+
+        uid = str(request.data.get("uid", "")).strip()
+        token = str(request.data.get("token", "")).strip()
+        password = str(request.data.get("password", ""))
+        password_confirm = str(request.data.get("password_confirm", ""))
+
+        if not uid or not token:
+            return Response(
+                {"detail": "This reset link is incomplete."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if not password or password != password_confirm:
+            return Response(
+                {"detail": "The two passwords do not match."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        try:
+            user_id = force_str(urlsafe_base64_decode(uid))
+            user = User.objects.get(pk=user_id)
+        except (TypeError, ValueError, OverflowError, User.DoesNotExist):
+            user = None
+
+        if (
+            user is None
+            or not user.is_active
+            or not default_token_generator.check_token(user, token)
+        ):
+            return Response(
+                {"detail": "This reset link is invalid or has expired."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        try:
+            validate_password(password, user=user)
+        except DjangoValidationError as exc:
+            return Response(
+                {"detail": " ".join(exc.messages)},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        user.set_password(password)
+        user.save(update_fields=["password", "updated_at"])
+
+        return Response(
+            {"message": "Your password has been updated. You can now sign in."},
+            status=status.HTTP_200_OK,
+        )
+
+
 class AddressListCreateView(
     generics.ListCreateAPIView
 ):

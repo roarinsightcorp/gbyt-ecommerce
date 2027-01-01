@@ -7,7 +7,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from apps.accounts.models import Address
-from apps.cart.models import Cart
+from apps.cart.models import Cart, CartItem
 from apps.cart.services import get_or_create_cart
 from apps.inventory.models import InventoryItem
 from apps.inventory.services import reserve_stock, release_stock
@@ -313,6 +313,37 @@ def create_checkout_order(
     cart.save(update_fields=["updated_at"])
 
     return order, payment
+
+
+@transaction.atomic
+def restore_cart_from_order(order):
+    """Put the items of an unpaid order back into the customer's cart.
+
+    Used when payment could not start, so the customer does not have to
+    rebuild the cart. Items already in the cart are not duplicated.
+    """
+
+    cart = get_or_create_cart(order.user)
+
+    for item in order.items.all():
+        if not item.variant.is_active:
+            continue
+
+        existing = CartItem.objects.filter(
+            cart=cart,
+            variant=item.variant,
+        ).first()
+
+        if existing is None:
+            CartItem.objects.create(
+                cart=cart,
+                variant=item.variant,
+                quantity=item.quantity,
+            )
+
+    cart.save(update_fields=["updated_at"])
+
+    return cart
 
 
 @transaction.atomic
