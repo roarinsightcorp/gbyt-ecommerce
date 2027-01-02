@@ -1,3 +1,4 @@
+from django.conf import settings
 from rest_framework import serializers
 
 from .models import (
@@ -75,20 +76,19 @@ class ProductMediaSerializer(serializers.ModelSerializer):
     def get_url(self, obj):
         value = obj.url or ""
 
+        # Legacy local-storage keys (for example "catalog/old.jpg") can no
+        # longer be served: the old media proxy and its "catalog-media"
+        # route were removed. Use the Bunny CDN URL when there is a storage
+        # key and a CDN hostname. Otherwise return an empty value, so the
+        # client shows a placeholder instead of failing the whole response.
         if value.startswith("catalog/"):
-            from django.urls import reverse
+            cdn_hostname = getattr(settings, "BUNNY_CDN_HOSTNAME", "").strip()
+            object_key = (obj.storage_key or value).strip("/")
 
-            media_path = reverse(
-                "catalog-media",
-                kwargs={"key": value},
-            )
+            if cdn_hostname:
+                return f"https://{cdn_hostname}/{object_key}"
 
-            request = self.context.get("request")
-
-            if request:
-                return request.build_absolute_uri(media_path)
-
-            return media_path
+            return ""
 
         return value
 

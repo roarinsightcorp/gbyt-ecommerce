@@ -405,8 +405,8 @@ export default function HomePage() {
                 "
               >
                 Discover thoughtfully selected stationery,
-                books and digital publications from GBYT Global Links
-                Global Links — made for work,
+                books and digital publications from GBYT Global Links — made
+                for work,
                 learning, creativity and everyday life.
               </p>
 
