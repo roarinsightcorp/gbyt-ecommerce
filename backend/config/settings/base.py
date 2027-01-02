@@ -306,6 +306,29 @@ BUNNY_CDN_HOSTNAME = os.getenv("BUNNY_CDN_HOSTNAME", "")
 
 
 # ============================================================
+# RAILWAY STORAGE BUCKET (S3-compatible, private)
+# ============================================================
+# Legacy catalogue images (keys that start with "catalog/") live in this
+# bucket. The bucket is private, so the backend serves them through the
+# /api/v1/media/<key> proxy route.
+
+AWS_ENDPOINT_URL = os.getenv(
+    "AWS_ENDPOINT_URL",
+    "https://t3.storageapi.dev",
+)
+
+AWS_ACCESS_KEY_ID = os.getenv("AWS_ACCESS_KEY_ID", "")
+
+AWS_SECRET_ACCESS_KEY = os.getenv("AWS_SECRET_ACCESS_KEY", "")
+
+AWS_S3_BUCKET_NAME = os.getenv("AWS_S3_BUCKET_NAME", "")
+
+AWS_DEFAULT_REGION = os.getenv("AWS_DEFAULT_REGION", "auto")
+
+AWS_S3_URL_STYLE = os.getenv("AWS_S3_URL_STYLE", "virtual")
+
+
+# ============================================================
 # EMAIL / FRONTEND LINKS
 # ============================================================
 

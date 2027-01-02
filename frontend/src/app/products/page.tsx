@@ -1,6 +1,31 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 
 import ProductsContent from "./page-content";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Shop products",
+  description:
+    "Explore our collection of carefully selected products, publications and everyday essentials from GBYT Global Links.",
+  alternates: {
+    canonical: `${SITE_URL}/products`,
+  },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: `Shop products | ${SITE_NAME}`,
+    description:
+      "Explore our collection of carefully selected products, publications and everyday essentials from GBYT Global Links.",
+    url: `${SITE_URL}/products`,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Shop products | ${SITE_NAME}`,
+    description:
+      "Explore our collection of carefully selected products, publications and everyday essentials from GBYT Global Links.",
+  },
+};
 
 function ProductsLoading() {
   return (

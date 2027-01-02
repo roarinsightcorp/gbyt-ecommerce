@@ -76,14 +76,32 @@ class ProductMediaSerializer(serializers.ModelSerializer):
     def get_url(self, obj):
         value = obj.url or ""
 
-        # Legacy local-storage keys (for example "catalog/old.jpg") can no
-        # longer be served: the old media proxy and its "catalog-media"
-        # route were removed. Use the Bunny CDN URL when there is a storage
-        # key and a CDN hostname. Otherwise return an empty value, so the
-        # client shows a placeholder instead of failing the whole response.
+        # Legacy catalogue images (for example "catalog/old.jpg") live in the
+        # private Railway storage bucket. Serve them through the backend
+        # media proxy. If the bucket is not configured, fall back to the
+        # Bunny CDN URL, then to an empty value (the client shows a
+        # placeholder instead of failing the whole response).
         if value.startswith("catalog/"):
-            cdn_hostname = getattr(settings, "BUNNY_CDN_HOSTNAME", "").strip()
+            from .storage import bucket_configured
+
             object_key = (obj.storage_key or value).strip("/")
+
+            if bucket_configured():
+                from django.urls import reverse
+
+                media_path = reverse(
+                    "catalog-media",
+                    kwargs={"key": object_key},
+                )
+
+                request = self.context.get("request")
+
+                if request:
+                    return request.build_absolute_uri(media_path)
+
+                return media_path
+
+            cdn_hostname = getattr(settings, "BUNNY_CDN_HOSTNAME", "").strip()
 
             if cdn_hostname:
                 return f"https://{cdn_hostname}/{object_key}"

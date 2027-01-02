@@ -309,7 +309,10 @@ class ProductDetailView(APIView):
         )
 
         return Response(
-            ProductDetailSerializer(product).data
+            ProductDetailSerializer(
+                product,
+                context={"request": request},
+            ).data
         )
 
 
@@ -552,7 +555,8 @@ class AdminProductListCreateView(APIView):
 
         return Response(
             AdminProductDetailSerializer(
-                product
+                product,
+                context={"request": request},
             ).data,
             status=status.HTTP_201_CREATED,
         )
@@ -577,7 +581,8 @@ class AdminProductDetailView(APIView):
 
         return Response(
             AdminProductDetailSerializer(
-                product
+                product,
+                context={"request": request},
             ).data
         )
 
@@ -603,7 +608,8 @@ class AdminProductDetailView(APIView):
 
         return Response(
             AdminProductDetailSerializer(
-                product
+                product,
+                context={"request": request},
             ).data
         )
 
@@ -1392,6 +1398,9 @@ class ProductMediaUploadView(APIView):
             raise
 
         return Response(
-            ProductMediaSerializer(media).data,
+            ProductMediaSerializer(
+                media,
+                context={"request": request},
+            ).data,
             status=status.HTTP_201_CREATED,
         )
