@@ -41,7 +41,7 @@ THIRD_PARTY_APPS = [
     "rest_framework",
     "corsheaders",
     "rest_framework_simplejwt.token_blacklist",
-
+    "anymail",
 ]
 
 LOCAL_APPS = [
@@ -326,6 +326,17 @@ EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
 EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
 EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "True").lower() == "true"
+
+# HTTPS email backends (django-anymail). Use these on hosts that block
+# outbound SMTP, such as Railway Free, Trial and Hobby plans.
+# Resend: EMAIL_BACKEND=anymail.backends.resend.EmailBackend + RESEND_API_KEY
+# Brevo:  EMAIL_BACKEND=anymail.backends.brevo.EmailBackend + BREVO_API_KEY
+ANYMAIL = {}
+
+for _anymail_key in ("RESEND_API_KEY", "BREVO_API_KEY"):
+    _anymail_value = os.getenv(_anymail_key, "").strip()
+    if _anymail_value:
+        ANYMAIL[_anymail_key] = _anymail_value
 
 
 # ============================================================

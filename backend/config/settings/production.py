@@ -1,5 +1,7 @@
 from .base import *
 
+from email.utils import parseaddr
+
 from django.core.exceptions import ImproperlyConfigured
 
 
@@ -71,7 +73,26 @@ if _email_backend == "django.core.mail.backends.smtp.EmailBackend" and not os.ge
         "EMAIL_HOST must be set when using the SMTP email backend."
     )
 
-if not os.getenv("DEFAULT_FROM_EMAIL", "").strip():
+# Anymail HTTPS backends need their own API key. They do not use EMAIL_HOST.
+_anymail_requirements = {
+    "anymail.backends.resend.EmailBackend": "RESEND_API_KEY",
+    "anymail.backends.brevo.EmailBackend": "BREVO_API_KEY",
+}
+
+_required_anymail_key = _anymail_requirements.get(_email_backend)
+
+if _required_anymail_key and not os.getenv(_required_anymail_key, "").strip():
+    raise ImproperlyConfigured(
+        f"{_required_anymail_key} must be set when using {_email_backend}."
+    )
+
+_sender_address = parseaddr(os.getenv("DEFAULT_FROM_EMAIL", ""))[1]
+
+if (
+    not _sender_address
+    or "@" not in _sender_address
+    or _sender_address.endswith(".local")
+):
     raise ImproperlyConfigured(
         "DEFAULT_FROM_EMAIL must be set to a real sender address in production."
     )

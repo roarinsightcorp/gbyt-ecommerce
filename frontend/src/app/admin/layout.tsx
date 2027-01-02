@@ -373,7 +373,7 @@ export default function AdminLayout({
           {showLabels && user && (
             <div className="mb-3 rounded-2xl border border-[#e6dff7] bg-[#f1e9fc] p-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-violet-600 text-sm font-bold text-white shadow-lg shadow-violet-200/30">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#6f4aa8] to-[#4f327d] text-sm font-bold text-white shadow-lg shadow-violet-200/30">
                   {(
                     user.first_name?.[0] ||
                     user.email?.[0] ||

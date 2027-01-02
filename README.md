@@ -65,9 +65,18 @@ Required backend environment variables (see `backend/.env.example`):
 - `DJANGO_ALLOWED_HOSTS` — comma separated backend hosts
 - `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_HOST`, `MYSQL_PORT`
 - `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS`, `FRONTEND_URL` — the frontend origin
-- `EMAIL_BACKEND`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`,
-  `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`, `DEFAULT_FROM_EMAIL` —
-  production rejects the console backend and a missing sender address
+- `EMAIL_BACKEND`, `DEFAULT_FROM_EMAIL` — production rejects the console
+  backend and a sender address that is not a real email address
+- Email delivery: Railway Free, Trial and Hobby plans block outbound SMTP.
+  Use an HTTPS API backend on those plans:
+  - Resend: `EMAIL_BACKEND=anymail.backends.resend.EmailBackend` and
+    `RESEND_API_KEY`
+  - Brevo: `EMAIL_BACKEND=anymail.backends.brevo.EmailBackend` and
+    `BREVO_API_KEY`
+  - `EMAIL_HOST` is not needed for these backends. On Railway Pro and above,
+    SMTP also works with `EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend`,
+    `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`,
+    `EMAIL_USE_TLS`
 - `PAYSTACK_SECRET_KEY`, `PAYSTACK_PUBLIC_KEY`, `PAYSTACK_CALLBACK_URL`
 - `BUNNY_STORAGE_ZONE`, `BUNNY_STORAGE_ACCESS_KEY`, `BUNNY_STORAGE_ENDPOINT`,
   `BUNNY_CDN_HOSTNAME`
